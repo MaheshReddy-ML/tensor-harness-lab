@@ -52,7 +52,7 @@ def file_digest(path: Path) -> str:
 
 def array_digest(value: np.ndarray) -> str:
     h = hashlib.sha256(f"{value.dtype}:{value.shape}:".encode())
-    h.update(memoryview(np.ascontiguousarray(value)).cast("B"))
+    h.update(np.ascontiguousarray(value).data.cast("B"))
     return h.hexdigest()
 
 
