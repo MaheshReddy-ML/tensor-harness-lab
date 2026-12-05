@@ -2,7 +2,7 @@
 
 import platform
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, replace
 from itertools import islice
 from pathlib import Path
@@ -96,6 +96,7 @@ def optimize(
     resume: bool = False,
     teacher_key: str | None = None,
     teacher_retries: int = 0,
+    on_stage: Callable[[str], None] | None = None,
 ) -> dict:
     """Evaluate a single proposal. Resume reuses complete, fingerprinted arms."""
     if type(teacher_retries) is not int or not 0 <= teacher_retries <= 3:
@@ -123,6 +124,7 @@ def optimize(
             resume,
             teacher_key,
             teacher_retries,
+            on_stage,
         )
 
 
@@ -142,6 +144,7 @@ def _optimize(
     resume,
     teacher_key,
     teacher_retries,
+    on_stage,
 ):
     limits = Limits() if limits is None else limits
     gate = Gate() if gate is None else gate
@@ -192,6 +195,8 @@ def _optimize(
 
     def stage(name):
         write_json(state_path, {"schema": 1, "identity": identity, "stage": name})
+        if on_stage is not None:
+            on_stage(name)
 
     stage("baseline")
     repo = Checkpoints(out / "checkpoints")
