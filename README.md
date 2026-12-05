@@ -1,6 +1,7 @@
 <h1 align="center">Tensor Harness Lab</h1>
 
 <p align="center">
+  <a href="https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest">Download</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/guide.md">SDK & CLI</a> ·
   <a href="#measured-results">Research results</a> ·

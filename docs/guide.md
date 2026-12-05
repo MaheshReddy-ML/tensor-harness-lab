@@ -1,5 +1,7 @@
 # SDK, CLI and configuration
 
+The wheel and source distribution are published as GitHub release assets. The core workflow assumes a POSIX host. The supported MLX runtime uses Apple Silicon.
+
 ## Local MLX example
 
 Install on Apple Silicon with `python -m pip install -e '.[mlx]'`. Select the directory containing the snapshot's `config.json`, tokenizer and safetensors files.

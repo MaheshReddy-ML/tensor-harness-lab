@@ -33,5 +33,10 @@ Usage counts are logical prompt tokens and re-encoded output tokens. Matched exe
 
 The evaluator tests a development-authored policy implemented in the separate research harness. The framework provides related deployment primitives and earlier integration tests. These findings do not extend to arbitrary datasets, non-Qwen families, or runtime teacher supervision. Per-run teacher token counts and billing are unavailable. The locked WSP results remain separate.
 
-[Protocol](PROTOCOL.md) · [Aggregate results and intervals](results.json) · [CSV](results.csv) · [Vector figures](figures/)
-\n## Interpretation and supplementary checks\n\nThe chosen optimized configuration reduces token consumption, but its paired exact accuracy relative to BM25 changes by -4.17 pp. The pooled frontier contains unmanaged, no_instructions. The base-prompt ablation and exact-response validity help distinguish retention from student response quality. The closed WSP result remains a separate negative finding. The runtime amendment records the 1.7B batching change, so high-budget latency and memory figures are descriptive.\n\nThe late-query barrier reuses 24 cases across both students. Scores out of 48 after the barrier are unmanaged 4, automatic 6, model_driven 2, instructions 0, optimized 0, bm25 1, no_trim 0, no_instructions 4.\n
+[Protocol](PROTOCOL.md) · [Aggregate results and intervals](results.json) · [CSV](results.csv) · [Figure reproduction](README.md)
+
+## Interpretation and supplementary checks
+
+The chosen optimized configuration reduces token consumption, but its paired exact accuracy relative to BM25 changes by -4.17 pp. The pooled frontier contains unmanaged, no_instructions. The base-prompt ablation and exact-response validity help distinguish retention from student response quality. The closed WSP result remains a separate negative finding. The runtime amendment records the 1.7B batching change, so high-budget latency and memory figures are descriptive.
+
+The late-query barrier reuses 24 cases across both students. Scores out of 48 after the barrier are unmanaged 4, automatic 6, model_driven 2, instructions 0, optimized 0, bm25 1, no_trim 0, no_instructions 4.
