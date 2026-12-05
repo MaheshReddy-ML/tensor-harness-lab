@@ -5,6 +5,7 @@ import json
 import math
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from .backend import MLXStudent, file_digest
@@ -22,6 +23,7 @@ from .harness import Harness, answer
 from .optimize import MODES, Gate, optimize
 from .storage import digest_json, read_json, redact, write_json
 from .teacher import FileTeacher, LocalTeacher, Teacher
+from .terminal import TerminalProgress
 from .weights import Limits
 
 
@@ -91,7 +93,12 @@ def _read_config(path: Path):
 
 
 def run(
-    config_path: Path, out: Path | None, *, dry_run: bool = False, resume: bool = False
+    config_path: Path,
+    out: Path | None,
+    *,
+    dry_run: bool = False,
+    resume: bool = False,
+    on_stage: Callable[[str], None] | None = None,
 ):
     spec, resolve = _read_config(config_path)
     harness = Harness(**spec.get("harness", {}))
@@ -117,6 +124,8 @@ def run(
         }
     if out is None:
         raise ValueError("--out is required for an optimization run")
+    if on_stage is not None:
+        on_stage("loading-student")
     model = MLXStudent(
         model_path,
         thinking=spec["model"].get("thinking", False),
@@ -128,6 +137,8 @@ def run(
         teacher = FileTeacher(teacher_path)
         teacher_revision = file_digest(teacher_path)
     else:
+        if on_stage is not None:
+            on_stage("loading-teacher")
         adapter = MLXStudent(teacher_path, memory_mib=spec["model"].get("memory_mib"))
         teacher = LocalTeacher(
             adapter, opts.get("max_tokens", 640), opts.get("name", "local-mlx")
@@ -150,10 +161,13 @@ def run(
         resume=resume,
         teacher_key=teacher_key,
         teacher_retries=spec.get("teacher_retries", 0),
+        on_stage=on_stage,
     )
 
 
-def benchmark(args):
+def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
+    if on_stage is not None:
+        on_stage("loading-benchmark")
     checkpoint = Checkpoints(args.checkpoints)
     student = MLXStudent(args.model, thinking=args.thinking)
     cases = load_tasks(args.tasks)
@@ -164,6 +178,8 @@ def benchmark(args):
     args.out.mkdir(parents=True, exist_ok=False)
     results = {}
     for label, version in (("reference", args.reference), ("candidate", target)):
+        if on_stage is not None:
+            on_stage(label)
         with checkpoint.use(student, version) as policy:
             results[label] = evaluate(student, policy, cases)
         dump_results(args.out / f"{label}.json", results[label])
@@ -181,6 +197,9 @@ def benchmark(args):
 
 def main():
     parser = argparse.ArgumentParser(prog="thlab")
+    parser.add_argument(
+        "--no-animation", action="store_true", help="disable animated terminal progress"
+    )
     subs = parser.add_subparsers(dest="command", required=True)
     commands = {
         name: subs.add_parser(name)
@@ -194,6 +213,13 @@ def main():
             "export",
         )
     }
+    for name in ("run", "demo", "benchmark", "answer"):
+        commands[name].add_argument(
+            "--no-animation",
+            action="store_true",
+            default=argparse.SUPPRESS,
+            help="disable animated terminal progress",
+        )
     config = commands["run"]
     config.add_argument("config", type=Path)
     config.add_argument("--out", type=Path)
@@ -223,9 +249,12 @@ def main():
         commands[name].add_argument("--version")
     commands["export"].add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    progress = TerminalProgress(disabled=args.no_animation)
     try:
         if args.command == "demo":
-            full = run_demo(args.out, args.mode, args.weak_edit)
+            with progress.activity(f"{args.mode} demo") as stage:
+                full = run_demo(args.out, args.mode, args.weak_edit, on_stage=stage)
+            progress.decisions(full)
             result = {k: full[k] for k in ("original", "active", "decisions")}
         elif args.command == "run":
             if args.timeout is not None:
@@ -244,6 +273,8 @@ def main():
                     command.append("--resume")
                 if args.dry_run:
                     command.append("--dry-run")
+                if args.no_animation:
+                    command.append("--no-animation")
                 try:
                     raise SystemExit(
                         subprocess.run(
@@ -251,17 +282,23 @@ def main():
                         ).returncode
                     )
                 except subprocess.TimeoutExpired:
+                    progress.clear()
                     parser.exit(
                         124, "thlab: run timed out. Completed stages can be resumed.\n"
                     )
-            full = run(args.config, args.out, dry_run=args.dry_run, resume=args.resume)
-            result = (
-                full
-                if args.dry_run
-                else {k: full[k] for k in ("original", "active", "decisions")}
-            )
+            if args.dry_run:
+                result = run(args.config, args.out, dry_run=True, resume=args.resume)
+            else:
+                with progress.activity("Optimization") as stage:
+                    full = run(
+                        args.config, args.out, resume=args.resume, on_stage=stage
+                    )
+                progress.decisions(full)
+                result = {k: full[k] for k in ("original", "active", "decisions")}
         elif args.command == "benchmark":
-            result = benchmark(args)
+            with progress.activity("Paired benchmark") as stage:
+                result = benchmark(args, on_stage=stage)
+            progress.complete("Benchmark complete")
         else:
             repo = Checkpoints(args.checkpoints)
             if args.command == "rollback":
@@ -272,14 +309,20 @@ def main():
                 version = args.version or repo.active()
                 result = {"version": version, **repo.inspect(version)}
             else:
-                student = MLXStudent(args.model, thinking=args.thinking)
-                with repo.use(student) as harness:
-                    raw, visible, decisions, telemetry = answer(
-                        student,
-                        harness,
-                        args.question,
-                        read_json(args.documents, 8 * 1024 * 1024),
-                    )
+                with progress.activity("Student inference") as stage:
+                    if stage is not None:
+                        stage("loading-student")
+                    student = MLXStudent(args.model, thinking=args.thinking)
+                    with repo.use(student) as harness:
+                        if stage is not None:
+                            stage("answering")
+                        raw, visible, decisions, telemetry = answer(
+                            student,
+                            harness,
+                            args.question,
+                            read_json(args.documents, 8 * 1024 * 1024),
+                        )
+                progress.complete("Answer ready")
                 result = {
                     "raw": redact(raw),
                     "visible": visible,

@@ -130,7 +130,7 @@ def cases(split, n, kind):
     return tuple(tasks)
 
 
-def run_demo(out, mode="joint", weak=False):
+def run_demo(out, mode="joint", weak=False, *, on_stage=None):
     student = ToyStudent()
     kind = (
         "lookup"
@@ -148,5 +148,6 @@ def run_demo(out, mode="joint", weak=False):
         mode=mode,
         allowed={"layer.weight": [0, 1]},
         gate=Gate(),
+        on_stage=on_stage,
     )
     return result

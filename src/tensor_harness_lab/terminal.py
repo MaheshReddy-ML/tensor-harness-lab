@@ -1,0 +1,161 @@
+"""Live terminal feedback on stderr, independent of the JSON command output."""
+
+import os
+import re
+import sys
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from threading import Event, Lock, Thread
+from time import monotonic
+
+_CLEAR = "\r\x1b[2K"
+_TEAL = 79
+_LAVENDER = 147
+_AMBER = 215
+_STAGES = {
+    "loading-student": "Loading student",
+    "loading-teacher": "Loading teacher",
+    "loading-benchmark": "Preparing benchmark",
+    "reference": "Evaluating reference",
+    "candidate": "Evaluating candidate",
+    "answering": "Generating answer",
+    "baseline": "Preparing baseline",
+    "evaluate:base:dev": "Reading development traces",
+    "teacher": "Teacher proposal",
+    "evaluate:base:validation": "Validating baseline",
+    "evaluate:base:regression": "Checking baseline regressions",
+    "evaluate:harness:validation": "Validating harness",
+    "evaluate:harness:regression": "Checking harness regressions",
+    "harness-validated": "Saving accepted harness",
+    "evaluate:targeted:validation": "Validating weight edit",
+    "evaluate:targeted:regression": "Checking weight regressions",
+    "evaluate:random_1:validation": "Random control 1",
+    "evaluate:random_2:validation": "Random control 2",
+    "committing": "Saving active checkpoint",
+    "complete": "Checkpoint ready",
+}
+
+
+class TerminalProgress:
+    def __init__(self, disabled: bool = False):
+        self._stream = sys.stderr
+        self.enabled = (
+            not disabled
+            and self._stream.isatty()
+            and os.environ.get("TERM") not in (None, "", "dumb")
+        )
+        self._color = "NO_COLOR" not in os.environ
+        try:
+            "◆⠋▰▱├╰─✓×".encode(self._stream.encoding or "utf-8")
+        except UnicodeEncodeError:
+            self._unicode = False
+        else:
+            self._unicode = True
+        self._lock = Lock()
+        self._started = 0.0
+        self._frame = 0
+        self._stage = "Preparing run"
+
+    def _paint(self, text: str, color: int) -> str:
+        return f"\x1b[38;5;{color}m{text}\x1b[0m" if self._color else text
+
+    def _write(self, text: str) -> None:
+        if self.enabled:
+            try:
+                self._stream.write(text)
+                self._stream.flush()
+            except OSError:
+                self.enabled = False
+
+    def clear(self) -> None:
+        self._write(_CLEAR)
+
+    def _draw(self) -> None:
+        try:
+            width = os.get_terminal_size(self._stream.fileno()).columns or 80
+        except (OSError, ValueError):
+            width = 80
+        spinner = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏" if self._unicode else "|/-\\"
+        lit, dark = ("▰", "▱") if self._unicode else ("=", "-")
+        dot = self._frame % 5
+        wave = dark * dot + lit + dark * (4 - dot)
+        head = f"{spinner[self._frame % len(spinner)]} {wave}  "
+        text = f"{self._stage}  {monotonic() - self._started:.1f}s"
+        self._write(
+            _CLEAR + self._paint(head, _TEAL) + text[: max(width - len(head) - 1, 0)]
+        )
+
+    def _update(self, event: str) -> None:
+        if event in _STAGES:
+            with self._lock:
+                self._stage = _STAGES[event]
+                self._frame += 1
+                self._draw()
+
+    @contextmanager
+    def activity(self, label: str) -> Iterator[Callable[[str], None] | None]:
+        if not self.enabled:
+            yield None
+            return
+        self._started = monotonic()
+        mark = "◆" if self._unicode else "*"
+        self._write(f" {self._paint(mark, _TEAL)} Tensor Harness Lab  /  {label}\n")
+        self._draw()
+        stop = Event()
+
+        def tick() -> None:
+            while not stop.wait(0.09):
+                with self._lock:
+                    self._frame += 1
+                    self._draw()
+
+        worker = Thread(target=tick, name="thlab-terminal", daemon=True)
+        worker.start()
+        try:
+            yield self._update
+        finally:
+            stop.set()
+            worker.join()
+            self.clear()
+
+    def complete(self, label: str) -> None:
+        tail = "╰─" if self._unicode else "+-"
+        self._write(
+            f" {self._paint(tail, _TEAL)} {label}  ({monotonic() - self._started:.1f}s)\n"
+        )
+
+    def decisions(self, report: dict) -> None:
+        if not self.enabled:
+            return
+        branch = "├─" if self._unicode else "+-"
+        for key, label in (
+            ("program", "Proposal"),
+            ("harness", "Harness"),
+            ("weights", "Weight edit"),
+        ):
+            decision = report["decisions"].get(key)
+            if decision is None:
+                continue
+            accepted = decision["accepted"]
+            status = "accepted" if accepted else "rejected"
+            mark = (
+                ("✓" if accepted else "×")
+                if self._unicode
+                else ("+" if accepted else "x")
+            )
+            color = _TEAL if accepted else _AMBER
+            effect = decision.get("effect")
+            gain = f"  {effect['delta_pp']:+.2f} pp" if effect is not None else ""
+            self._write(
+                f" {self._paint(branch, _LAVENDER)} {self._paint(mark, color)} {label} {status}{gain}\n"
+            )
+        checkpoint = report["active"]
+        if not re.fullmatch(r"[0-9a-f]{64}", checkpoint):
+            self.complete("Run complete")
+            return
+        state = (
+            "Original retained"
+            if checkpoint == report["original"]
+            else "Active checkpoint"
+        )
+        self.complete(f"{state} {checkpoint[:12]}")

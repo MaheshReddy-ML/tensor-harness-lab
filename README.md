@@ -35,7 +35,7 @@ thlab demo --mode joint --weak-edit --out "$run_dir"
 thlab inspect --checkpoints "$run_dir/checkpoints"
 ```
 
-The fixture accepts the harness and rejects the weak tensor edit. The run records both decisions. To try a cached model, install the Apple Silicon extra with `python -m pip install '.[mlx]'` and follow the [local model example](docs/guide.md#local-mlx-example).
+The fixture accepts the harness and rejects the weak tensor edit. The run records both decisions. Interactive terminals show live stages and a decision summary on stderr. Add `--no-animation` to turn them off or set `NO_COLOR=1` to keep the motion without color. Stdout remains JSON. To try a cached model, install the Apple Silicon extra with `python -m pip install '.[mlx]'` and follow the [local model example](docs/guide.md#local-mlx-example).
 
 | Mode | What is compared |
 | --- | --- |
