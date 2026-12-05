@@ -1,0 +1,297 @@
+"""Command line entry point."""
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+from .backend import MLXStudent, file_digest
+from .benchmark import (
+    compare,
+    dump_results,
+    evaluate,
+    load_tasks,
+    summarize,
+    verify_splits,
+)
+from .checkpoint import Checkpoints
+from .demo import run_demo
+from .harness import Harness, answer
+from .optimize import MODES, Gate, optimize
+from .storage import digest_json, read_json, redact, write_json
+from .teacher import FileTeacher, LocalTeacher, Teacher
+from .weights import Limits
+
+
+def _fields(value, required, optional, area):
+    if (
+        not isinstance(value, dict)
+        or not required <= value.keys()
+        or value.keys() - required - optional
+    ):
+        raise ValueError(f"Invalid {area} configuration")
+
+
+def _read_config(path: Path):
+    spec = read_json(path, 128 * 1024)
+    _fields(
+        spec,
+        {"model", "teacher", "splits"},
+        {
+            "mode",
+            "harness",
+            "gate",
+            "allowed",
+            "probes",
+            "limits",
+            "teacher_retries",
+        },
+        "optimization",
+    )
+    _fields(spec["model"], {"path"}, {"thinking", "memory_mib"}, "model")
+    if type(spec["model"].get("thinking", False)) is not bool or (
+        "memory_mib" in spec["model"]
+        and (
+            type(spec["model"]["memory_mib"]) is not int
+            or not 512 <= spec["model"]["memory_mib"] <= 262144
+        )
+    ):
+        raise ValueError("Invalid model settings")
+    if not isinstance(spec["teacher"], dict):
+        raise TypeError("Invalid teacher configuration")
+    kind = spec["teacher"].get("kind")
+    if kind not in ("mlx", "file"):
+        raise ValueError("Teacher must be a local file or MLX model")
+    _fields(
+        spec["teacher"],
+        {"kind", "path"},
+        {"max_tokens", "name"} if kind == "mlx" else set(),
+        "teacher",
+    )
+    teacher_budget = spec["teacher"].get("max_tokens", 640)
+    if type(teacher_budget) is not int or not 64 <= teacher_budget <= 2048:
+        raise ValueError("Invalid teacher token limit")
+    _fields(spec["splits"], {"dev", "validation", "regression"}, set(), "splits")
+    if spec.get("mode", "joint") not in MODES:
+        raise ValueError("Invalid optimization mode")
+    if (
+        type(spec.get("teacher_retries", 0)) is not int
+        or not 0 <= spec.get("teacher_retries", 0) <= 3
+    ):
+        raise ValueError("Invalid teacher retry count")
+
+    def resolve(raw):
+        if not isinstance(raw, str) or not raw or len(raw) > 4096:
+            raise ValueError("Expected a local filesystem path")
+        return (path.parent / raw).resolve(strict=True)
+
+    return spec, resolve
+
+
+def run(
+    config_path: Path, out: Path | None, *, dry_run: bool = False, resume: bool = False
+):
+    spec, resolve = _read_config(config_path)
+    harness = Harness(**spec.get("harness", {}))
+    limits = Limits(**spec.get("limits", {}))
+    gate = Gate(**spec.get("gate", {}))
+    names = ("dev", "validation", "regression")
+    splits = tuple(load_tasks(resolve(spec["splits"][key])) for key in names)
+    verify_splits(*splits)
+    model_path = resolve(spec["model"]["path"])
+    teacher_path = resolve(spec["teacher"]["path"])
+    mode = spec.get("mode", "joint")
+    allowed = spec.get("allowed", {})
+    probes = spec.get("probes", [])
+    from .weights import validate_permissions
+
+    validate_permissions(allowed, probes)
+    if dry_run:
+        return {
+            "valid": True,
+            "mode": mode,
+            "teacher": spec["teacher"]["kind"],
+            "sizes": dict(zip(names, map(len, splits), strict=True)),
+        }
+    if out is None:
+        raise ValueError("--out is required for an optimization run")
+    model = MLXStudent(
+        model_path,
+        thinking=spec["model"].get("thinking", False),
+        memory_mib=spec["model"].get("memory_mib"),
+    )
+    opts = spec["teacher"]
+    teacher: Teacher
+    if opts["kind"] == "file":
+        teacher = FileTeacher(teacher_path)
+        teacher_revision = file_digest(teacher_path)
+    else:
+        adapter = MLXStudent(teacher_path, memory_mib=spec["model"].get("memory_mib"))
+        teacher = LocalTeacher(
+            adapter, opts.get("max_tokens", 640), opts.get("name", "local-mlx")
+        )
+        teacher_revision = adapter.fingerprint()
+    teacher_key = digest_json([opts, teacher_revision, spec["model"].get("memory_mib")])
+    return optimize(
+        model,
+        teacher,
+        harness,
+        splits[0],
+        splits[1],
+        splits[2],
+        out,
+        mode=mode,
+        allowed=allowed,
+        probes=probes,
+        limits=limits,
+        gate=gate,
+        resume=resume,
+        teacher_key=teacher_key,
+        teacher_retries=spec.get("teacher_retries", 0),
+    )
+
+
+def benchmark(args):
+    checkpoint = Checkpoints(args.checkpoints)
+    student = MLXStudent(args.model, thinking=args.thinking)
+    cases = load_tasks(args.tasks)
+    if args.exclude:
+        verify_splits(*(load_tasks(p) for p in args.exclude), cases)
+    manifest = checkpoint.inspect(args.reference)
+    target = args.candidate or checkpoint.active()
+    args.out.mkdir(parents=True, exist_ok=False)
+    results = {}
+    for label, version in (("reference", args.reference), ("candidate", target)):
+        with checkpoint.use(student, version) as policy:
+            results[label] = evaluate(student, policy, cases)
+        dump_results(args.out / f"{label}.json", results[label])
+    report = {
+        "base": manifest["base"],
+        "reference": args.reference,
+        "candidate": target,
+        "tasks_sha256": file_digest(args.tasks),
+        "arms": {k: summarize(v) for k, v in results.items()},
+        "contrast": compare(results["reference"], results["candidate"]),
+    }
+    write_json(args.out / "report.json", report)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="thlab")
+    subs = parser.add_subparsers(dest="command", required=True)
+    commands = {
+        name: subs.add_parser(name)
+        for name in (
+            "run",
+            "demo",
+            "benchmark",
+            "answer",
+            "rollback",
+            "inspect",
+            "export",
+        )
+    }
+    config = commands["run"]
+    config.add_argument("config", type=Path)
+    config.add_argument("--out", type=Path)
+    config.add_argument("--dry-run", action="store_true")
+    config.add_argument("--resume", action="store_true")
+    config.add_argument(
+        "--timeout", type=float, help="wall-clock seconds for the run subprocess"
+    )
+    demo = commands["demo"]
+    demo.add_argument("--out", type=Path, required=True)
+    demo.add_argument("--mode", choices=MODES, default="joint")
+    demo.add_argument("--weak-edit", action="store_true")
+    for name in ("benchmark", "answer", "rollback", "inspect", "export"):
+        commands[name].add_argument("--checkpoints", type=Path, required=True)
+    for name in ("benchmark", "answer"):
+        commands[name].add_argument("--model", type=Path, required=True)
+        commands[name].add_argument("--thinking", action="store_true")
+    bench = commands["benchmark"]
+    bench.add_argument("--reference", required=True)
+    bench.add_argument("--candidate")
+    bench.add_argument("--tasks", type=Path, required=True)
+    bench.add_argument("--exclude", type=Path, nargs="+")
+    bench.add_argument("--out", type=Path, required=True)
+    commands["answer"].add_argument("question")
+    commands["answer"].add_argument("--documents", type=Path, required=True)
+    for name in ("rollback", "inspect", "export"):
+        commands[name].add_argument("--version")
+    commands["export"].add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        if args.command == "demo":
+            full = run_demo(args.out, args.mode, args.weak_edit)
+            result = {k: full[k] for k in ("original", "active", "decisions")}
+        elif args.command == "run":
+            if args.timeout is not None:
+                if not math.isfinite(args.timeout) or not 0 < args.timeout <= 86400:
+                    raise ValueError("--timeout must be between 0 and 86400 seconds")
+                command = [
+                    sys.executable,
+                    "-m",
+                    "tensor_harness_lab.cli",
+                    "run",
+                    str(args.config),
+                ]
+                if args.out is not None:
+                    command += ["--out", str(args.out)]
+                if args.resume:
+                    command.append("--resume")
+                if args.dry_run:
+                    command.append("--dry-run")
+                try:
+                    raise SystemExit(
+                        subprocess.run(
+                            command, timeout=args.timeout, check=False
+                        ).returncode
+                    )
+                except subprocess.TimeoutExpired:
+                    parser.exit(
+                        124, "thlab: run timed out. Completed stages can be resumed.\n"
+                    )
+            full = run(args.config, args.out, dry_run=args.dry_run, resume=args.resume)
+            result = (
+                full
+                if args.dry_run
+                else {k: full[k] for k in ("original", "active", "decisions")}
+            )
+        elif args.command == "benchmark":
+            result = benchmark(args)
+        else:
+            repo = Checkpoints(args.checkpoints)
+            if args.command == "rollback":
+                result = {"active": repo.rollback(args.version)}
+            elif args.command == "export":
+                result = {"version": repo.export(args.out, args.version)}
+            elif args.command == "inspect":
+                version = args.version or repo.active()
+                result = {"version": version, **repo.inspect(version)}
+            else:
+                student = MLXStudent(args.model, thinking=args.thinking)
+                with repo.use(student) as harness:
+                    raw, visible, decisions, telemetry = answer(
+                        student,
+                        harness,
+                        args.question,
+                        read_json(args.documents, 8 * 1024 * 1024),
+                    )
+                result = {
+                    "raw": redact(raw),
+                    "visible": visible,
+                    "decisions": decisions,
+                    "telemetry": telemetry,
+                }
+    except KeyboardInterrupt:
+        parser.exit(130, "thlab: interrupted. Completed stages can be resumed.\n")
+    except (ValueError, TypeError, OSError, KeyError, ImportError, RuntimeError) as exc:
+        parser.exit(2, f"thlab: {redact(str(exc))}\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+name: Research artifact question
+description: Ask about benchmark data, measurements or reproduction
+body:
+  - type: textarea
+    id: record
+    attributes:
+      label: Which artifact or outcome?
+      description: Provide the aggregate file, policy and metric, plus a way to verify the concern.
+    validations:
+      required: true

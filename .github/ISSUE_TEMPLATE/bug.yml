@@ -1,0 +1,21 @@
+name: Bug report
+description: Report reproducible framework behavior
+title: "[Bug] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction
+      description: Include commands, package and Python versions, and sanitized output. Keep model files, credentials and private tasks out of the report.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: backend
+    attributes:
+      label: Backend and model format

@@ -1,0 +1,239 @@
+"""Text adapter contract and local reference backends."""
+
+from __future__ import annotations
+
+import hashlib
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Protocol
+
+import numpy as np
+
+from .storage import read_json
+
+
+@dataclass(frozen=True)
+class Generation:
+    text: str
+    output_tokens: int
+    seconds: float
+    peak_gib: float | None = None
+    processed_tokens: int | None = None
+
+
+class TensorSnapshot(Protocol):
+    @property
+    def shape(self) -> Sequence[int]: ...
+
+
+class Student(Protocol):
+    @property
+    def context_limit(self) -> int: ...
+
+    def encode(self, text: str) -> list[int]: ...
+    def decode(self, tokens: Sequence[int]) -> str: ...
+    def prompt(self, system: str, user: str) -> list[int]: ...
+    def generate(self, tokens: list[int], cap: int) -> Generation: ...
+    def tensor(self, name: str) -> np.ndarray: ...
+    def store_tensor(self, name: str, value: np.ndarray) -> dict[str, Any]: ...
+    def restore_tensor(self, name: str, snapshot: object) -> None: ...
+    def snapshot_tensor(self, name: str) -> TensorSnapshot: ...
+    def activation(
+        self, module: str, tokens: list[int]
+    ) -> tuple[np.ndarray, np.ndarray]: ...
+    def fingerprint(self) -> str: ...
+
+
+def file_digest(path: Path) -> str:
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def array_digest(value: np.ndarray) -> str:
+    h = hashlib.sha256(f"{value.dtype}:{value.shape}:".encode())
+    h.update(memoryview(np.ascontiguousarray(value)).cast("B"))
+    return h.hexdigest()
+
+
+class MLXStudent:
+    """Local MLX-LM text snapshot. Dense matrix edits preserve native dtype."""
+
+    def __init__(
+        self, directory: Path, *, thinking: bool = False, memory_mib: int | None = None
+    ):
+        self.directory = directory.resolve(strict=True)
+        config = read_json(self.directory / "config.json", 1024 * 1024)
+        if (
+            not isinstance(config, dict)
+            or "model_file" in config
+            or "vision_config" in config
+            or "text_config" in config
+            or config.get("model_type") not in ("qwen2", "qwen3")
+        ):
+            raise ValueError("Expected a built-in text-only Qwen2 or Qwen3 model")
+        self.context_limit = config.get("max_position_embeddings", 4096)
+        if (
+            type(self.context_limit) is not int
+            or not 32 <= self.context_limit <= 2_000_000
+        ):
+            raise ValueError("Invalid model context limit")
+        if type(thinking) is not bool:
+            raise ValueError("thinking must be a boolean")
+        if memory_mib is not None and (
+            type(memory_mib) is not int or not 512 <= memory_mib <= 262144
+        ):
+            raise ValueError("memory_mib must be between 512 and 262144")
+        import mlx.core as mx
+        from mlx_lm import load
+
+        self.thinking = thinking
+        self.mx = mx
+        self.memory_mib = memory_mib
+        prior = (
+            mx.set_memory_limit(memory_mib * 2**20) if memory_mib is not None else None
+        )
+        try:
+            self.model, self.tokenizer = load(
+                str(self.directory), tokenizer_config={"trust_remote_code": False}
+            )
+            self.model.eval()
+        finally:
+            if prior is not None:
+                mx.set_memory_limit(prior)
+        self._fingerprint: str | None = None
+
+    def fingerprint(self, *, refresh: bool = False) -> str:
+        if self._fingerprint is None or refresh:
+            h = hashlib.sha256(f"mlx-lm:thinking={self.thinking}\n".encode())
+            for path in sorted(self.directory.iterdir()):
+                if path.is_file() and path.suffix in {
+                    ".json",
+                    ".safetensors",
+                    ".txt",
+                    ".model",
+                    ".tiktoken",
+                    ".jinja",
+                }:
+                    h.update(f"{path.name}:{file_digest(path)}\n".encode())
+            self._fingerprint = h.hexdigest()
+        return self._fingerprint
+
+    def encode(self, text):
+        return self.tokenizer.encode(text, add_special_tokens=False)
+
+    def decode(self, tokens):
+        return self.tokenizer.decode(list(tokens))
+
+    def prompt(self, system, user):
+        return list(
+            self.tokenizer.apply_chat_template(
+                [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                tokenize=True,
+                add_generation_prompt=True,
+                enable_thinking=self.thinking,
+            )
+        )
+
+    def generate(self, tokens, cap):
+        import time
+
+        from mlx_lm import generate
+
+        self.mx.reset_peak_memory()
+        start = time.perf_counter()
+        prior = (
+            self.mx.set_memory_limit(self.memory_mib * 2**20)
+            if self.memory_mib is not None
+            else None
+        )
+        try:
+            raw = generate(
+                self.model, self.tokenizer, prompt=tokens, max_tokens=cap, verbose=False
+            )
+        finally:
+            if prior is not None:
+                self.mx.set_memory_limit(prior)
+        return Generation(
+            raw,
+            len(self.encode(raw)),
+            time.perf_counter() - start,
+            self.mx.get_peak_memory() / 2**30,
+        )
+
+    def _parent(self, path):
+        parent_path, _, terminal = path.rpartition(".")
+        if not parent_path:
+            return self.model, terminal
+        return dict(self.model.named_modules())[parent_path], terminal
+
+    def snapshot_tensor(self, name):
+        parent, attr = self._parent(name)
+        value = getattr(parent, attr)
+        if value.ndim != 2 or value.dtype not in (
+            self.mx.bfloat16,
+            self.mx.float16,
+            self.mx.float32,
+        ):
+            raise ValueError(f"{name} must be a dense floating-point matrix")
+        return value
+
+    def restore_tensor(self, name, snapshot):
+        parent, attr = self._parent(name)
+        setattr(parent, attr, snapshot)
+
+    def tensor(self, name):
+        return np.array(self.snapshot_tensor(name).astype(self.mx.float32))
+
+    def store_tensor(self, name, value):
+        original = self.snapshot_tensor(name)
+        if tuple(original.shape) != tuple(value.shape) or not np.isfinite(value).all():
+            raise ValueError("Invalid replacement tensor")
+        replacement = self.mx.array(value).astype(original.dtype)
+        self.mx.eval(replacement)
+        before = np.array(original.astype(self.mx.float32))
+        rounded = np.array(replacement.astype(self.mx.float32))
+        if not np.isfinite(rounded).all():
+            raise ValueError("Replacement overflow in stored precision")
+        self.restore_tensor(name, replacement)
+        return {
+            "dtype": str(replacement.dtype),
+            "changed": int(np.count_nonzero(rounded != before)),
+            "frobenius": float(np.linalg.norm(rounded - before)),
+            "digest": array_digest(rounded),
+        }
+
+    def activation(self, module, tokens):
+        from mlx import nn
+
+        mx = self.mx
+        original = dict(self.model.named_modules())[module]
+        path, _, slot = module.rpartition(".")
+        owner = dict(self.model.named_modules())[path] if path else self.model
+
+        class Tap(nn.Module):
+            def __init__(self, base):
+                super().__init__()
+                self.base = base
+
+            def __call__(self, value):
+                result = self.base(value)
+                self.captured = (
+                    value[0, -1].astype(mx.float32),
+                    result[0, -1].astype(mx.float32),
+                )
+                return result
+
+        if not slot or slot.isdecimal():
+            raise ValueError("Select a named projection submodule")
+        tap = Tap(original)
+        setattr(owner, slot, tap)
+        try:
+            self.model(mx.array([tokens]))
+            mx.eval(*tap.captured)
+            return tuple(np.array(v) for v in tap.captured)
+        finally:
+            setattr(owner, slot, original)

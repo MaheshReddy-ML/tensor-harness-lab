@@ -1,0 +1,18 @@
+# Tensor Harness Lab threat model
+
+## Scope and assumptions
+
+The maintainer or researcher runs the CLI or SDK locally under one OS account. The working directory and installed dependencies are trusted. Proposals, task documents and generated actions are untrusted. Snapshot files and checkpoint overlays must come from reviewed sources. The package has no server or builtin remote teacher provider.
+
+| Boundary | Risk and priority | Verified control and residual risk |
+| --- | --- | --- |
+| Teacher → tensor interpreter | Unauthorized writes or arbitrary execution. High impact | A bounded strict JSON program supports two named operations. Exact names and indices, dimensions, finite floats, write budget and norm are checked. No opcode calls a shell, interpreter or network. Native NumPy and MLX remain in the trusted computing base. |
+| Snapshot → MLX loader | A local configuration can request custom Python. High impact | The adapter rejects `model_file` and non-allowlisted architectures before invoking MLX-LM. Tokenizer remote code is disabled. Treat parser, metadata and supply-chain exploits in dependencies as residual risks. |
+| Documents → student → harness | An injected instruction can change the answer or manipulate context. Medium likelihood, bounded effect | Source IDs are constrained, action objects are parsed as data, and get/compact can only access records supplied for the current task. Action and context budgets bound repeated actions. This limits system capabilities. It does not establish adversarial answer accuracy. |
+| Run store → deployment | Incompatible patches, corruption, symlink traversal or interrupted promotion. High impact | Paths derive from fixed IDs, overlays use digested manifests and bounded FP32 NPY tensors with pickle disabled, and the active pointer is atomically replaced after validation. Model fingerprints bind the base. Digests detect corruption. They do not authenticate a malicious store writer who can replace both a manifest and its trusted pointer. |
+| Teacher provider → external service | Confidential evidence disclosure. High impact | Builtin providers operate locally. A custom SDK provider receives bounded development evidence and is trusted host code. It controls authorization, data transfer, credentials and deadlines. An adapter can transfer any data it receives. |
+| Reports → logs or uploads | Credential or data disclosure. Medium likelihood, high possible impact | Private run directories and atomic private files. Recognizable credentials and known environment-secret values are redacted from developer traces and CLI errors. Tasks, documents, answers and model outputs remain sensitive and must be reviewed before sharing. |
+| Workload → host | Exhausted time, RAM or storage. Medium | Tensor, context, task, probe and action bounds reduce exposure. CLI supervision can kill a timed-out run process. MLX allocator limits are advisory and do not cap all host memory. Stage caches may grow with the dataset. |
+| CI and installation → runtime | Dependency or release tampering. High impact | CI uses read-only PR permissions and immutable action pins. Lockfiles, advisory checks and release SHA-256 manifests document resolved dependencies. Use trusted release channels and OS isolation for higher-risk deployments. |
+
+Privileged local writers, concurrent mutation of model snapshots, malicious native dependencies and multi-tenant isolation are outside the local trust model. A deployment service needs a dedicated worker, isolated filesystem and credential policy. Use a single optimizer per run directory and serialize active-pointer changes. Never turn an unreviewed proposal into executable host code.

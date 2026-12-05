@@ -1,0 +1,12 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "memory_bytes": 17179869184,
+  "python": "3.12.12",
+  "packages": {
+    "mlx": "0.32.0",
+    "mlx-lm": "0.31.3",
+    "numpy": "1.26.4",
+    "matplotlib": "3.10.8",
+    "pyarrow": "24.0.0"
+  }
+}

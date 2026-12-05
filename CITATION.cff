@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the software version. Cite the companion study for the experimental results."
+type: software
+title: Tensor Harness Lab
+authors:
+  - given-names: Mahesh
+version: 1.0.0
+date-released: 2026-12-05
+repository-code: https://github.com/MaheshReddy-ML/tensor-harness-lab
+license: Apache-2.0
+references:
+  - type: manuscript
+    title: "Teacher-Guided Context Optimization for Small Language Models: A Controlled Study of Weight-Space Programming and Harness Efficiency"
+    authors:
+      - given-names: Mahesh
+    year: 2026

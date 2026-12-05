@@ -1,0 +1,112 @@
+# SDK, CLI and configuration
+
+## Local MLX example
+
+Install on Apple Silicon with `python -m pip install -e '.[mlx]'`. Select the directory containing the snapshot's `config.json`, tokenizer and safetensors files.
+
+```sh
+MODEL=/absolute/path/to/text-model-snapshot
+scratch="$(mktemp -d)"
+python examples/make_mlx_example.py "$MODEL" --small --out "$scratch/example"
+thlab run "$scratch/example/config.json" --dry-run
+thlab run "$scratch/example/config.json" --out "$scratch/run" --timeout 300
+thlab inspect --checkpoints "$scratch/run/checkpoints"
+```
+
+The small fixture exercises scoring and intentionally falls short of the default promotion sample size. Omit `--small` for the larger synthetic workflow. Neither fixture estimates real-world capability. The built-in file teacher reads a checked-in or developer-authored local proposal. Set `teacher.kind` to `mlx` and provide a local Qwen snapshot to generate one proposal from development evidence.
+
+## CLI
+
+| Command | Purpose |
+| --- | --- |
+| `thlab demo --mode joint --weak-edit --out DIR` | Run deterministic software validation with an intentionally weak edit |
+| `thlab run CONFIG --out DIR` | Evaluate one intervention |
+| `thlab run CONFIG --dry-run` | Validate configuration, permission structure, files and split separation without loading models |
+| `thlab run CONFIG --out DIR --resume` | Resume a recorded run with identical inputs |
+| `thlab benchmark --model MODEL --checkpoints DIR --reference ID --tasks FILE --exclude DEV VAL REG --out DIR` | Paired comparison against a frozen candidate on an independent task file |
+| `thlab inspect --checkpoints DIR` | Verify and show the current overlay manifest |
+| `thlab export --checkpoints DIR --out NEW_DIR` | Copy one verified overlay into a new local directory |
+| `thlab answer QUESTION --model MODEL --checkpoints DIR --documents FILE` | Run student-only inference |
+| `thlab rollback --checkpoints DIR [--version ID]` | Restore a prior compatible overlay |
+
+`run --timeout SECONDS` supervises a local process. A deadline exits with code 124. Keyboard interruption exits with code 130. `run.json` records the most recent stage. Resume reuses completed arm ledgers and a valid saved proposal. An interrupted arm restarts in full. Use a fresh directory after changing configuration or repairing corruption. A completed resume returns the saved report. An explicit rollback remains in effect.
+
+## Configuration
+
+Relative paths resolve against the configuration file. Configurations are trusted local inputs.
+
+| Field | Purpose |
+| --- | --- |
+| `model.path` | Required local, text-only Qwen2 or Qwen3 snapshot |
+| `model.thinking`, `model.memory_mib` | Chat template flag and optional MLX allocator guideline |
+| `teacher` | `{"kind":"file","path":"proposal.json"}` or `mlx` with local path and optional bounded `max_tokens` |
+| `splits` | Three JSON paths under `dev`, `validation`, and `regression` |
+| `mode` | `harness-only`, `wsp-only`, or `joint` |
+| `harness` | Baseline `retention`, `instruction`, `budget`, `generation_cap`, `document_cap`, `compaction_cap`, `student_actions` |
+| `allowed` | Exact dense tensors and permitted column indices. A null column list permits choosing columns within global limits |
+| `probes` | Optional probe IDs, projection modules, and development-only case-ID pairs |
+| `limits` | Tensor interpreter size, operation, norm and entry bounds |
+| `gate` | Minimum cases and gain, paired significance, maximum regressions, optional maximum input ratio |
+| `teacher_retries` | Up to three retries. SDK providers must signal a transient `TeacherUnavailable` |
+
+A task has `id`, `question`, `documents` and `answer`, with optional `support`, `group` and `budget`. Document IDs accept letters, digits, underscores and hyphens. Keep final cases outside this config. Supply development, validation and regression files to `benchmark --exclude` for an overlap check. Similar paraphrases and pretraining exposure require separate dataset review.
+
+## Tensor programs and mode selection
+
+A proposal is one JSON object with optional `harness`, `edits` and `rationale`. `harness` may set the instruction, retention rule, compaction cap and student-action budget. In WSP-only mode give a tensor allowlist and an `edits` array. In joint mode combine the two, and each stage must pass its relevant gate.
+
+```json
+{
+  "edits": [
+    {
+      "op": "project_out",
+      "tensor": "model.layers.7.mlp.down_proj.weight",
+      "probe": "development-contrast",
+      "count": 4,
+      "strength": 0.5
+    }
+  ],
+  "rationale": "Test a prespecified development contrast."
+}
+```
+
+The probe requires a matching module and actual development case pairs. `rank_one` takes explicit `columns`, `left`, `right` and `strength`. Use `thlab demo --mode wsp-only` to execute a complete rank-one example with a small fixture. Dense edits and the prompt-based candidate gate are experimental. The interpreter does not grant filesystem or network capabilities to proposals.
+
+## Python SDK
+
+`Harness` configures context; `Task` describes one evaluation record. `evaluate`, `summarize`, `compare`, and `pareto` provide evaluation building blocks. `optimize` accepts an adapter, teacher, baseline, and three disjoint splits. `Checkpoints` manages overlay deployment. `Student` and `Teacher` are the extension protocols in `backend` and `teacher`.
+
+```python
+from pathlib import Path
+from tensor_harness_lab import Checkpoints, MLXStudent, answer
+
+student = MLXStudent(Path("/path/to/the/same/base/snapshot"))
+store = Checkpoints(Path("student-export"))
+with store.use(student) as policy:
+    raw, visible, decisions, telemetry = answer(
+        student, policy, "What code was approved?", {"record": "The approved code is X17."}
+    )
+```
+
+SDK calls are synchronous. Implement deadlines and transport policy inside any custom provider, and use a stable `teacher_key` for resume. A backend instance with a temporary tensor overlay must be used serially.
+
+## Deployment and rollback
+
+```sh
+thlab export --checkpoints "$scratch/run/checkpoints" --out "$scratch/student-export"
+thlab answer 'What code was approved?' --model "$MODEL" \
+  --checkpoints "$scratch/student-export" --documents examples/documents.json
+thlab rollback --checkpoints "$scratch/run/checkpoints" --version ORIGINAL_ID
+```
+
+An export carries one overlay and a pointer. It requires the original base weights. Use the full run store for rollback history. Pass `--thinking` if the base was configured with thinking enabled. Keep exports local unless separately authorized to distribute the artifact.
+
+## Measurement and troubleshooting
+
+The gate uses paired exact-match wins/losses and unrelated regression loss counts. Resource summaries report logical tokens, calls, elapsed generation time, context utilization, and peak allocator memory where available. The observed validation frontier is descriptive. Bootstrap or clustered designs should be implemented by the researcher when the cases are dependent. The SDK's normal interval is descriptive and can be degenerate at a ceiling or with no discordant pairs.
+
+- If a candidate fails the gate, inspect `report.json` and the recorded check results.
+- If a snapshot fails to load, check that it uses a built-in text-only Qwen architecture and has its tokenizer and weights present locally.
+- If MLX runs out of memory, select a smaller compatible snapshot, lower the context budget or apply a process deadline. The MLX allocator limit is a guideline.
+- If resume refuses a run, verify its base, splits, teacher and configuration hashes. Start a fresh run for new inputs.
+- If the candidate is quantized, use it for harness optimization or inference. Packed-weight mutation is unsupported.

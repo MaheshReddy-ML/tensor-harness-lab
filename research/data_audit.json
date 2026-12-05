@@ -1,0 +1,9 @@
+{
+  "final_cases": 192,
+  "dev_cases": 24,
+  "duplicate_support_text_in_distractors": 0,
+  "literal_answer_occurrence_in_non_support_cases_excluding_short_answers": 36,
+  "average_support_relative_position": 0.5280877871418971,
+  "dataset_sha256": "619fe077607660d8ec4b42bc1351d443d38b70b4a792d52580038aa26c481bf1",
+  "audit_scope": "Case identities, original support text, and arbitrary distractor answer occurrences. The context adapter receives neither gold answers nor support IDs."
+}

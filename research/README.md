@@ -1,0 +1,16 @@
+# Research evidence
+
+**Teacher-Guided Context Optimization for Small Language Models: A Controlled Study of Weight-Space Programming and Harness Efficiency**, Mahesh (2026). The local IEEE-format publication package is a separate deliverable. The repository provides citation metadata and aggregate evidence.
+
+| Artifact | Contents |
+| --- | --- |
+| [Protocol](PROTOCOL.md) | Locked design and endpoints |
+| [Results CSV](results.csv) | 192 arm/model/budget or task-family aggregates |
+| [Results JSON](results.json) | Case-clustered confidence intervals, component contrasts and frontiers |
+| [Runtime amendment](RUNTIME_AMENDMENT.md) | 1.7B Metal recovery and timing caveats |
+| [Late-query check](LATE_QUERY.md) | Secondary delayed-query evaluation |
+| [Published numbers](../docs/harness_generalization.md) | Interpretation, including the ablation and accuracy regression |
+
+`python research/audit_locked_results.py research` validates the aggregate counts, efficiency ratios and paired intervals used in the paper. With Matplotlib installed, `python research/plot_publication.py` redraws the three publication figures from the same aggregates. The separate research archive is required for regenerating item-level results. No raw datasets, item traces, unpublished manuscript, or model snapshots are distributed here.
+
+The SDK tests validate software behavior. They do not supply new empirical evidence of WSP or harness efficacy.

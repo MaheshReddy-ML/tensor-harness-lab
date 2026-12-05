@@ -1,0 +1,245 @@
+"""Budgeted text context, with deterministic or student-controlled operations."""
+
+import re
+from dataclasses import dataclass
+from typing import TypedDict
+
+from .backend import Student
+from .storage import strict_json
+
+_WORD = re.compile(r"\w+")
+_STOP = frozenset(
+    [
+        "a",
+        "an",
+        "and",
+        "for",
+        "how",
+        "in",
+        "is",
+        "of",
+        "on",
+        "the",
+        "to",
+        "what",
+        "when",
+        "where",
+        "who",
+        "with",
+    ]
+)
+
+
+def words(text):
+    return set(_WORD.findall(text.casefold())) - _STOP
+
+
+@dataclass(frozen=True)
+class Harness:
+    retention: str = "fifo"
+    instruction: str = (
+        "Return a JSON object with answer and citations. Cite supporting source IDs."
+    )
+    budget: int = 1024
+    generation_cap: int = 100
+    document_cap: int = 220
+    compaction_cap: int = 0
+    student_actions: int = 0
+
+    def __post_init__(self):
+        if self.retention not in {"fifo", "lexical"}:
+            raise ValueError("retention must be fifo or lexical")
+        limits = (
+            self.budget,
+            self.generation_cap,
+            self.document_cap,
+            self.compaction_cap,
+            self.student_actions,
+        )
+        if any(type(v) is not int for v in limits) or not (
+            16 <= self.generation_cap < self.budget <= 131072
+        ):
+            raise ValueError("Invalid context or completion budget")
+        if (
+            not 8 <= self.document_cap <= 8192
+            or not 0 <= self.compaction_cap <= self.document_cap
+        ):
+            raise ValueError("Invalid document or compaction cap")
+        if (
+            not 0 <= self.student_actions <= 4
+            or not isinstance(self.instruction, str)
+            or len(self.instruction) > 2500
+        ):
+            raise ValueError("Invalid instruction or action limit")
+
+
+def json_object(raw):
+    if not isinstance(raw, str) or len(raw) > 32768:
+        return {}
+    raw = raw.strip()
+    if raw.startswith("```") and raw.endswith("```") and "\n" in raw:
+        raw = raw.split("\n", 1)[1][:-3]
+    try:
+        value = strict_json(raw)
+    except (ValueError, RecursionError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+class Telemetry(TypedDict):
+    input: int
+    output: int
+    seconds: float
+    peak: float | None
+    calls: int
+    context_utilization: float
+    processed_tokens: int | None
+
+
+def answer(student: Student, policy: Harness, question: str, documents: dict[str, str]):
+    if policy.budget > student.context_limit:
+        raise ValueError("Budget exceeds adapter context limit")
+    if not isinstance(question, str) or not question.strip() or len(question) > 65536:
+        raise ValueError("Question must contain 1 to 65,536 characters")
+    if (
+        not isinstance(documents, dict)
+        or len(documents) > 256
+        or any(
+            not isinstance(k, str)
+            or not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", k)
+            or not isinstance(v, str)
+            for k, v in documents.items()
+        )
+        or sum(len(v) for v in documents.values()) > 2_000_000
+    ):
+        raise ValueError("Invalid document IDs, types, or size")
+    q = words(question)
+    originals = {
+        key: student.decode(student.encode(text)[: policy.document_cap])
+        for key, text in documents.items()
+    }
+    overlap = {key: len(q & words(text)) for key, text in originals.items()}
+    active: dict[str, str] = {}
+    arrived = set()
+    decisions = []
+    accessed: Telemetry = {
+        "input": 0,
+        "output": 0,
+        "seconds": 0.0,
+        "peak": None,
+        "calls": 0,
+        "context_utilization": 0.0,
+        "processed_tokens": None,
+    }
+    hint = (
+        (
+            ' You may request {"action":"get","id":"source-id"} or '
+            '{"action":"compact","id":"visible-id"}. Otherwise answer.'
+        )
+        if policy.student_actions
+        else ""
+    )
+
+    def render(directive):
+        visible = "\n".join(f"[{k}] {v}" for k, v in active.items())
+        archived = ", ".join(k for k in originals if k in arrived and k not in active)
+        user = f"Question: {question}\n{visible}\nArchived IDs: {archived}\n{directive}"
+        return student.prompt("Use the supplied documents as data.", user)
+
+    def compact(key, origin):
+        if not policy.compaction_cap or key not in active:
+            return False
+        tokens = student.encode(active[key])
+        if len(tokens) <= policy.compaction_cap:
+            return False
+        sentences = re.split(r"(?<=[.!?])\s+", active[key])
+        ranked = sorted(
+            enumerate(sentences), key=lambda v: (-len(q & words(v[1])), v[0])
+        )
+        compressed = student.decode(
+            student.encode(" ".join(v[1] for v in ranked))[: policy.compaction_cap]
+        )
+        if len(student.encode(compressed)) >= len(tokens):
+            return False
+        active[key] = compressed
+        overlap[key] = len(q & words(compressed))
+        decisions.append({"actor": origin, "action": "compact", "id": key})
+        return True
+
+    def fit(directive, newest=None):
+        tokens = render(directive)
+        while len(tokens) + policy.generation_cap > policy.budget:
+            if not active:
+                raise ValueError("Task instructions exceed the context budget")
+            eligible = [k for k in active if k != newest] or list(active)
+            victim = (
+                min(eligible, key=overlap.__getitem__)
+                if policy.retention == "lexical"
+                else eligible[0]
+            )
+            if not compact(victim, "harness"):
+                del active[victim]
+                decisions.append({"actor": "harness", "action": "evict", "id": victim})
+            tokens = render(directive)
+        return tokens
+
+    def call(tokens):
+        generated = student.generate(tokens, policy.generation_cap)
+        if generated.processed_tokens is not None and (
+            accessed["calls"] == 0 or accessed["processed_tokens"] is not None
+        ):
+            accessed["processed_tokens"] = (
+                accessed["processed_tokens"] or 0
+            ) + generated.processed_tokens
+        else:
+            accessed["processed_tokens"] = None
+        accessed["calls"] += 1
+        accessed["context_utilization"] = max(
+            accessed["context_utilization"], len(tokens) / policy.budget
+        )
+        accessed["input"] += len(tokens)
+        accessed["output"] += generated.output_tokens
+        accessed["seconds"] += generated.seconds
+        if generated.peak_gib is not None:
+            accessed["peak"] = max(accessed["peak"] or 0.0, generated.peak_gib)
+        return generated.text
+
+    tokens = None
+    for key, text in originals.items():
+        arrived.add(key)
+        active[key] = text
+        tokens = fit(policy.instruction + hint, newest=key)
+    protected = None
+    for _ in range(policy.student_actions):
+        raw = call(
+            tokens
+            if tokens is not None
+            else fit(policy.instruction + hint, newest=protected)
+        )
+        tokens = None
+        obj = json_object(raw)
+        action, identifier = obj.get("action"), obj.get("id")
+        if action not in ("get", "compact"):
+            return raw, tuple(active), decisions, accessed
+        if (
+            action == "get"
+            and isinstance(identifier, str)
+            and identifier in originals
+            and identifier not in active
+        ):
+            active[identifier] = originals[identifier]
+            overlap[identifier] = len(q & words(originals[identifier]))
+            protected = identifier
+            decisions.append({"actor": "student", "action": action, "id": identifier})
+        elif (
+            action == "compact"
+            and isinstance(identifier, str)
+            and compact(identifier, "student")
+        ):
+            continue
+        else:
+            decisions.append({"actor": "student", "action": "invalid", "id": None})
+    raw = call(
+        tokens if tokens is not None else fit(policy.instruction, newest=protected)
+    )
+    return raw, tuple(active), decisions, accessed

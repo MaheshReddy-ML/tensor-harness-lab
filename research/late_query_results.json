@@ -1,0 +1,190 @@
+{
+  "arms": {
+    "qwen05:unmanaged": {
+      "n": 24,
+      "after_exact": 1,
+      "before_exact": 1,
+      "after_grounded": 0,
+      "before_grounded": 1,
+      "after_full_support": 38,
+      "before_full_support": 38,
+      "support_n": 56,
+      "after_input_tokens": 46260
+    },
+    "qwen05:automatic": {
+      "n": 24,
+      "after_exact": 2,
+      "before_exact": 2,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 37,
+      "before_full_support": 38,
+      "support_n": 56,
+      "after_input_tokens": 45072
+    },
+    "qwen05:model_driven": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 1,
+      "after_grounded": 0,
+      "before_grounded": 1,
+      "after_full_support": 33,
+      "before_full_support": 31,
+      "support_n": 56,
+      "after_input_tokens": 85959
+    },
+    "qwen05:instructions": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 0,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 40,
+      "before_full_support": 40,
+      "support_n": 56,
+      "after_input_tokens": 46031
+    },
+    "qwen05:optimized": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 0,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 46,
+      "before_full_support": 51,
+      "support_n": 56,
+      "after_input_tokens": 31743
+    },
+    "qwen05:bm25": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 1,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 47,
+      "before_full_support": 56,
+      "support_n": 56,
+      "after_input_tokens": 44899
+    },
+    "qwen05:no_trim": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 0,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 47,
+      "before_full_support": 56,
+      "support_n": 56,
+      "after_input_tokens": 44712
+    },
+    "qwen05:no_instructions": {
+      "n": 24,
+      "after_exact": 1,
+      "before_exact": 1,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 46,
+      "before_full_support": 52,
+      "support_n": 56,
+      "after_input_tokens": 31582
+    },
+    "qwen17:unmanaged": {
+      "n": 24,
+      "after_exact": 3,
+      "before_exact": 4,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 37,
+      "before_full_support": 38,
+      "support_n": 56,
+      "after_input_tokens": 46279
+    },
+    "qwen17:automatic": {
+      "n": 24,
+      "after_exact": 4,
+      "before_exact": 4,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 37,
+      "before_full_support": 38,
+      "support_n": 56,
+      "after_input_tokens": 45168
+    },
+    "qwen17:model_driven": {
+      "n": 24,
+      "after_exact": 2,
+      "before_exact": 3,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 32,
+      "before_full_support": 31,
+      "support_n": 56,
+      "after_input_tokens": 89832
+    },
+    "qwen17:instructions": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 1,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 40,
+      "before_full_support": 40,
+      "support_n": 56,
+      "after_input_tokens": 46110
+    },
+    "qwen17:optimized": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 1,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 46,
+      "before_full_support": 51,
+      "support_n": 56,
+      "after_input_tokens": 31839
+    },
+    "qwen17:bm25": {
+      "n": 24,
+      "after_exact": 1,
+      "before_exact": 3,
+      "after_grounded": 0,
+      "before_grounded": 1,
+      "after_full_support": 47,
+      "before_full_support": 56,
+      "support_n": 56,
+      "after_input_tokens": 44836
+    },
+    "qwen17:no_trim": {
+      "n": 24,
+      "after_exact": 0,
+      "before_exact": 1,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 47,
+      "before_full_support": 56,
+      "support_n": 56,
+      "after_input_tokens": 44808
+    },
+    "qwen17:no_instructions": {
+      "n": 24,
+      "after_exact": 3,
+      "before_exact": 2,
+      "after_grounded": 0,
+      "before_grounded": 0,
+      "after_full_support": 46,
+      "before_full_support": 52,
+      "support_n": 56,
+      "after_input_tokens": 31487
+    }
+  },
+  "barrier": {
+    "qwen05": {
+      "pre_query_lost_support": 9,
+      "cases_with_pre_query_loss": 8
+    },
+    "qwen17": {
+      "pre_query_lost_support": 9,
+      "cases_with_pre_query_loss": 8
+    }
+  }
+}
