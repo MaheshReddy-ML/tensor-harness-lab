@@ -20,7 +20,7 @@ from .benchmark import (
 )
 from .checkpoint import Checkpoints
 from .demo import run_demo
-from .harness import Harness, answer
+from .harness import Harness, answer, validate_context_input
 from .optimize import MODES, Gate, candidate_harness, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
 from .teacher import FileTeacher, LocalTeacher, Teacher
@@ -93,6 +93,17 @@ def _read_config(path: Path):
     return spec, resolve
 
 
+def _require_fresh_output(path: Path) -> None:
+    if path.exists() or path.is_symlink():
+        raise FileExistsError(f"Output path already exists: {path}")
+
+
+def _open_checkpoints(path: Path) -> Checkpoints:
+    if not path.is_dir():
+        raise FileNotFoundError(f"Checkpoint directory does not exist: {path}")
+    return Checkpoints(path)
+
+
 def run(
     config_path: Path,
     out: Path | None,
@@ -148,6 +159,11 @@ def run(
         return result
     if out is None:
         raise ValueError("--out is required for an optimization run")
+    if resume:
+        if not (out / "run.json").is_file():
+            raise ValueError("No recorded optimization state to resume")
+    else:
+        _require_fresh_output(out)
     if on_stage is not None:
         on_stage("loading-student")
     model = MLXStudent(
@@ -190,12 +206,13 @@ def run(
 
 
 def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
+    _require_fresh_output(args.out)
     if on_stage is not None:
         on_stage("loading-benchmark")
     cases, tasks_sha256 = load_tasks_with_digest(args.tasks)
     if args.exclude:
         verify_splits(*(load_tasks(p) for p in args.exclude), cases)
-    checkpoint = Checkpoints(args.checkpoints)
+    checkpoint = _open_checkpoints(args.checkpoints)
     manifest = checkpoint.inspect(args.reference)
     target = args.candidate or checkpoint.active()
     if (
@@ -305,11 +322,10 @@ def main():
                 if args.no_animation:
                     command.append("--no-animation")
                 try:
-                    raise SystemExit(
-                        subprocess.run(
-                            command, timeout=args.timeout, check=False
-                        ).returncode
-                    )
+                    status = subprocess.run(
+                        command, timeout=args.timeout, check=False
+                    ).returncode
+                    raise SystemExit(status if status >= 0 else 128 - status)
                 except subprocess.TimeoutExpired:
                     progress.clear()
                     parser.exit(
@@ -329,7 +345,7 @@ def main():
                 result = benchmark(args, on_stage=stage)
             progress.complete("Benchmark complete")
         else:
-            repo = Checkpoints(args.checkpoints)
+            repo = _open_checkpoints(args.checkpoints)
             if args.command == "rollback":
                 result = {"active": repo.rollback(args.version)}
             elif args.command == "export":
@@ -338,6 +354,8 @@ def main():
                 version = args.version or repo.active()
                 result = {"version": version, **repo.inspect(version)}
             else:
+                documents = read_json(args.documents, 8 * 1024 * 1024)
+                validate_context_input(args.question, documents)
                 with progress.activity("Student inference") as stage:
                     if stage is not None:
                         stage("loading-student")
@@ -349,7 +367,7 @@ def main():
                             student,
                             harness,
                             args.question,
-                            read_json(args.documents, 8 * 1024 * 1024),
+                            documents,
                         )
                 progress.complete("Answer ready")
                 result = {

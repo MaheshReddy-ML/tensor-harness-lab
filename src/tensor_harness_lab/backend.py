@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -120,7 +121,7 @@ class MLXStudent:
         self, directory: Path, *, thinking: bool = False, memory_mib: int | None = None
     ):
         self.directory = directory.resolve(strict=True)
-        _, self.context_limit = _mlx_model_config(self.directory)
+        self.context_limit = int(inspect_mlx_snapshot(self.directory)["context_limit"])
         if type(thinking) is not bool:
             raise ValueError("thinking must be a boolean")
         if memory_mib is not None and (
@@ -133,18 +134,25 @@ class MLXStudent:
         self.thinking = thinking
         self.mx = mx
         self.memory_mib = memory_mib
-        prior = (
-            mx.set_memory_limit(memory_mib * 2**20) if memory_mib is not None else None
-        )
-        try:
+        with self._memory_budget():
             self.model, self.tokenizer = load(
                 str(self.directory), tokenizer_config={"trust_remote_code": False}
             )
             self.model.eval()
+        self._fingerprint: str | None = None
+
+    @contextmanager
+    def _memory_budget(self) -> Iterator[None]:
+        prior = (
+            self.mx.set_memory_limit(self.memory_mib * 2**20)
+            if self.memory_mib is not None
+            else None
+        )
+        try:
+            yield
         finally:
             if prior is not None:
-                mx.set_memory_limit(prior)
-        self._fingerprint: str | None = None
+                self.mx.set_memory_limit(prior)
 
     def fingerprint(self, *, refresh: bool = False) -> str:
         if self._fingerprint is None or refresh:
@@ -188,18 +196,10 @@ class MLXStudent:
 
         self.mx.reset_peak_memory()
         start = time.perf_counter()
-        prior = (
-            self.mx.set_memory_limit(self.memory_mib * 2**20)
-            if self.memory_mib is not None
-            else None
-        )
-        try:
+        with self._memory_budget():
             raw = generate(
                 self.model, self.tokenizer, prompt=tokens, max_tokens=cap, verbose=False
             )
-        finally:
-            if prior is not None:
-                self.mx.set_memory_limit(prior)
         return Generation(
             raw,
             len(self.encode(raw)),
@@ -215,8 +215,8 @@ class MLXStudent:
 
     def snapshot_tensor(self, name):
         parent, attr = self._parent(name)
-        value = getattr(parent, attr)
-        if value.ndim != 2 or value.dtype not in (
+        value = getattr(parent, attr, None)
+        if getattr(value, "ndim", None) != 2 or getattr(value, "dtype", None) not in (
             self.mx.bfloat16,
             self.mx.float16,
             self.mx.float32,
@@ -275,8 +275,9 @@ class MLXStudent:
         tap = Tap(original)
         setattr(owner, slot, tap)
         try:
-            self.model(mx.array([tokens]))
-            mx.eval(*tap.captured)
-            return tuple(np.array(v) for v in tap.captured)
+            with self._memory_budget():
+                self.model(mx.array([tokens]))
+                mx.eval(*tap.captured)
+                return tuple(np.array(v) for v in tap.captured)
         finally:
             setattr(owner, slot, original)

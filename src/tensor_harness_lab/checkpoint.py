@@ -186,8 +186,16 @@ class Checkpoints:
                 *(entry["file"] for entry in meta["tensors"].values()),
             ]
             for name in files:
-                shutil.copyfile(self.root / version / name, target / name)
+                with (
+                    (self.root / version / name).open("rb") as source,
+                    (target / name).open("wb") as copied,
+                ):
+                    shutil.copyfileobj(source, copied)
+                    copied.flush()
+                    os.fsync(copied.fileno())
+            sync_directory(target)
             Checkpoints(destination).activate(version)
+            sync_directory(destination.parent)
         except BaseException:
             shutil.rmtree(destination)
             raise
