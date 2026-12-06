@@ -2,9 +2,10 @@
 
 import re
 from dataclasses import dataclass
+from sys import float_info
 from typing import TypedDict
 
-from .backend import Student
+from .backend import Generation, Student
 from .storage import strict_json
 
 _WORD = re.compile(r"\w+")
@@ -196,6 +197,30 @@ def answer(student: Student, policy: Harness, question: str, documents: dict[str
 
     def call(tokens):
         generated = student.generate(tokens, policy.generation_cap)
+        if not isinstance(generated, Generation):
+            raise TypeError("Student adapter must return a Generation")
+        if not isinstance(generated.text, str):
+            raise TypeError("Invalid student generation text")
+        counts = [("output_tokens", generated.output_tokens)]
+        if generated.processed_tokens is not None:
+            counts.append(("processed_tokens", generated.processed_tokens))
+        for field, count in counts:
+            if type(count) is not int or count < 0:
+                raise ValueError(f"Invalid student generation {field}")
+        measurements = [("seconds", generated.seconds)]
+        if generated.peak_gib is not None:
+            measurements.append(("peak_gib", generated.peak_gib))
+        for field, measurement in measurements:
+            if (
+                type(measurement) not in (int, float)
+                or not 0 <= measurement <= float_info.max
+            ):
+                raise ValueError(f"Invalid student generation {field}")
+        elapsed = accessed["seconds"] + generated.seconds
+        if elapsed > float_info.max:
+            raise ValueError(
+                "Combined student generation seconds exceed the numeric range"
+            )
         if generated.processed_tokens is not None and (
             accessed["calls"] == 0 or accessed["processed_tokens"] is not None
         ):
@@ -210,7 +235,7 @@ def answer(student: Student, policy: Harness, question: str, documents: dict[str
         )
         accessed["input"] += len(tokens)
         accessed["output"] += generated.output_tokens
-        accessed["seconds"] += generated.seconds
+        accessed["seconds"] = elapsed
         if generated.peak_gib is not None:
             accessed["peak"] = max(accessed["peak"] or 0.0, generated.peak_gib)
         return generated.text

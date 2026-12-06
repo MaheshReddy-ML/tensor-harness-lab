@@ -1,4 +1,4 @@
-"""Exercise the packaged CLI in a clean environment from its built wheel."""
+"""Exercise the packaged CLI in a clean environment from a wheel or sdist."""
 
 import argparse
 import json
@@ -9,23 +9,30 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def smoke(wheel: Path) -> None:
-    wheel = wheel.resolve(strict=True)
-    if wheel.suffix != ".whl":
-        raise ValueError("Specify a built .whl file")
-    with TemporaryDirectory(prefix="thlab-wheel-") as directory:
+def smoke(artifact: Path) -> None:
+    artifact = artifact.resolve(strict=True)
+    if not artifact.is_file() or not artifact.name.endswith((".whl", ".tar.gz")):
+        raise ValueError("Specify a built wheel or source distribution")
+    with TemporaryDirectory(prefix="thlab-package-") as directory:
         root = Path(directory)
         environment = root / "venv"
         subprocess.run(
             ["uv", "venv", "--python", sys.executable, environment], check=True
         )
         subprocess.run(
-            ["uv", "pip", "install", "--python", environment / "bin" / "python", wheel],
+            [
+                "uv",
+                "pip",
+                "install",
+                "--python",
+                environment / "bin" / "python",
+                artifact,
+            ],
             check=True,
         )
         env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
         entrypoint = environment / "bin" / "thlab"
-        store = root / "run" / "checkpoints"
+        store = root / "joint" / "checkpoints"
 
         def cli(*args: str | Path) -> dict:
             completed = subprocess.run(
@@ -38,7 +45,20 @@ def smoke(wheel: Path) -> None:
             )
             return json.loads(completed.stdout)
 
-        trial = cli("demo", "--mode", "joint", "--weak-edit", "--out", root / "run")
+        for mode, intervention in (
+            ("harness-only", "harness"),
+            ("wsp-only", "weights"),
+        ):
+            mode_report = cli("demo", "--mode", mode, "--out", root / mode)
+            if (
+                set(mode_report["decisions"]) != {intervention}
+                or not mode_report["decisions"][intervention]["accepted"]
+            ):
+                raise RuntimeError(
+                    f"Packaged CLI made an unexpected decision in {mode} mode"
+                )
+
+        trial = cli("demo", "--mode", "joint", "--weak-edit", "--out", root / "joint")
         if (
             not trial["decisions"]["harness"]["accepted"]
             or trial["decisions"]["weights"]["accepted"]
@@ -54,12 +74,10 @@ def smoke(wheel: Path) -> None:
             )
         if cli("rollback", "--checkpoints", store)["active"] != trial["original"]:
             raise RuntimeError("Packaged CLI did not restore the original checkpoint")
-    print(
-        "Installed wheel passed the CLI demo, export, inspection and rollback checks."
-    )
+    print(f"{artifact.name} passed the installed CLI checks in all three modes.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("wheel", type=Path)
-    smoke(parser.parse_args().wheel)
+    parser.add_argument("artifact", type=Path)
+    smoke(parser.parse_args().artifact)

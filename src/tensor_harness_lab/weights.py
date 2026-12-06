@@ -148,6 +148,14 @@ def _checked_columns(columns, permission, size, limits):
     return columns
 
 
+def _finite_fp32(values: np.ndarray, label: str) -> np.ndarray:
+    with np.errstate(over="ignore", invalid="ignore"):
+        stored = values.astype(np.float32)
+    if not np.isfinite(stored).all():
+        raise ValueError(f"{label} overflows FP32")
+    return stored
+
+
 def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 98821)):
     """Compile a short patch and same-column, pre-rounding norm controls."""
     edits = {}
@@ -173,13 +181,6 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
         read += math.prod(shape)
         if len(shape) != 2 or read > limits.matrix_entries:
             raise ValueError("Matrix exceeds its read limit")
-        weight = student.tensor(tensor)
-        if (
-            weight.shape != tuple(shape)
-            or weight.dtype != np.float32
-            or not np.isfinite(weight).all()
-        ):
-            raise ValueError("Adapter must return a finite FP32 representation")
         scale = op.get("strength")
         if (
             not isinstance(scale, (int, float))
@@ -251,6 +252,13 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
         touched += shape[0] * len(columns)
         if touched > limits.touched_entries:
             raise ValueError("Edit exceeds write limit")
+        weight = student.tensor(tensor)
+        if (
+            weight.shape != tuple(shape)
+            or weight.dtype != np.float32
+            or not np.isfinite(weight).all()
+        ):
+            raise ValueError("Adapter must return a finite FP32 representation")
         selected = weight[:, columns].astype(np.float64)
         if op["op"] == "project_out":
             delta = -scale * np.outer(u, u @ selected)
@@ -264,16 +272,17 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
         ):
             raise ValueError("Edit exceeds the relative-norm limit, or is zero")
         new = weight.copy()
-        new[:, columns] = selected + delta
-        if not np.isfinite(new[:, columns]).all():
-            raise ValueError("Edit overflows FP32")
+        new[:, columns] = _finite_fp32(selected + delta, "Edit")
         edits[tensor] = new
         for seed, patch in zip(seeds, controls, strict=True):
             rng = np.random.default_rng([seed, len(detail)])
             a, b = rng.normal(size=shape[0]), rng.normal(size=len(columns))
             candidate = weight.copy()
-            candidate[:, columns] = selected + magnitude * np.outer(
+            random_delta = magnitude * np.outer(
                 a / np.linalg.norm(a), b / np.linalg.norm(b)
+            )
+            candidate[:, columns] = _finite_fp32(
+                selected + random_delta, "Random control"
             )
             patch[tensor] = candidate
         detail.append(
