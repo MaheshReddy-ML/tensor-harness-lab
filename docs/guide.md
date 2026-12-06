@@ -15,7 +15,7 @@ thlab run "$scratch/example/config.json" --out "$scratch/run" --timeout 300
 thlab inspect --checkpoints "$scratch/run/checkpoints"
 ```
 
-The small fixture exercises scoring and intentionally falls short of the default promotion sample size. Omit `--small` for the larger synthetic workflow. Neither fixture estimates real-world capability. The built-in file teacher reads a checked-in or developer-authored local proposal. Set `teacher.kind` to `mlx` and provide a local Qwen snapshot to generate one proposal from development evidence.
+The small fixture exercises scoring and intentionally falls short of the default promotion sample size. The dry-run report includes snapshot size and shows whether the validation split meets the gate’s sample minimum. It checks model configuration, tokenizer and shard presence. Native tensor loading, model behavior and runtime memory are exercised by the run itself. Omit `--small` for the larger synthetic workflow. Neither fixture estimates real-world capability. The built-in file teacher reads a checked-in or developer-authored local proposal. Set `teacher.kind` to `mlx` and provide a local Qwen snapshot to generate one proposal from development evidence.
 
 ## CLI
 
@@ -23,7 +23,7 @@ The small fixture exercises scoring and intentionally falls short of the default
 | --- | --- |
 | `thlab demo --mode joint --weak-edit --out DIR` | Run deterministic software validation with an intentionally weak edit |
 | `thlab run CONFIG --out DIR` | Evaluate one intervention |
-| `thlab run CONFIG --dry-run` | Validate configuration, permission structure, files and split separation without loading models |
+| `thlab run CONFIG --dry-run` | Check split isolation, context budgets, local snapshot files and file-based proposal structure before loading models |
 | `thlab run CONFIG --out DIR --resume` | Resume a recorded run with identical inputs |
 | `thlab benchmark --model MODEL --checkpoints DIR --reference ID --tasks FILE --exclude DEV VAL REG --out DIR` | Paired comparison against a frozen candidate on an independent task file |
 | `thlab inspect --checkpoints DIR` | Verify and show the current overlay manifest |

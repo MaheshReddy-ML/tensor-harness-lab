@@ -189,11 +189,17 @@ def test_cli_end_to_end(tmp_path):
     assert cli("rollback", "--checkpoints", test_store)["active"] == report["original"]
 
 
-def test_cli_dry_run_uses_no_model_load(tmp_path):
+def test_cli_dry_run_rejects_incomplete_local_snapshot(tmp_path, monkeypatch):
     from tensor_harness_lab.cli import run
 
-    (tmp_path / "model").mkdir()
-    (tmp_path / "proposal.json").write_text("{}")
+    def unexpected_load(*args, **kwargs):
+        pytest.fail("Dry run loaded MLX")
+
+    monkeypatch.setattr("tensor_harness_lab.cli.MLXStudent", unexpected_load)
+    model = tmp_path / "model"
+    model.mkdir()
+    proposal = tmp_path / "proposal.json"
+    proposal.write_text("{}")
     for split in ("dev", "validation", "regression"):
         (tmp_path / f"{split}.json").write_text(
             json.dumps(
@@ -216,7 +222,49 @@ def test_cli_dry_run_uses_no_model_load(tmp_path):
     }
     path = tmp_path / "config.json"
     path.write_text(json.dumps(config))
-    assert run(path, None, dry_run=True)["valid"]
+
+    with pytest.raises(OSError, match="config.json"):
+        run(path, None, dry_run=True)
+    model_config = model / "config.json"
+    model_config.write_text(
+        json.dumps({"model_type": "qwen2", "max_position_embeddings": 4096})
+    )
+    with pytest.raises(ValueError, match="safetensors"):
+        run(path, None, dry_run=True)
+    weights = model / "model.safetensors"
+    weights.write_bytes(b"fixture for metadata-only preflight")
+    with pytest.raises(ValueError, match="tokenizer"):
+        run(path, None, dry_run=True)
+    (model / "tokenizer.json").write_text("{}")
+
+    weight_index = model / "model.safetensors.index.json"
+    weight_index.write_text(
+        json.dumps({"weight_map": {"a": "model-missing.safetensors"}})
+    )
+    with pytest.raises(ValueError, match="model-missing.safetensors"):
+        run(path, None, dry_run=True)
+    weight_index.unlink()
+
+    proposal.write_text('{"exec":"invalid"}')
+    with pytest.raises(ValueError, match="Unknown program field"):
+        run(path, None, dry_run=True)
+    proposal.write_text("{}")
+    config["harness"] = {"budget": 8192}
+    path.write_text(json.dumps(config))
+    with pytest.raises(ValueError, match="4096"):
+        run(path, None, dry_run=True)
+    del config["harness"]
+    path.write_text(json.dumps(config))
+
+    out = tmp_path / "unused"
+    result = run(path, out, dry_run=True)
+    assert result["valid"]
+    assert result["student"]["architecture"] == "qwen2"
+    assert result["student"]["weight_files"] == 1
+    assert result["student"]["weight_bytes"] == weights.stat().st_size
+    assert not result["validation_gate"]["enough_cases"]
+    assert not out.exists()
+
     path.write_text('{"model":{},"model":{}}')
     with pytest.raises(ValueError, match="Duplicate"):
         run(path, None, dry_run=True)

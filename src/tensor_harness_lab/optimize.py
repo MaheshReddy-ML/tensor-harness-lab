@@ -79,6 +79,15 @@ def decide(baseline, candidate, regression_base, regression, controls, gate):
     }
 
 
+def validate_proposal(text: str, limits: Limits, mode: str) -> dict:
+    plan = parse_program(text, limits)
+    if mode == "wsp-only" and plan.get("harness"):
+        raise ValueError("WSP-only mode cannot change the harness")
+    if mode == "harness-only" and plan.get("edits"):
+        raise ValueError("Harness-only mode cannot change weights")
+    return plan
+
+
 def optimize(
     student: Student,
     teacher: Teacher,
@@ -363,11 +372,7 @@ def _optimize(
     active_val = base_val
     decisions = {}
     try:
-        plan = parse_program(proposal.text, limits)
-        if mode == "wsp-only" and plan.get("harness"):
-            raise ValueError("WSP-only mode cannot change the harness")
-        if mode == "harness-only" and plan.get("edits"):
-            raise ValueError("Harness-only mode cannot change weights")
+        plan = validate_proposal(proposal.text, limits, mode)
     except ValueError as exc:
         plan = {}
         decisions["program"] = {"accepted": False, "error": str(exc)}
