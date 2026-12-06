@@ -30,5 +30,6 @@ jobs:
       - run: uv run --frozen python research/audit_locked_results.py research
       - run: uv build
       - run: uv run --frozen twine check dist/*
+      - run: uv run --frozen python tools/smoke_installed_wheel.py dist/*.whl
       - run: uv export --frozen --no-dev --no-emit-project --no-hashes -o core-requirements.txt
       - run: uv run --frozen pip-audit --no-deps --disable-pip -r core-requirements.txt

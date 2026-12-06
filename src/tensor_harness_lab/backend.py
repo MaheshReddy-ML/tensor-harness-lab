@@ -56,6 +56,57 @@ def array_digest(value: np.ndarray) -> str:
     return h.hexdigest()
 
 
+def _mlx_model_config(directory: Path) -> tuple[str, int]:
+    config = read_json(directory / "config.json", 1024 * 1024)
+    if (
+        not isinstance(config, dict)
+        or "model_file" in config
+        or "vision_config" in config
+        or "text_config" in config
+        or config.get("model_type") not in ("qwen2", "qwen3")
+    ):
+        raise ValueError("Expected a built-in text-only Qwen2 or Qwen3 model")
+    context_limit = config.get("max_position_embeddings", 4096)
+    if type(context_limit) is not int or not 32 <= context_limit <= 2_000_000:
+        raise ValueError("Invalid model context limit")
+    return config["model_type"], context_limit
+
+
+def inspect_mlx_snapshot(directory: Path) -> dict[str, str | int]:
+    """Check local model metadata and component files without loading MLX."""
+    architecture, context_limit = _mlx_model_config(directory)
+    weights = {
+        path.name: path.stat().st_size
+        for path in directory.glob("model*.safetensors")
+        if path.is_file()
+    }
+    if not weights or any(size == 0 for size in weights.values()):
+        raise ValueError("Expected nonempty model*.safetensors files")
+    index = directory / "model.safetensors.index.json"
+    if index.exists() or index.is_symlink():
+        contents = read_json(index, 16 * 1024 * 1024)
+        mapping = contents.get("weight_map") if isinstance(contents, dict) else None
+        if (
+            not isinstance(mapping, dict)
+            or not mapping
+            or any(not isinstance(name, str) for name in mapping.values())
+        ):
+            raise ValueError("Invalid safetensors shard index")
+        missing = set(mapping.values()) - weights.keys()
+        if missing:
+            raise ValueError(f"Missing local safetensors shard: {min(missing)!a}")
+    if not (directory / "tokenizer.json").is_file() and not all(
+        (directory / name).is_file() for name in ("vocab.json", "merges.txt")
+    ):
+        raise ValueError("Expected tokenizer.json or vocab.json and merges.txt")
+    return {
+        "architecture": architecture,
+        "context_limit": context_limit,
+        "weight_files": len(weights),
+        "weight_bytes": sum(weights.values()),
+    }
+
+
 class MLXStudent:
     """Local MLX-LM text snapshot. Dense matrix edits preserve native dtype."""
 
@@ -63,21 +114,7 @@ class MLXStudent:
         self, directory: Path, *, thinking: bool = False, memory_mib: int | None = None
     ):
         self.directory = directory.resolve(strict=True)
-        config = read_json(self.directory / "config.json", 1024 * 1024)
-        if (
-            not isinstance(config, dict)
-            or "model_file" in config
-            or "vision_config" in config
-            or "text_config" in config
-            or config.get("model_type") not in ("qwen2", "qwen3")
-        ):
-            raise ValueError("Expected a built-in text-only Qwen2 or Qwen3 model")
-        self.context_limit = config.get("max_position_embeddings", 4096)
-        if (
-            type(self.context_limit) is not int
-            or not 32 <= self.context_limit <= 2_000_000
-        ):
-            raise ValueError("Invalid model context limit")
+        _, self.context_limit = _mlx_model_config(self.directory)
         if type(thinking) is not bool:
             raise ValueError("thinking must be a boolean")
         if memory_mib is not None and (

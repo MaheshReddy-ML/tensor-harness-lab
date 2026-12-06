@@ -8,7 +8,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-from .backend import MLXStudent, file_digest
+from .backend import MLXStudent, file_digest, inspect_mlx_snapshot
 from .benchmark import (
     compare,
     dump_results,
@@ -20,11 +20,11 @@ from .benchmark import (
 from .checkpoint import Checkpoints
 from .demo import run_demo
 from .harness import Harness, answer
-from .optimize import MODES, Gate, optimize
+from .optimize import MODES, Gate, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
 from .teacher import FileTeacher, LocalTeacher, Teacher
 from .terminal import TerminalProgress
-from .weights import Limits
+from .weights import Limits, validate_permissions
 
 
 def _fields(value, required, optional, area):
@@ -112,16 +112,37 @@ def run(
     mode = spec.get("mode", "joint")
     allowed = spec.get("allowed", {})
     probes = spec.get("probes", [])
-    from .weights import validate_permissions
-
     validate_permissions(allowed, probes)
     if dry_run:
-        return {
+        student = inspect_mlx_snapshot(model_path)
+        context_limit = int(student["context_limit"])
+        budgets = {harness.budget} | {
+            task.budget for split in splits for task in split if task.budget is not None
+        }
+        if max(budgets) > context_limit:
+            raise ValueError(
+                f"Task or harness budget exceeds student context limit ({context_limit})"
+            )
+        if min(budgets) <= harness.generation_cap:
+            raise ValueError("Task budget must be larger than the generation cap")
+        teacher_kind = spec["teacher"]["kind"]
+        result = {
             "valid": True,
             "mode": mode,
-            "teacher": spec["teacher"]["kind"],
+            "teacher": teacher_kind,
             "sizes": dict(zip(names, map(len, splits), strict=True)),
+            "student": student,
+            "validation_gate": {
+                "minimum_cases": gate.min_cases,
+                "enough_cases": len(splits[1]) >= gate.min_cases,
+            },
         }
+        if teacher_kind == "file":
+            proposal = FileTeacher(teacher_path).propose({})
+            validate_proposal(proposal.text, limits, mode)
+        else:
+            result["teacher_snapshot"] = inspect_mlx_snapshot(teacher_path)
+        return result
     if out is None:
         raise ValueError("--out is required for an optimization run")
     if on_stage is not None:
