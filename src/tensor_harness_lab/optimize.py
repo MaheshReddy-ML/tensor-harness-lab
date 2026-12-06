@@ -1,6 +1,8 @@
 """One auditable proposal per run, and independent deployment of accepted state."""
 
+import math
 import platform
+import sys
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, replace
@@ -88,11 +90,49 @@ def validate_proposal(text: str, limits: Limits, mode: str) -> dict:
     return plan
 
 
+def _recordable_proposal(proposal: Proposal, program_bytes: int) -> Proposal:
+    text = proposal.text
+    teacher = (
+        redact(proposal.teacher)[:160]
+        if isinstance(proposal.teacher, str)
+        else "unspecified"
+    )
+    try:
+        valid_text = (
+            isinstance(text, str)
+            and len(text) <= program_bytes
+            and len(text.encode()) <= program_bytes
+            and text == redact(text)
+        )
+    except UnicodeEncodeError:
+        valid_text = False
+    if not valid_text:
+        text, teacher = "", "rejected-proposal"
+
+    # Telemetry is optional. An unusable measurement should not discard a valid plan.
+    input_tokens, output_tokens = (
+        count if type(count) is int and 0 <= count <= sys.maxsize else None
+        for count in (proposal.input_tokens, proposal.output_tokens)
+    )
+    seconds = proposal.seconds
+    if not (
+        (type(seconds) is int and 0 <= seconds <= sys.maxsize)
+        or (type(seconds) is float and seconds >= 0 and math.isfinite(seconds))
+    ):
+        seconds = None
+    return Proposal(text, input_tokens, output_tokens, seconds, teacher)
+
+
 def candidate_harness(baseline: Harness, changes: dict) -> Harness:
     fields = {"instruction", "retention", "compaction_cap", "student_actions"}
     if set(changes) - fields:
         raise ValueError("Teacher cannot override numeric inference budgets")
-    return replace(baseline, **changes)
+    candidate = replace(baseline, **changes)
+    try:
+        candidate.instruction.encode()
+    except UnicodeEncodeError as exc:
+        raise ValueError("Teacher instruction must be valid UTF-8") from exc
+    return candidate
 
 
 def optimize(
@@ -216,6 +256,12 @@ def _optimize(
                 and previous_hash != digest_json(report)
             ):
                 raise ValueError("Completed run report failed integrity check")
+            checkpoint_root = out / "checkpoints"
+            if not checkpoint_root.is_dir():
+                raise FileNotFoundError("Completed run checkpoint directory is missing")
+            checkpoints = Checkpoints(checkpoint_root)
+            if checkpoints.inspect(checkpoints.active())["base"] != fingerprint:
+                raise ValueError("Active checkpoint requires a different base model")
             return report
 
     def stage(name, **metadata):
@@ -373,13 +419,7 @@ def _optimize(
                 ) from None
         if not isinstance(proposal, Proposal):
             raise ValueError("Teacher must return a Proposal")
-        if (
-            not isinstance(proposal.text, str)
-            or len(proposal.text.encode()) > limits.program_bytes
-            or redact(proposal.text) != proposal.text
-        ):
-            proposal = replace(proposal, text="", teacher="rejected-proposal")
-        proposal = replace(proposal, teacher=redact(str(proposal.teacher))[:160])
+        proposal = _recordable_proposal(proposal, limits.program_bytes)
         record = asdict(proposal)
         write_json(
             teacher_path,

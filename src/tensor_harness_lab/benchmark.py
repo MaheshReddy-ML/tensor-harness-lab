@@ -85,12 +85,16 @@ def verify_splits(*splits):
 
 def norm(value):
     text = str(value).strip().casefold()
-    if re.fullmatch(r"[+-]?\d+", text):
-        digits = text.lstrip("+-")
-        if not digits.isascii():
-            digits = "".join(str(decimal(ch)) for ch in digits)
-        digits = digits.lstrip("0")
-        return ("-" if text.startswith("-") else "") + digits if digits else "0"
+    if re.fullmatch(r"[+−-]?(?:\d+(?:\.\d+)?|\.\d+)", text):
+        number = text.replace("−", "-")
+        if not number.isascii():
+            number = "".join(
+                str(decimal(ch)) if ch.isdecimal() else ch for ch in number
+            )
+        if "." in number:
+            return number.removeprefix("+")
+        digits = number.lstrip("+-").lstrip("0")
+        return ("-" if number.startswith("-") else "") + digits if digits else "0"
     return " ".join(re.findall(r"\w+", text))
 
 
@@ -209,14 +213,13 @@ def compare(old, new):
     if not n or wins == losses:
         p = 1.0
     else:
-        # Stable for large integer binomial denominators without conversion overflow.
+        # Accumulate the exact binomial counts before rounding the final ratio.
         tail = min(wins, losses)
-        term = math.exp(math.log(math.comb(n, tail)) - n * math.log(2))
-        cdf = term
+        term = tail_count = math.comb(n, tail)
         for k in range(tail, 0, -1):
-            term *= k / (n - k + 1)
-            cdf += term
-        p = min(1.0, 2 * cdf)
+            term = term * k // (n - k + 1)
+            tail_count += term
+        p = min(1.0, tail_count / (1 << (n - 1)))
     differences = [int(b.exact) - int(a.exact) for a, b in matched]
     average = (wins - losses) / len(matched)
     if len(matched) > 1:
