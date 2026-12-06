@@ -1,6 +1,6 @@
 # Contributing
 
-Use a focused branch and keep each change traceable to a documented behavior. Preserve failed intervention tests and the frozen research aggregates.
+Open work from a focused branch against `dev`. Promote verified changes from `dev` to `QA`, then use `QA` for production promotion. Follow the [QA and branch promotion guide](docs/qa.md). Preserve failed intervention tests and the frozen research aggregates.
 
 ```sh
 uv sync --locked

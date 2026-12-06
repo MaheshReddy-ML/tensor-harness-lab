@@ -1,7 +1,7 @@
 """Closed tensor instruction set. Program values are data, never Python."""
 
 import math
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 
 import numpy as np
@@ -204,6 +204,8 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
                 or direction.shape != (shape[0],)
             ):
                 raise ValueError("Contrast probe does not match the permitted matrix")
+            if not np.isfinite(features).all() or not np.isfinite(direction).all():
+                raise ValueError("Contrast probe must contain finite values")
             count = op["count"]
             if type(count) is not int or not 1 <= count <= limits.columns:
                 raise ValueError("Invalid contrast column count")
@@ -224,8 +226,6 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
             if not np.isfinite(length) or length == 0:
                 raise ValueError("Contrast direction has no finite signal")
             u = direction.astype(np.float64) / length
-            selected = weight[:, columns].astype(np.float64)
-            delta = -scale * np.outer(u, u @ selected)
         elif op.get("op") == "rank_one" and set(op) == {
             "op",
             "tensor",
@@ -245,19 +245,24 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
                     )
                 ):
                     raise ValueError("Invalid bounded rank-one vector")
-            selected = weight[:, columns].astype(np.float64)
-            delta = scale * np.outer(op["left"], op["right"])
         else:
             raise ValueError("Unsupported tensor instruction or unknown argument")
-        touched += delta.size
+
+        touched += shape[0] * len(columns)
+        if touched > limits.touched_entries:
+            raise ValueError("Edit exceeds write limit")
+        selected = weight[:, columns].astype(np.float64)
+        if op["op"] == "project_out":
+            delta = -scale * np.outer(u, u @ selected)
+        else:
+            delta = scale * np.outer(op["left"], op["right"])
         magnitude = float(np.linalg.norm(delta))
         if (
-            touched > limits.touched_entries
-            or not 0
+            not 0
             < magnitude
             <= limits.max_relative_norm * float(np.linalg.norm(selected))
         ):
-            raise ValueError("Edit exceeds write or relative-norm limits, or is zero")
+            raise ValueError("Edit exceeds the relative-norm limit, or is zero")
         new = weight.copy()
         new[:, columns] = selected + delta
         if not np.isfinite(new[:, columns]).all():
@@ -284,13 +289,10 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
 
 @contextmanager
 def temporary_patch(student, patch):
-    originals = {}
     records = {}
-    try:
+    with ExitStack() as restore:
         for name, value in patch.items():
-            originals[name] = student.snapshot_tensor(name)
+            original = student.snapshot_tensor(name)
+            restore.callback(student.restore_tensor, name, original)
             records[name] = student.store_tensor(name, value)
         yield records
-    finally:
-        for name, original in reversed(tuple(originals.items())):
-            student.restore_tensor(name, original)

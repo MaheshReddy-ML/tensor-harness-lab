@@ -1,15 +1,39 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, dev, QA]
   pull_request:
+    branches: [main, dev, QA]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  promotion:
+    name: Branch promotion
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check release branch order
+        if: github.event_name == 'pull_request'
+        env:
+          SOURCE: ${{ github.head_ref }}
+          TARGET: ${{ github.base_ref }}
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          if [[ "$TARGET" == main && ( "$SOURCE" != QA || "$SOURCE_REPO" != "$TARGET_REPO" ) ]]; then
+            echo "Promote main only from this repository's QA branch." >&2
+            exit 1
+          fi
+          if [[ "$TARGET" == QA && ( "$SOURCE" != dev || "$SOURCE_REPO" != "$TARGET_REPO" ) ]]; then
+            echo "Update QA only from this repository's dev branch." >&2
+            exit 1
+          fi
+
   core:
+    needs: promotion
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
