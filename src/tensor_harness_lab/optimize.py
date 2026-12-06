@@ -88,6 +88,13 @@ def validate_proposal(text: str, limits: Limits, mode: str) -> dict:
     return plan
 
 
+def candidate_harness(baseline: Harness, changes: dict) -> Harness:
+    fields = {"instruction", "retention", "compaction_cap", "student_actions"}
+    if set(changes) - fields:
+        raise ValueError("Teacher cannot override numeric inference budgets")
+    return replace(baseline, **changes)
+
+
 def optimize(
     student: Student,
     teacher: Teacher,
@@ -197,13 +204,24 @@ def _optimize(
     state_path = out / "run.json"
     if resume:
         previous = read_json(state_path, 4096)
+        if not isinstance(previous, dict) or previous.get("schema") not in (1, 2):
+            raise ValueError("Invalid run state")
         if previous.get("identity") != identity:
             raise ValueError("Run fingerprint mismatch. Use a new output directory")
         if previous.get("stage") == "complete":
-            return read_json(out / "report.json", 2 * 1024 * 1024)
+            report = read_json(out / "report.json", 2 * 1024 * 1024)
+            previous_hash = previous.get("report_sha256")
+            if not isinstance(report, dict) or (
+                (previous["schema"] == 2 or previous_hash is not None)
+                and previous_hash != digest_json(report)
+            ):
+                raise ValueError("Completed run report failed integrity check")
+            return report
 
-    def stage(name):
-        write_json(state_path, {"schema": 1, "identity": identity, "stage": name})
+    def stage(name, **metadata):
+        write_json(
+            state_path, {"schema": 2, "identity": identity, "stage": name, **metadata}
+        )
         if on_stage is not None:
             on_stage(name)
 
@@ -378,10 +396,7 @@ def _optimize(
         decisions["program"] = {"accepted": False, "error": str(exc)}
     if plan.get("harness"):
         try:
-            fields = {"instruction", "retention", "compaction_cap", "student_actions"}
-            if set(plan["harness"]) - fields:
-                raise ValueError("Teacher cannot override numeric inference budgets")
-            proposed = replace(active, **plan["harness"])
+            proposed = candidate_harness(active, plan["harness"])
         except (TypeError, ValueError) as exc:
             decisions["harness"] = {"accepted": False, "error": str(exc)}
         else:
@@ -451,5 +466,5 @@ def _optimize(
     stage("committing")
     write_json(out / "report.json", report)
     repo.activate(selected)
-    stage("complete")
+    stage("complete", report_sha256=digest_json(report))
     return report

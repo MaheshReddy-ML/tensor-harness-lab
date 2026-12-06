@@ -75,12 +75,12 @@ def _mlx_model_config(directory: Path) -> tuple[str, int]:
 def inspect_mlx_snapshot(directory: Path) -> dict[str, str | int]:
     """Check local model metadata and component files without loading MLX."""
     architecture, context_limit = _mlx_model_config(directory)
-    weights = {
-        path.name: path.stat().st_size
-        for path in directory.glob("model*.safetensors")
-        if path.is_file()
-    }
-    if not weights or any(size == 0 for size in weights.values()):
+    weights = {}
+    for path in directory.glob("model*.safetensors"):
+        if not path.is_file():
+            raise ValueError(f"Missing or non-regular safetensors file: {path.name!a}")
+        weights[path.name] = path.stat().st_size
+    if not weights or 0 in weights.values():
         raise ValueError("Expected nonempty model*.safetensors files")
     index = directory / "model.safetensors.index.json"
     if index.exists() or index.is_symlink():
@@ -95,10 +95,16 @@ def inspect_mlx_snapshot(directory: Path) -> dict[str, str | int]:
         missing = set(mapping.values()) - weights.keys()
         if missing:
             raise ValueError(f"Missing local safetensors shard: {min(missing)!a}")
-    if not (directory / "tokenizer.json").is_file() and not all(
-        (directory / name).is_file() for name in ("vocab.json", "merges.txt")
-    ):
-        raise ValueError("Expected tokenizer.json or vocab.json and merges.txt")
+    tokenizer = directory / "tokenizer.json"
+    components = (
+        (tokenizer,)
+        if tokenizer.exists() or tokenizer.is_symlink()
+        else (directory / "vocab.json", directory / "merges.txt")
+    )
+    if not all(path.is_file() and path.stat().st_size > 0 for path in components):
+        raise ValueError(
+            "Expected nonempty tokenizer.json or vocab.json and merges.txt"
+        )
     return {
         "architecture": architecture,
         "context_limit": context_limit,

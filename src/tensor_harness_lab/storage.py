@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 import tempfile
 from collections.abc import Iterator
@@ -22,8 +23,19 @@ def strict_json(text: str | bytes) -> Any:
     def constant(_: str) -> None:
         raise ValueError("Non-finite JSON numbers are forbidden")
 
+    def finite_float(literal: str) -> float:
+        value = float(literal)
+        if not math.isfinite(value):
+            constant(literal)
+        return value
+
     try:
-        return json.loads(text, object_pairs_hook=pairs, parse_constant=constant)
+        return json.loads(
+            text,
+            object_pairs_hook=pairs,
+            parse_constant=constant,
+            parse_float=finite_float,
+        )
     except (UnicodeError, RecursionError) as exc:
         raise ValueError("Invalid JSON encoding or nesting") from exc
 

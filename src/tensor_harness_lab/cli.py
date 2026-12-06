@@ -14,13 +14,14 @@ from .benchmark import (
     dump_results,
     evaluate,
     load_tasks,
+    load_tasks_with_digest,
     summarize,
     verify_splits,
 )
 from .checkpoint import Checkpoints
 from .demo import run_demo
 from .harness import Harness, answer
-from .optimize import MODES, Gate, optimize, validate_proposal
+from .optimize import MODES, Gate, candidate_harness, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
 from .teacher import FileTeacher, LocalTeacher, Teacher
 from .terminal import TerminalProgress
@@ -139,7 +140,9 @@ def run(
         }
         if teacher_kind == "file":
             proposal = FileTeacher(teacher_path).propose({})
-            validate_proposal(proposal.text, limits, mode)
+            plan = validate_proposal(proposal.text, limits, mode)
+            if plan.get("harness"):
+                candidate_harness(harness, plan["harness"])
         else:
             result["teacher_snapshot"] = inspect_mlx_snapshot(teacher_path)
         return result
@@ -189,13 +192,18 @@ def run(
 def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
     if on_stage is not None:
         on_stage("loading-benchmark")
-    checkpoint = Checkpoints(args.checkpoints)
-    student = MLXStudent(args.model, thinking=args.thinking)
-    cases = load_tasks(args.tasks)
+    cases, tasks_sha256 = load_tasks_with_digest(args.tasks)
     if args.exclude:
         verify_splits(*(load_tasks(p) for p in args.exclude), cases)
+    checkpoint = Checkpoints(args.checkpoints)
     manifest = checkpoint.inspect(args.reference)
     target = args.candidate or checkpoint.active()
+    if (
+        target != args.reference
+        and checkpoint.inspect(target)["base"] != manifest["base"]
+    ):
+        raise ValueError("Benchmark checkpoints must share the same base model")
+    student = MLXStudent(args.model, thinking=args.thinking)
     args.out.mkdir(parents=True, exist_ok=False)
     results = {}
     for label, version in (("reference", args.reference), ("candidate", target)):
@@ -208,7 +216,7 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
         "base": manifest["base"],
         "reference": args.reference,
         "candidate": target,
-        "tasks_sha256": file_digest(args.tasks),
+        "tasks_sha256": tasks_sha256,
         "arms": {k: summarize(v) for k, v in results.items()},
         "contrast": compare(results["reference"], results["candidate"]),
     }

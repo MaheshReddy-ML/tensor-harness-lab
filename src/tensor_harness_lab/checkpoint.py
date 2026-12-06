@@ -93,10 +93,10 @@ class Checkpoints:
             if not target.exists():
                 try:
                     staged.rename(target)
-                    sync_directory(self.root)
                 except OSError:
                     if not target.is_dir():
                         raise
+            sync_directory(self.root)
             self.inspect(version)
             return version
 
