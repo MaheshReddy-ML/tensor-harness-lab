@@ -74,6 +74,14 @@ def smoke(artifact: Path) -> None:
             )
         if cli("rollback", "--checkpoints", store)["active"] != trial["original"]:
             raise RuntimeError("Packaged CLI did not restore the original checkpoint")
+        report = cli("report", root / "joint")
+        if (
+            report["selected_checkpoint"] != trial["active"]
+            or report["active_checkpoint"] != trial["original"]
+        ):
+            raise RuntimeError(
+                "Packaged report did not distinguish selection from rollback"
+            )
     print(f"{artifact.name} passed the installed CLI checks in all three modes.")
 
 
