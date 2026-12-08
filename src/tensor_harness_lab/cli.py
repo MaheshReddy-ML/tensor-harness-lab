@@ -6,6 +6,8 @@ import math
 import subprocess
 import sys
 from collections.abc import Callable
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as package_version
 from pathlib import Path
 
 from .backend import MLXStudent, file_digest, inspect_mlx_snapshot
@@ -101,7 +103,7 @@ def _require_fresh_output(path: Path) -> None:
 def _open_checkpoints(path: Path) -> Checkpoints:
     if not path.is_dir():
         raise FileNotFoundError(f"Checkpoint directory does not exist: {path}")
-    return Checkpoints(path)
+    return Checkpoints(path, create=False)
 
 
 def run(
@@ -243,6 +245,13 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
 
 def main():
     parser = argparse.ArgumentParser(prog="thlab")
+    try:
+        installed_version = package_version("tensor-harness-lab")
+    except PackageNotFoundError:
+        installed_version = "(uninstalled source tree)"
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {installed_version}"
+    )
     parser.add_argument(
         "--no-animation", action="store_true", help="disable animated terminal progress"
     )
@@ -259,6 +268,9 @@ def main():
             "export",
         )
     }
+    report = subs.add_parser("report", help="summarize a completed run for sharing")
+    report.add_argument("run_directory", type=Path)
+    report.add_argument("--format", choices=("json", "markdown"), default="json")
     for name in ("run", "demo", "benchmark", "answer"):
         commands[name].add_argument(
             "--no-animation",
@@ -297,7 +309,14 @@ def main():
     args = parser.parse_args()
     progress = TerminalProgress(disabled=args.no_animation)
     try:
-        if args.command == "demo":
+        if args.command == "report":
+            from .reporting import render_markdown, summarize_run
+
+            result = summarize_run(args.run_directory)
+            if args.format == "markdown":
+                print(render_markdown(result).rstrip("\n"))
+                return
+        elif args.command == "demo":
             with progress.activity(f"{args.mode} demo") as stage:
                 full = run_demo(args.out, args.mode, args.weak_edit, on_stage=stage)
             progress.decisions(full)

@@ -26,12 +26,24 @@ The small fixture exercises scoring and intentionally falls short of the default
 | `thlab run CONFIG --dry-run` | Check split isolation, context budgets, local snapshot files and file-based proposal structure before loading models |
 | `thlab run CONFIG --out DIR --resume` | Resume a recorded run with identical inputs |
 | `thlab benchmark --model MODEL --checkpoints DIR --reference ID --tasks FILE --exclude DEV VAL REG --out DIR` | Paired comparison against a frozen candidate on an independent task file |
+| `thlab report RUN_DIR [--format json\|markdown]` | Summarize a finished `run` or `demo` without loading a model |
 | `thlab inspect --checkpoints DIR` | Verify and show the current overlay manifest |
 | `thlab export --checkpoints DIR --out NEW_DIR` | Copy one verified overlay into a new local directory |
 | `thlab answer QUESTION --model MODEL --checkpoints DIR --documents FILE` | Run student-only inference |
 | `thlab rollback --checkpoints DIR [--version ID]` | Restore a prior compatible overlay |
 
 `run --timeout SECONDS` supervises a local process. A deadline exits with code 124. Keyboard interruption exits with code 130. `run.json` records the most recent stage. Resume reuses completed arm ledgers and a valid saved proposal. An interrupted arm restarts in full. Use a fresh directory after changing configuration or repairing corruption. A completed resume returns the saved report. An explicit rollback remains in effect.
+
+## Share a completed run
+
+```sh
+thlab report "$scratch/run" --format markdown > run-summary.md
+thlab report "$scratch/run" > run-summary.json
+```
+
+The JSON format is the default. It identifies the checkpoint selected at the end of evaluation and the currently active checkpoint. These can differ after rollback. The report shows which gate checks passed, paired effects, matched controls, answer accuracy, grounding and logical token cost. Tokens per correct answer are undefined when no answers were correct. Grounding is undefined for arms without annotated support.
+
+Both views use the same allowlist. They omit prompts, model replies, teacher text, free-form errors, paths and tensor data. Older completed runs without a report digest are identified as legacy. An incomplete run, a mismatched digest or an unreadable checkpoint produces a command error. The command reads the saved run without resuming it or creating files.
 
 ## Configuration
 

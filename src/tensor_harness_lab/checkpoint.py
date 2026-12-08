@@ -15,7 +15,13 @@ import numpy as np
 
 from .backend import Student, array_digest, file_digest
 from .harness import Harness
-from .storage import atomic_write, read_bytes, strict_json, sync_directory
+from .storage import (
+    atomic_write,
+    digest_regular_file,
+    read_regular_bytes,
+    strict_json,
+    sync_directory,
+)
 from .weights import temporary_patch
 
 _HEX = re.compile(r"[0-9a-f]{64}\Z")
@@ -35,11 +41,14 @@ def _tensor_name(name: str) -> bool:
 
 
 class Checkpoints:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, create: bool = True):
         self.root = root
-        self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if create:
+            self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         if self.root.is_symlink():
             raise ValueError("Checkpoint root must be a real directory")
+        if not self.root.is_dir():
+            raise FileNotFoundError("Checkpoint directory is missing or invalid")
 
     def save(
         self,
@@ -104,9 +113,9 @@ class Checkpoints:
         if not _hash_id(version):
             raise ValueError("Invalid checkpoint ID")
         path = self.root / version
-        if path.is_symlink() or (path / "manifest.json").is_symlink():
+        if path.is_symlink():
             raise ValueError("Symbolic links are forbidden in checkpoint overlays")
-        data = read_bytes(path / "manifest.json", _MAX_MANIFEST_BYTES)
+        data = read_regular_bytes(path / "manifest.json", _MAX_MANIFEST_BYTES)
         if hashlib.sha256(data).hexdigest() != version:
             raise ValueError("Checkpoint manifest checksum mismatch")
         manifest = strict_json(data)
@@ -122,7 +131,10 @@ class Checkpoints:
             or not isinstance(manifest["harness"], dict)
         ):
             raise ValueError("Invalid checkpoint manifest")
-        Harness(**manifest["harness"])
+        try:
+            Harness(**manifest["harness"])
+        except (TypeError, ValueError):
+            raise ValueError("Invalid checkpoint harness") from None
         used = set()
         length = 0
         for tensor, entry in manifest["tensors"].items():
@@ -138,23 +150,24 @@ class Checkpoints:
             ):
                 raise ValueError("Invalid checkpoint tensor metadata")
             name = entry["file"]
-            source = path / name
-            if source.is_symlink() or not source.is_file():
-                raise ValueError("Checkpoint tensor must be a regular file")
-            length += source.stat().st_size
-            if (
-                length > _MAX_ARRAY_BYTES + 8192
-                or file_digest(source) != entry["sha256"]
-            ):
-                raise ValueError("Checkpoint tensor checksum or size mismatch")
+            digest, size = digest_regular_file(
+                path / name, _MAX_ARRAY_BYTES + 8192 - length
+            )
+            if digest != entry["sha256"]:
+                raise ValueError("Checkpoint tensor checksum mismatch")
+            length += size
             used.add(name)
         return manifest
 
     def active(self) -> str:
-        pointer = self.root / "CURRENT"
-        if pointer.is_symlink():
-            raise ValueError("Checkpoint pointer must be a regular file")
-        version = read_bytes(pointer, 65).decode("ascii").strip()
+        try:
+            version = (
+                read_regular_bytes(self.root / "CURRENT", 65).decode("ascii").strip()
+            )
+        except FileNotFoundError:
+            raise FileNotFoundError("Checkpoint CURRENT pointer is missing") from None
+        except UnicodeDecodeError:
+            raise ValueError("Invalid checkpoint pointer") from None
         if not _hash_id(version):
             raise ValueError("Invalid checkpoint pointer")
         return version

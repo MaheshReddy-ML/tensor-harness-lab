@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0rc1
+
+- Add read-only JSON and Markdown summaries of completed local optimization runs. Summaries compare validation arms, promotion checks, control results, and token efficiency. They identify both the selected checkpoint and the current checkpoint after rollback.
+- Keep raw prompts, responses, and teacher details out of shareable summaries. Verify report integrity for runs that record a digest and distinguish older supported records without one.
+- Improve CLI preflight, completed-run recovery, checkpoint export durability, signed-decimal scoring, and exact paired p-values. Exercise all three CLI modes from clean wheel and source-distribution installs.
+- Keep the frozen experimental results and the v1.0.0 stable release as separate records.
+
 ## 1.0.0
 
 - Add fingerprinted, resumable local runs with complete-arm caches, atomic state, retryable teacher errors and CLI deadlines.
