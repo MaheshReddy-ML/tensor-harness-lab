@@ -4,7 +4,7 @@ The wheel and source distribution are published as GitHub release assets. The co
 
 ## Local readiness
 
-Use [metadata and citation checks](diagnostics.md) to check a local snapshot and checkpoint before loading weights, or to reject unknown source IDs in a student response.
+Use [metadata and citation checks](diagnostics.md) to check a local snapshot and checkpoint before loading weights, or to reject unknown source IDs and [check labeled excerpts](diagnostics.md#check-labeled-evidence-offline) in a student response.
 
 Start with `thlab doctor`. It exercises a joint evaluation, retention of a successful harness, rejection of an ineffective edit and checkpoint rollback in a temporary directory. It reports whether the optional MLX packages are discoverable. The check works without a network connection after installation. Add `--json` for automation. A successful check exits with 0. A failed check exits with 2. A missing optional backend only fails when a model was requested.
 

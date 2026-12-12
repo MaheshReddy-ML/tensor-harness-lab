@@ -1,8 +1,10 @@
 """Budgeted text context, with deterministic or student-controlled operations."""
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from sys import float_info
+from types import MappingProxyType
 from typing import TypedDict
 
 from .backend import Generation, TextStudent
@@ -89,24 +91,30 @@ def parse_object(raw: str) -> dict | None:
 
 def check_citations(raw: str, visible: tuple[str, ...]) -> str:
     """Check strict JSON and visible source IDs, without judging factual support."""
+    return _validated_response(raw, visible)[0]
+
+
+def _validated_response(raw: str, visible: tuple[str, ...]) -> tuple[str, dict]:
     if not isinstance(raw, str) or len(raw) > 32768:
-        return "malformed_response"
+        return "malformed_response", {}
     try:
         obj = strict_json(raw)
     except ValueError:
-        return "malformed_response"
+        return "malformed_response", {}
     if (
         not isinstance(obj, dict)
         or type(obj.get("answer")) not in (str, int)
         or not str(obj["answer"]).strip()
     ):
-        return "missing_answer"
+        return "missing_answer", {}
     refs = obj.get("citations")
     if not isinstance(refs, list) or not refs:
-        return "missing_citations"
+        return "missing_citations", {}
     if any(not isinstance(ref, str) or not ref.strip() for ref in refs):
-        return "invalid_citation"
-    return "visible_ids" if set(refs) <= set(visible) else "unknown_citation"
+        return "invalid_citation", {}
+    if not set(refs) <= set(visible):
+        return "unknown_citation", {}
+    return "visible_ids", obj
 
 
 def json_object(raw):
@@ -144,6 +152,16 @@ def answer(
     student: TextStudent, policy: Harness, question: str, documents: dict[str, str]
 ) -> tuple[str, tuple[str, ...], list[dict], Telemetry]:
     """Return raw student text, visible IDs, context decisions and usage."""
+    raw, active, decisions, usage = answer_with_context(
+        student, policy, question, documents
+    )
+    return raw, tuple(active), decisions, usage
+
+
+def answer_with_context(
+    student: TextStudent, policy: Harness, question: str, documents: dict[str, str]
+) -> tuple[str, dict[str, str], list[dict], Telemetry]:
+    """Like answer(), but return the private, final per-source text for local grading."""
     if policy.budget > student.context_limit:
         raise ValueError("Budget exceeds adapter context limit")
     validate_context_input(question, documents)
@@ -287,7 +305,7 @@ def answer(
         obj = json_object(raw)
         action, identifier = obj.get("action"), obj.get("id")
         if "action" not in obj:
-            return raw, tuple(active), decisions, accessed
+            return raw, active, decisions, accessed
         if (
             action == "get"
             and isinstance(identifier, str)
@@ -309,4 +327,58 @@ def answer(
     raw = call(
         tokens if tokens is not None else fit(policy.instruction, newest=protected)
     )
-    return raw, tuple(active), decisions, accessed
+    return raw, active, decisions, accessed
+
+
+@dataclass(frozen=True)
+class EvidenceLabel:
+    """An expected answer and an exhaustive mapping of source IDs to literal excerpts."""
+
+    answer: str
+    support: Mapping[str, str]
+
+    def __post_init__(self) -> None:
+        if (
+            not isinstance(self.answer, str)
+            or not self.answer.strip()
+            or not isinstance(self.support, Mapping)
+            or not self.support
+            or any(
+                not isinstance(k, str)
+                or not k.strip()
+                or not isinstance(v, str)
+                or not v.strip()
+                for k, v in self.support.items()
+            )
+        ):
+            raise ValueError(
+                "Expected an evidence answer string and nonempty source excerpts"
+            )
+
+        object.__setattr__(self, "support", MappingProxyType(dict(self.support)))
+
+    def validate(self, documents: dict[str, str]) -> None:
+        """Check the label against the original documents before loading a model."""
+        if any(
+            excerpt not in documents.get(key, "")
+            for key, excerpt in self.support.items()
+        ):
+            raise ValueError("Each evidence excerpt must occur in its original source")
+
+    def check(self, raw: str, context: dict[str, str]) -> str:
+        """Evaluate only the annotated evidence, without inferring entailment."""
+        reason, obj = _validated_response(raw, tuple(context))
+        if reason != "visible_ids":
+            return reason
+        if str(obj["answer"]).strip() != self.answer.strip():
+            return "wrong_answer"
+        refs = set(obj["citations"])
+        if len(refs) != len(obj["citations"]):
+            return "duplicate_citation"
+        if self.support.keys() - refs:
+            return "missing_support"
+        if refs - self.support.keys():
+            return "extra_citation"
+        if any(text not in context[key] for key, text in self.support.items()):
+            return "missing_excerpt"
+        return "matched_evidence"

@@ -10,9 +10,19 @@
 | [Compatibility](compatibility.md) | Dense and packed MLX checks, custom adapter token and cache rules, inspection, fingerprinting and rollback | One native model backend. Packed weights remain inference-only. |
 | [Startup](performance.md) | Deferred numerical imports, a text-only SDK contract and repeated installed-wheel profiling | Standard installs still use NumPy for the demo and numerical operations. |
 
-## What to build next
+## After 1.4.0
 
-1. **Raise verified success.** Test a new intervention only after stating the failure mechanism and locking new tasks. Include customer-supplied local packs with unrelated regression cases. Retain prior exact and verified successes, track latency and invalid attempts, and require gains over the strongest unedited controls. Do not tune on the published confirmation set.
-2. **Improve evidence checks.** The [citation check](diagnostics.md) catches missing and invisible IDs. Test source sufficiency separately. A visible ID can accompany an unsupported claim. Compare candidate instructions with paired evidence labels before changing defaults.
-3. **Qualify a second backend.** Reuse the [text protocol](sdk.md) and conformance tests. Establish token accounting, actual precision, cancellation, cache invalidation, memory behavior and overlay restoration on real hardware. Add a backend only after it passes.
-4. **Keep local adoption inexpensive.** Compare release wheels with the archived profile and check the supported Python matrix. Continue to test recovery, provenance, redacted output and the original [completed-run report](guide.md#share-a-completed-run). Revisit distribution profiles only when measured installation savings justify their maintenance cost.
+The 1.4.0 terminal added interactive commands, history and compact help. The next development cycle separates checks that make the framework easier to trust from changes that improve a student's answers. No model, weights, default instruction or retrieval policy changed in this cycle.
+
+| Phase | Evidence in this checkout | Next decision |
+|---|---|---|
+| 1 · Verified answers | [Locked passage study](../research/window-results.md). Across 32 fresh confirmation cases, the best exact count rose from 6 to 9. Strictly verified answers stayed at zero. Twelve unrelated cases showed no primary losses. | Reject the candidate. Isolate the response format on new tasks in [#49](https://github.com/MaheshReddy-ML/tensor-harness-lab/issues/49). |
+| 2 · Source support | [Local evidence labels](diagnostics.md#check-labeled-evidence-offline) test the final retained excerpts, exact answer and complete citation set. The alternative instruction lost all nine exact answers. | Keep labels opt-in. Validate human annotations on a consented local pack. Literal matches alone cannot establish entailment. |
+| 3 · Second backend | [Experimental PyTorch CPU adapter](compatibility.md#experimental-cpu-adapter) passed one local dense Qwen2.5-0.5B check with rollback. Core installs and CLI inference keep their existing dependencies. | Repeat on Linux x86-64 before extending the matrix or adding a CLI selector. No CPU quality claim. |
+| 4 · Adoption | [Installed-wheel comparison](performance.md#post-140-development-build) checks the 1.4.0 behavior, startup and recovery. | Retain the small core. Verify Python 3.11–3.14 and repeat clean wheel and source installs at each release. Resolve [supported versions](https://github.com/MaheshReddy-ML/tensor-harness-lab/issues/44) before promising backports. |
+
+## Next experiment
+
+1. **Isolate the response format.** Hold source text, weights, generation limits and strict scoring fixed. Change one instruction detail on new development examples. Count malformed replies, invalid IDs, unsupported answers and exact losses separately. Preserve a minimal public synthetic example.
+2. **Test independent data.** Obtain a consented local pack with new task families and unrelated regression cases. Check source labels and split overlap before locking the pack, code, strongest controls, thresholds and analysis. Keep private rows local. Do not reuse published confirmation tasks for tuning.
+3. **Decide on evidence.** Run independent teacher-free comparisons. Require verified gains over each strong control, no lost exact or verified successes, no extra invalid attempts and bounded token and latency costs. Publish aggregate outcomes and rollback decisions, including failures. Treat tool-use transfer and weight changes as separate hypotheses.
