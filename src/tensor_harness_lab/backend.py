@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -75,12 +76,12 @@ def _mlx_model_config(directory: Path) -> tuple[str, int]:
 def inspect_mlx_snapshot(directory: Path) -> dict[str, str | int]:
     """Check local model metadata and component files without loading MLX."""
     architecture, context_limit = _mlx_model_config(directory)
-    weights = {
-        path.name: path.stat().st_size
-        for path in directory.glob("model*.safetensors")
-        if path.is_file()
-    }
-    if not weights or any(size == 0 for size in weights.values()):
+    weights = {}
+    for path in directory.glob("model*.safetensors"):
+        if not path.is_file():
+            raise ValueError(f"Missing or non-regular safetensors file: {path.name!a}")
+        weights[path.name] = path.stat().st_size
+    if not weights or 0 in weights.values():
         raise ValueError("Expected nonempty model*.safetensors files")
     index = directory / "model.safetensors.index.json"
     if index.exists() or index.is_symlink():
@@ -95,10 +96,16 @@ def inspect_mlx_snapshot(directory: Path) -> dict[str, str | int]:
         missing = set(mapping.values()) - weights.keys()
         if missing:
             raise ValueError(f"Missing local safetensors shard: {min(missing)!a}")
-    if not (directory / "tokenizer.json").is_file() and not all(
-        (directory / name).is_file() for name in ("vocab.json", "merges.txt")
-    ):
-        raise ValueError("Expected tokenizer.json or vocab.json and merges.txt")
+    tokenizer = directory / "tokenizer.json"
+    components = (
+        (tokenizer,)
+        if tokenizer.exists() or tokenizer.is_symlink()
+        else (directory / "vocab.json", directory / "merges.txt")
+    )
+    if not all(path.is_file() and path.stat().st_size > 0 for path in components):
+        raise ValueError(
+            "Expected nonempty tokenizer.json or vocab.json and merges.txt"
+        )
     return {
         "architecture": architecture,
         "context_limit": context_limit,
@@ -114,7 +121,9 @@ class MLXStudent:
         self, directory: Path, *, thinking: bool = False, memory_mib: int | None = None
     ):
         self.directory = directory.resolve(strict=True)
-        _, self.context_limit = _mlx_model_config(self.directory)
+        metadata = inspect_mlx_snapshot(self.directory)
+        self.architecture = str(metadata["architecture"])
+        self.context_limit = int(metadata["context_limit"])
         if type(thinking) is not bool:
             raise ValueError("thinking must be a boolean")
         if memory_mib is not None and (
@@ -127,18 +136,26 @@ class MLXStudent:
         self.thinking = thinking
         self.mx = mx
         self.memory_mib = memory_mib
-        prior = (
-            mx.set_memory_limit(memory_mib * 2**20) if memory_mib is not None else None
-        )
-        try:
-            self.model, self.tokenizer = load(
+        with self._memory_budget():
+            loaded = load(
                 str(self.directory), tokenizer_config={"trust_remote_code": False}
             )
+            self.model, self.tokenizer = loaded[:2]
             self.model.eval()
+        self._fingerprint: str | None = None
+
+    @contextmanager
+    def _memory_budget(self) -> Iterator[None]:
+        prior = (
+            self.mx.set_memory_limit(self.memory_mib * 2**20)
+            if self.memory_mib is not None
+            else None
+        )
+        try:
+            yield
         finally:
             if prior is not None:
-                mx.set_memory_limit(prior)
-        self._fingerprint: str | None = None
+                self.mx.set_memory_limit(prior)
 
     def fingerprint(self, *, refresh: bool = False) -> str:
         if self._fingerprint is None or refresh:
@@ -182,18 +199,10 @@ class MLXStudent:
 
         self.mx.reset_peak_memory()
         start = time.perf_counter()
-        prior = (
-            self.mx.set_memory_limit(self.memory_mib * 2**20)
-            if self.memory_mib is not None
-            else None
-        )
-        try:
+        with self._memory_budget():
             raw = generate(
                 self.model, self.tokenizer, prompt=tokens, max_tokens=cap, verbose=False
             )
-        finally:
-            if prior is not None:
-                self.mx.set_memory_limit(prior)
         return Generation(
             raw,
             len(self.encode(raw)),
@@ -209,8 +218,8 @@ class MLXStudent:
 
     def snapshot_tensor(self, name):
         parent, attr = self._parent(name)
-        value = getattr(parent, attr)
-        if value.ndim != 2 or value.dtype not in (
+        value = getattr(parent, attr, None)
+        if getattr(value, "ndim", None) != 2 or getattr(value, "dtype", None) not in (
             self.mx.bfloat16,
             self.mx.float16,
             self.mx.float32,
@@ -269,8 +278,22 @@ class MLXStudent:
         tap = Tap(original)
         setattr(owner, slot, tap)
         try:
-            self.model(mx.array([tokens]))
-            mx.eval(*tap.captured)
-            return tuple(np.array(v) for v in tap.captured)
+            with self._memory_budget():
+                self.model(mx.array([tokens]))
+                mx.eval(*tap.captured)
+                return tuple(np.array(v) for v in tap.captured)
         finally:
             setattr(owner, slot, original)
+
+    def logits(self, tokens: list[int]) -> np.ndarray:
+        """One uncached final-position distribution, with the generation memory cap."""
+        with self._memory_budget():
+            logits = self.model(self.mx.array([tokens]))[0, -1]
+            return np.array(logits.astype(self.mx.float32))
+
+    def parameter_count(self) -> int:
+        from mlx.utils import tree_flatten
+
+        parameters: dict[str, Any] = {}
+        tree_flatten(self.model.parameters(), destination=parameters)
+        return sum(int(p.size) for p in parameters.values())

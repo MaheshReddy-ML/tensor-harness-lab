@@ -6,6 +6,8 @@ import math
 import subprocess
 import sys
 from collections.abc import Callable
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as package_version
 from pathlib import Path
 
 from .backend import MLXStudent, file_digest, inspect_mlx_snapshot
@@ -14,13 +16,14 @@ from .benchmark import (
     dump_results,
     evaluate,
     load_tasks,
+    load_tasks_with_digest,
     summarize,
     verify_splits,
 )
 from .checkpoint import Checkpoints
 from .demo import run_demo
-from .harness import Harness, answer
-from .optimize import MODES, Gate, optimize, validate_proposal
+from .harness import Harness, answer, validate_context_input
+from .optimize import MODES, Gate, candidate_harness, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
 from .teacher import FileTeacher, LocalTeacher, Teacher
 from .terminal import TerminalProgress
@@ -92,6 +95,17 @@ def _read_config(path: Path):
     return spec, resolve
 
 
+def _require_fresh_output(path: Path) -> None:
+    if path.exists() or path.is_symlink():
+        raise FileExistsError(f"Output path already exists: {path}")
+
+
+def _open_checkpoints(path: Path) -> Checkpoints:
+    if not path.is_dir():
+        raise FileNotFoundError(f"Checkpoint directory does not exist: {path}")
+    return Checkpoints(path, create=False)
+
+
 def run(
     config_path: Path,
     out: Path | None,
@@ -139,12 +153,19 @@ def run(
         }
         if teacher_kind == "file":
             proposal = FileTeacher(teacher_path).propose({})
-            validate_proposal(proposal.text, limits, mode)
+            plan = validate_proposal(proposal.text, limits, mode)
+            if plan.get("harness"):
+                candidate_harness(harness, plan["harness"])
         else:
             result["teacher_snapshot"] = inspect_mlx_snapshot(teacher_path)
         return result
     if out is None:
         raise ValueError("--out is required for an optimization run")
+    if resume:
+        if not (out / "run.json").is_file():
+            raise ValueError("No recorded optimization state to resume")
+    else:
+        _require_fresh_output(out)
     if on_stage is not None:
         on_stage("loading-student")
     model = MLXStudent(
@@ -187,15 +208,21 @@ def run(
 
 
 def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
+    _require_fresh_output(args.out)
     if on_stage is not None:
         on_stage("loading-benchmark")
-    checkpoint = Checkpoints(args.checkpoints)
-    student = MLXStudent(args.model, thinking=args.thinking)
-    cases = load_tasks(args.tasks)
+    cases, tasks_sha256 = load_tasks_with_digest(args.tasks)
     if args.exclude:
         verify_splits(*(load_tasks(p) for p in args.exclude), cases)
+    checkpoint = _open_checkpoints(args.checkpoints)
     manifest = checkpoint.inspect(args.reference)
     target = args.candidate or checkpoint.active()
+    if (
+        target != args.reference
+        and checkpoint.inspect(target)["base"] != manifest["base"]
+    ):
+        raise ValueError("Benchmark checkpoints must share the same base model")
+    student = MLXStudent(args.model, thinking=args.thinking)
     args.out.mkdir(parents=True, exist_ok=False)
     results = {}
     for label, version in (("reference", args.reference), ("candidate", target)):
@@ -208,7 +235,7 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
         "base": manifest["base"],
         "reference": args.reference,
         "candidate": target,
-        "tasks_sha256": file_digest(args.tasks),
+        "tasks_sha256": tasks_sha256,
         "arms": {k: summarize(v) for k, v in results.items()},
         "contrast": compare(results["reference"], results["candidate"]),
     }
@@ -218,6 +245,13 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
 
 def main():
     parser = argparse.ArgumentParser(prog="thlab")
+    try:
+        installed_version = package_version("tensor-harness-lab")
+    except PackageNotFoundError:
+        installed_version = "(uninstalled source tree)"
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {installed_version}"
+    )
     parser.add_argument(
         "--no-animation", action="store_true", help="disable animated terminal progress"
     )
@@ -234,6 +268,9 @@ def main():
             "export",
         )
     }
+    report = subs.add_parser("report", help="summarize a completed run for sharing")
+    report.add_argument("run_directory", type=Path)
+    report.add_argument("--format", choices=("json", "markdown"), default="json")
     for name in ("run", "demo", "benchmark", "answer"):
         commands[name].add_argument(
             "--no-animation",
@@ -272,7 +309,14 @@ def main():
     args = parser.parse_args()
     progress = TerminalProgress(disabled=args.no_animation)
     try:
-        if args.command == "demo":
+        if args.command == "report":
+            from .reporting import render_markdown, summarize_run
+
+            result = summarize_run(args.run_directory)
+            if args.format == "markdown":
+                print(render_markdown(result).rstrip("\n"))
+                return
+        elif args.command == "demo":
             with progress.activity(f"{args.mode} demo") as stage:
                 full = run_demo(args.out, args.mode, args.weak_edit, on_stage=stage)
             progress.decisions(full)
@@ -297,11 +341,10 @@ def main():
                 if args.no_animation:
                     command.append("--no-animation")
                 try:
-                    raise SystemExit(
-                        subprocess.run(
-                            command, timeout=args.timeout, check=False
-                        ).returncode
-                    )
+                    status = subprocess.run(
+                        command, timeout=args.timeout, check=False
+                    ).returncode
+                    raise SystemExit(status if status >= 0 else 128 - status)
                 except subprocess.TimeoutExpired:
                     progress.clear()
                     parser.exit(
@@ -321,7 +364,7 @@ def main():
                 result = benchmark(args, on_stage=stage)
             progress.complete("Benchmark complete")
         else:
-            repo = Checkpoints(args.checkpoints)
+            repo = _open_checkpoints(args.checkpoints)
             if args.command == "rollback":
                 result = {"active": repo.rollback(args.version)}
             elif args.command == "export":
@@ -330,6 +373,8 @@ def main():
                 version = args.version or repo.active()
                 result = {"version": version, **repo.inspect(version)}
             else:
+                documents = read_json(args.documents, 8 * 1024 * 1024)
+                validate_context_input(args.question, documents)
                 with progress.activity("Student inference") as stage:
                     if stage is not None:
                         stage("loading-student")
@@ -341,7 +386,7 @@ def main():
                             student,
                             harness,
                             args.question,
-                            read_json(args.documents, 8 * 1024 * 1024),
+                            documents,
                         )
                 progress.complete("Answer ready")
                 result = {

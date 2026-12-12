@@ -81,9 +81,9 @@ class TerminalProgress:
         wave = dark * dot + lit + dark * (4 - dot)
         head = f"{spinner[self._frame % len(spinner)]} {wave}  "
         text = f"{self._stage}  {monotonic() - self._started:.1f}s"
-        self._write(
-            _CLEAR + self._paint(head, _TEAL) + text[: max(width - len(head) - 1, 0)]
-        )
+        available = width - 1
+        head = head[:available]
+        self._write(_CLEAR + self._paint(head, _TEAL) + text[: available - len(head)])
 
     def _update(self, event: str) -> None:
         if event in _STAGES:

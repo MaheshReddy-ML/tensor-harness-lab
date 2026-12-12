@@ -7,9 +7,10 @@ import re
 from collections import Counter
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from unicodedata import decimal
 
-from .harness import Harness, answer, json_object
-from .storage import read_json, redact, write_json
+from .harness import Harness, answer, json_object, validate_context_input
+from .storage import read_bytes, redact, strict_json, write_json
 
 
 @dataclass(frozen=True)
@@ -28,13 +29,7 @@ class Task:
             for x in (self.id, self.question, self.answer, self.group)
         ):
             raise ValueError("id, question, answer and group must be nonempty strings")
-        if not isinstance(self.documents, dict) or any(
-            not isinstance(key, str)
-            or not re.fullmatch(r"[a-zA-Z0-9_-]{1,48}", key)
-            or not isinstance(value, str)
-            for key, value in self.documents.items()
-        ):
-            raise ValueError("Invalid source documents")
+        validate_context_input(self.question, self.documents)
         if self.budget is not None and (
             type(self.budget) is not int or not 32 <= self.budget <= 131072
         ):
@@ -52,13 +47,21 @@ class Task:
         ).hexdigest()
 
 
-def load_tasks(path: Path):
-    raw = read_json(path, 64 * 1024 * 1024)
+def load_tasks_with_digest(path: Path) -> tuple[tuple[Task, ...], str]:
+    """Return the validated tasks and checksum of the same source bytes."""
+    payload = read_bytes(path, 64 * 1024 * 1024)
+    raw = strict_json(payload)
     if not isinstance(raw, list) or not raw:
         raise ValueError("A benchmark must contain a nonempty list of tasks")
     if len(raw) > 100000 or any(not isinstance(row, dict) for row in raw):
         raise ValueError("Expected at most 100,000 task objects")
-    return tuple(Task(**row) for row in raw)
+    tasks = tuple(Task(**row) for row in raw)
+    verify_splits(tasks)
+    return tasks, hashlib.sha256(payload).hexdigest()
+
+
+def load_tasks(path: Path) -> tuple[Task, ...]:
+    return load_tasks_with_digest(path)[0]
 
 
 def verify_splits(*splits):
@@ -82,8 +85,16 @@ def verify_splits(*splits):
 
 def norm(value):
     text = str(value).strip().casefold()
-    if re.fullmatch(r"[+-]?\d+", text):
-        return str(int(text))
+    if re.fullmatch(r"[+−-]?(?:\d+(?:\.\d+)?|\.\d+)", text):
+        number = text.replace("−", "-")
+        if not number.isascii():
+            number = "".join(
+                str(decimal(ch)) if ch.isdecimal() else ch for ch in number
+            )
+        if "." in number:
+            return number.removeprefix("+")
+        digits = number.lstrip("+-").lstrip("0")
+        return ("-" if number.startswith("-") else "") + digits if digits else "0"
     return " ".join(re.findall(r"\w+", text))
 
 
@@ -115,12 +126,9 @@ def evaluate(student, harness: Harness, tasks):
         )
         obj = json_object(raw)
         pred, keys = obj.get("answer"), obj.get("citations")
-        correct = (
-            isinstance(pred, (str, int))
-            and type(pred) is not bool
-            and bool(norm(pred))
-            and norm(pred) == norm(task.answer)
-        )
+        valid_answer = isinstance(pred, (str, int)) and type(pred) is not bool
+        normalized = norm(pred) if valid_answer else ""
+        correct = bool(normalized) and normalized == norm(task.answer)
         refs = (
             {str(k) for k in keys if type(k) in (str, int)}
             if isinstance(keys, list)
@@ -138,11 +146,7 @@ def evaluate(student, harness: Harness, tasks):
                 len(support),
                 len(refs),
                 len(support & set(sources)),
-                bool(
-                    isinstance(pred, (str, int))
-                    and type(pred) is not bool
-                    and isinstance(keys, list)
-                ),
+                valid_answer and isinstance(keys, list),
                 redact(raw),
                 decisions,
                 telemetry,
@@ -154,6 +158,7 @@ def evaluate(student, harness: Harness, tasks):
 
 def summarize(rows):
     groups = Counter(row.group for row in rows)
+    exact_by_group = Counter(row.group for row in rows if row.exact)
     peaks = [r.telemetry["peak"] for r in rows if r.telemetry["peak"] is not None]
     return {
         "n": len(rows),
@@ -189,8 +194,7 @@ def summarize(rows):
             )
         ),
         "groups": {
-            g: {"n": n, "correct": sum(r.group == g and r.exact for r in rows)}
-            for g, n in sorted(groups.items())
+            g: {"n": n, "correct": exact_by_group[g]} for g, n in sorted(groups.items())
         },
     }
 
@@ -201,20 +205,21 @@ def compare(old, new):
         (a.id, a.group, a.budget) != (b.id, b.group, b.budget) for a, b in matched
     ):
         raise ValueError("Benchmark arms must pair on case, group and budget")
+    if len({a.id for a, _ in matched}) != len(matched):
+        raise ValueError("Paired case IDs must be unique")
     wins = sum(b.exact and not a.exact for a, b in matched)
     losses = sum(a.exact and not b.exact for a, b in matched)
     n = wins + losses
     if not n or wins == losses:
         p = 1.0
     else:
-        # Stable for large integer binomial denominators without conversion overflow.
+        # Accumulate the exact binomial counts before rounding the final ratio.
         tail = min(wins, losses)
-        term = math.exp(math.log(math.comb(n, tail)) - n * math.log(2))
-        cdf = term
+        term = tail_count = math.comb(n, tail)
         for k in range(tail, 0, -1):
-            term *= k / (n - k + 1)
-            cdf += term
-        p = min(1.0, 2 * cdf)
+            term = term * k // (n - k + 1)
+            tail_count += term
+        p = min(1.0, tail_count / (1 << (n - 1)))
     differences = [int(b.exact) - int(a.exact) for a, b in matched]
     average = (wins - losses) / len(matched)
     if len(matched) > 1:

@@ -18,11 +18,15 @@
 
 [Still image](assets/workflow.png) · [Architecture](docs/architecture.md) · [Compatibility matrix](docs/compatibility.md)
 
-Tensor Harness Lab evaluates changes to small text models and their inference harnesses. A teacher proposes an intervention during development. Paired checks compare it with the original student and reject regressions. The deployed student loads a verified local overlay and runs independently.
+Tensor Harness Lab compares context policies and experimental weight edits for small language models. A development-time teacher proposes a change. Paired evaluation checks accuracy, regressions, and input cost before promotion. The deployed student loads a verified overlay and runs independently.
+
+**When to use it.** Compare context policies under a fixed budget, reproduce a saved result, or test a bounded weight edit against its controls. The included fixture gives a runnable example with no model download. [Workflow diagram](assets/workflow.png) · [Research report](research/REPORT.md)
+
+**Experimental ReAct campaigns.** [Run a bounded teacher-guided trial](docs/astra.md), compare a policy and a sparse edit against matched controls, then evaluate the frozen student independently. The synthetic suite is separate from the published study.
 
 ## Quick start
 
-Try the complete workflow on a deterministic fixture using Python 3.11 or later. It needs no model download.
+Try the deterministic workflow with Python 3.11 or newer. This checkout includes `thlab report` and the experimental campaign module. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
 
 ```sh
 git clone https://github.com/MaheshReddy-ML/tensor-harness-lab.git
@@ -33,6 +37,7 @@ python -m pip install .
 run_dir="$(mktemp -d)/trial"
 thlab demo --mode joint --weak-edit --out "$run_dir"
 thlab inspect --checkpoints "$run_dir/checkpoints"
+thlab report "$run_dir" --format markdown
 ```
 
 The fixture accepts the harness and rejects the weak tensor edit. The run records both decisions. Interactive terminals show live stages and a decision summary on stderr. Add `--no-animation` to turn them off or set `NO_COLOR=1` to keep the motion without color. Stdout remains JSON. To try a cached model, install the Apple Silicon extra with `python -m pip install '.[mlx]'` and follow the [local model example](docs/guide.md#local-mlx-example).
@@ -44,6 +49,18 @@ The fixture accepts the harness and rejects the weak tensor edit. The run record
 | **Joint** · experimental | The weight edit against the student running the accepted harness. A rejected edit leaves that harness active |
 
 Use `thlab export` to copy an accepted overlay to a fresh directory. Deploy it with the matching base model using `thlab answer`. Use `thlab rollback` to restore an earlier accepted state. [Checkpoint guide](docs/guide.md#deployment-and-rollback)
+
+## From proposal to deployment
+
+```mermaid
+flowchart LR
+    T[Development teacher] --> P[Bounded proposal]
+    P --> E[Paired validation and regression checks]
+    E -->|Pass| A[Verified overlay]
+    E -->|Fail| O[Prior checkpoint]
+    A --> S[Independent student inference]
+    O --> S
+```
 
 ## Measured results
 
@@ -60,6 +77,8 @@ The locked harness study evaluated 192 held-out questions on two unchanged Qwen 
 The optimized harness used **64.0% less input than model-driven execution**, **29.0% less than unmanaged**, and **28.7% less than BM25**. Exact-match accuracy fell against all three. The base-instructions ablation shows instruction sensitivity at similar input cost. The separate locked weight-edit experiment tied the original at **44/96 exact and 25/96 grounded**. These results apply to the tested policies, models and workloads.
 
 [Evidence and reproduction](research/README.md) · [All eight arms and confidence intervals](docs/harness_generalization.md) · [Citation](CITATION.cff)
+
+[Social preview](assets/social-preview.png)
 
 ## Develop
 
