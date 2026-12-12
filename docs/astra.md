@@ -11,9 +11,9 @@ uv sync --locked --extra mlx
 source .venv/bin/activate
 RUN=$(mktemp -d)
 TENSOR=model.layers.0.self_attn.o_proj.weight
-python -m tensor_harness_lab.campaign inspect "$MODEL" "$RUN" --tensor "$TENSOR"
-python -m tensor_harness_lab.campaign trial "$MODEL" "$RUN" --tensor "$TENSOR" --report examples/adaptive-policy.json
-python -m tensor_harness_lab.campaign trial "$MODEL" "$RUN" --tensor "$TENSOR" --report examples/adaptive-hybrid.json
+thlab campaign inspect "$MODEL" "$RUN" --tensor "$TENSOR"
+thlab campaign trial "$MODEL" "$RUN" --tensor "$TENSOR" --report examples/adaptive-policy.json
+thlab campaign trial "$MODEL" "$RUN" --tensor "$TENSOR" --report examples/adaptive-hybrid.json
 ```
 
 For a new experiment, inspect `request.json` after each round and author a fresh report following its schema. The supplied examples are specific to seed 42 and the pilot's development failures. The controller stops accepting proposals after a win. Run the second example only if the first was rejected. The optional tensor flag permits all columns on that specific matrix, including a temporary sensitivity probe. Omit it for pure harness research. Keep the model, permissions, mode and seed identical across rounds.
@@ -21,10 +21,23 @@ For a new experiment, inspect `request.json` after each round and author a fresh
 Run the following command once after selection is final. This seals discovery even if the student evaluation is interrupted. Retrying reads the verified result when available.
 
 ```sh
-python -m tensor_harness_lab.campaign freeze "$MODEL" "$RUN"
+thlab campaign freeze "$MODEL" "$RUN"
 ```
 
 On other machines, use `uv sync --locked` and `uv run --frozen pytest -q tests/test_astra.py tests/test_react.py tests/test_probes.py tests/test_episodes.py`. These tests include simulated positive and negative outcomes.
+
+## Read a campaign without loading a model
+
+```sh
+thlab campaign status "$RUN"
+thlab campaign status "$RUN" --json
+```
+
+The table compares each candidate with standard ReAct and lists concerns against each required control. Exact counts grade answers. Grounding also requires the expected source keys. Verified counts require grounding and all scored lookup and calculation milestones. A guessed remainder can be exact without qualifying as verified. This check measures observable outcomes and does not establish correct reasoning or uniquely identify how the model obtained an answer.
+
+For new campaigns, protocol 2 applies the same two-win threshold to verified outcomes as to exact and grounded answers. No previously completed case may stop completing. Total invalid calls must not increase. Malformed resource measurements block promotion. Both development and validation must pass against every required control. The frozen test reports concerns separately and cannot trigger another optimization cycle. A concern on that test means the run needs review before deployment, even if validation passed.
+
+Status recomputes review flags under current rules without changing the saved verdict, training the student or invoking a teacher. Historical frozen records remain readable. Start a new campaign directory for protocol 2. The original module command `python -m tensor_harness_lab.campaign` remains available. Terminal progress runs on stderr when interactive. Pass `--no-animation` after the stage to disable it or set `NO_COLOR=1` for plain progress.
 
 ## How a trial works
 

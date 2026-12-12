@@ -1,8 +1,9 @@
 """Episode-boundary research controller. The only model calls are through trusted adapters."""
 
-import math
+from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
+from sys import float_info
 from typing import Any
 
 from .backend import Student
@@ -35,6 +36,7 @@ GATE = {
     "max_latency_ratio": 2.0,
 }
 Record = dict[str, Any]
+Progress = Callable[[str], None] | None
 
 
 def parse_report(raw: str, trajectories: list[Record]) -> Record:
@@ -104,8 +106,7 @@ def gate_failures(candidate: list[Record], control: list[Record]) -> list[str]:
             type(row["total_tokens"]) is not int
             or row["total_tokens"] < 0
             or type(row["seconds"]) not in (int, float)
-            or not math.isfinite(row["seconds"])
-            or row["seconds"] < 0
+            or not 0 <= row["seconds"] <= float_info.max
             or any(
                 type(row.get(key)) is not bool
                 for key in ("exact", "grounded", "completed")
@@ -144,10 +145,18 @@ def passes(candidate: list[Record], controls: list[list[Record]]) -> bool:
 
 
 def _roll(
-    student: Student, tasks: list[Task], policy: Policy, mode: str = "react"
+    student: Student,
+    tasks: list[Task],
+    policy: Policy,
+    mode: str = "react",
+    *,
+    progress: Progress = None,
+    label: str = "Baseline",
 ) -> list[Record]:
     rows = []
-    for task in tasks:
+    for index, task in enumerate(tasks, 1):
+        if progress:
+            progress(f"{label}  {index}/{len(tasks)}")
         row = run_task(student, task, policy, mode)
         row.update(
             locality=task.locality,
@@ -158,7 +167,16 @@ def _roll(
     return rows
 
 
-def _matrix(student, tasks, patches, policy, baseline=None):
+def _matrix(
+    student,
+    tasks,
+    patches,
+    policy,
+    baseline=None,
+    *,
+    split="test",
+    progress: Progress = None,
+):
     arms = {} if baseline is None else {BASE: baseline}
     records = {}
     for name, patch in patches.items():
@@ -173,6 +191,8 @@ def _matrix(student, tasks, patches, policy, baseline=None):
                     tasks,
                     policy if mode == "optimized" else Policy(),
                     "react" if mode == "optimized" else mode,
+                    progress=progress,
+                    label=f"{split}  {key}",
                 )
     metrics = {
         key: {**summarize(rows), "verified": sum(map(verified, rows))}
@@ -247,8 +267,8 @@ def _request(state: Record) -> Record:
         },
         "allowed": state["protocol"]["allowed"],
         "inspection": state["inspection"],
-        "trajectories": [r for r in rows if full or not r["grounded"]],
-        "successes": [r for r in rows if r["grounded"]][:1] if not full else [],
+        "trajectories": [r for r in rows if full or not verified(r)],
+        "successes": [r for r in rows if verified(r)][:1] if not full else [],
         "memory": [
             {
                 k: a[k]
@@ -260,7 +280,7 @@ def _request(state: Record) -> Record:
     }
 
 
-def _experiment(student, dev, protocol, baseline, attempt):
+def _experiment(student, dev, protocol, baseline, attempt, progress: Progress):
     report = attempt["diagnosis"]
     policy = Policy(**report["harness"])
     patches, detail = compile_trial(student, protocol["allowed"], dev, report["edits"])
@@ -274,7 +294,9 @@ def _experiment(student, dev, protocol, baseline, attempt):
         return
     task = next(t for t in dev if t.id == report["case"])
     with checked_patch(student, patches[target]):
-        attempt["assisted"] = _roll(student, [task], policy)[0]
+        attempt["assisted"] = _roll(
+            student, [task], policy, progress=progress, label="Assisted replay"
+        )[0]
     controls = {BASE}
     if target == "targeted":
         controls.update(f"{n}/{execution}" for n in patches if n != target)
@@ -284,7 +306,13 @@ def _experiment(student, dev, protocol, baseline, attempt):
     for split in ("dev", "validation"):
         tasks = dev if split == "dev" else suite(split, protocol["seed"])
         result = _matrix(
-            student, tasks, patches, policy, baseline if split == "dev" else None
+            student,
+            tasks,
+            patches,
+            policy,
+            baseline if split == "dev" else None,
+            split=split,
+            progress=progress,
         )
         attempt[split] = result
         attempt[split + "_metrics"] = result["paired"][candidate]
@@ -312,6 +340,7 @@ def discover(
     seed: int = 42,
     allowed: dict | None = None,
     mode: str = "failure",
+    on_stage: Progress = None,
 ) -> Record:
     """Prepare a manual request or make one supervised attempt. Repeat with the same directory."""
     if (
@@ -336,7 +365,7 @@ def discover(
                 "config_hash": digest_json(protocol),
                 "attempts": [],
                 "accepted": False,
-                "baseline": _roll(student, dev, Policy()),
+                "baseline": _roll(student, dev, Policy(), progress=on_stage),
                 "inspection": inspect_student(student, protocol["allowed"], dev),
             }
             _save(path, state)
@@ -372,7 +401,9 @@ def discover(
             if any(a.get("program") == key for a in state["attempts"][:-1]):
                 attempt["reason"] = "duplicate"
             else:
-                _experiment(student, dev, protocol, state["baseline"], attempt)
+                _experiment(
+                    student, dev, protocol, state["baseline"], attempt, on_stage
+                )
             state["accepted"] = attempt["reason"] == "accepted"
         except Exception as exc:
             attempt["reason"] = "failed: " + type(exc).__name__
@@ -431,7 +462,9 @@ def run_independent(student: Student, directory: Path, task: Task) -> Record:
             return run_task(student, task, policy)
 
 
-def evaluate_frozen(student: Student, directory: Path) -> Record:
+def evaluate_frozen(
+    student: Student, directory: Path, *, on_stage: Progress = None
+) -> Record:
     """Seal discovery before running the held-out set. No teacher parameter or proposal reads."""
     with run_lock(directory):
         state = _load(directory / "state.json")
@@ -468,7 +501,7 @@ def evaluate_frozen(student: Student, directory: Path) -> Record:
         result = {
             "state": manifest["state"],
             "selected": manifest["selected"],
-            **_matrix(student, suite("test", seed), patches, policy),
+            **_matrix(student, suite("test", seed), patches, policy, progress=on_stage),
         }
         # Report test concerns separately. Never choose a replacement using held-out labels.
         if result["selected"] != BASE:

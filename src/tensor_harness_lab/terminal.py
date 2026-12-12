@@ -86,9 +86,9 @@ class TerminalProgress:
         self._write(_CLEAR + self._paint(head, _TEAL) + text[: available - len(head)])
 
     def _update(self, event: str) -> None:
-        if event in _STAGES:
+        if event in _STAGES or re.fullmatch(r"[a-zA-Z0-9 /-]{1,64}", event):
             with self._lock:
-                self._stage = _STAGES[event]
+                self._stage = _STAGES.get(event, event)
                 self._frame += 1
                 self._draw()
 
@@ -149,6 +149,14 @@ class TerminalProgress:
             self._write(
                 f" {self._paint(branch, _LAVENDER)} {self._paint(mark, color)} {label} {status}{gain}\n"
             )
+            if not accepted:
+                failed = [
+                    k.replace("_", " ")
+                    for k, v in decision.get("checks", {}).items()
+                    if not v and re.fullmatch("[a-z_]+", k)
+                ]
+                if failed:
+                    self._write("      Failed " + ", ".join(failed) + "\n")
         checkpoint = report["active"]
         if not re.fullmatch(r"[0-9a-f]{64}", checkpoint):
             self.complete("Run complete")
