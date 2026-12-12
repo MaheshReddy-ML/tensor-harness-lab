@@ -304,9 +304,12 @@ def render_markdown(summary: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_decisions(report: dict, directory: Path) -> str:
+def render_decisions(report: dict, directory: Path, *, terminal: bool = False) -> str:
     """Compact, allowlisted terminal view of a completed optimization."""
-    lines = ["Tensor Harness Lab  /  Validation", ""]
+    from .terminal import AMBER, LAVENDER, TEAL, paint
+
+    title = "Tensor Harness Lab  /  Validation"
+    lines = [paint(title, LAVENDER) if terminal else title, ""]
     labels = _CHECKS | _RETENTION
     for key, title in _DECISIONS.items():
         if key not in report["decisions"]:
@@ -314,7 +317,12 @@ def render_decisions(report: dict, directory: Path) -> str:
         decision = _decision(report["decisions"][key])
         outcome = "accepted" if decision["accepted"] else "rejected"
         effect = decision.get("effect")
-        lines.append(f"{title} {outcome}")
+        verdict = f"{title} {outcome}"
+        if terminal:
+            color = TEAL if decision["accepted"] else AMBER
+            lines.append(paint(verdict, color))
+        else:
+            lines.append(verdict)
         if effect:
             lines.append(
                 f"  {effect['delta_pp']:+.2f} pp   {effect['wins']} wins   {effect['losses']} losses"
@@ -330,4 +338,6 @@ def render_decisions(report: dict, directory: Path) -> str:
         lines.append(
             f"Full report  thlab report {shlex.quote(str(directory))} --format markdown"
         )
+    if terminal:
+        return "\n".join("  " + line if line else "" for line in lines)
     return "\n".join(lines)

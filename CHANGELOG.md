@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Open a local terminal session with `thlab`. Use slash commands to run the offline demo, check the environment, edit and compare fixture packs, resume comparisons and read saved results.
+- Add Tab completion and session history with Python readline, compact help for narrow screens and color-coded text decisions. Keep redirected help, explicit commands, JSON output and the student policy unchanged.
+
 ## 1.3.0
 
 - Compare two student policies using `thlab pack` with local task files, split checks, explicit tool permissions, timeouts and resumable episode records.
