@@ -10,7 +10,7 @@ from pathlib import Path
 from . import repair
 from .astra import _load
 from .backend import MLXStudent
-from .storage import read_regular_json, redact
+from .storage import digest_json, read_regular_json, redact
 from .teacher import FileTeacher
 from .terminal import TerminalProgress
 
@@ -47,6 +47,17 @@ def configure(parser: argparse.ArgumentParser) -> None:
         p.add_argument("directory", type=Path, help="private run directory")
         if name == "status":
             p.add_argument("--json", action="store_true")
+            p.add_argument(
+                "--compare", metavar="ARM", help="compare a saved arm with adaptive B"
+            )
+            p.add_argument(
+                "--split", choices=("dev", "validation", "regression", "test")
+            )
+            p.add_argument(
+                "--show-dev",
+                action="store_true",
+                help="include changed development IDs only",
+            )
         if name == "lock":
             p.add_argument(
                 "--tensor",
@@ -69,6 +80,37 @@ def configure(parser: argparse.ArgumentParser) -> None:
             p.add_argument(
                 "--source", required=True, type=Path, help="sealed primary study"
             )
+
+
+def comparison(
+    directory: Path, arm: str, split: str, *, show_dev: bool = False
+) -> dict:
+    """Read a complete study without exposing case identifiers from held-out splits."""
+    from .episode_report import paired_report
+
+    if split not in ("dev", "validation", "regression", "test") or (
+        show_dev and split != "dev"
+    ):
+        raise ValueError("Case details require the dev split")
+    if arm == "B" or not arm.isascii() or not arm.isalnum():
+        raise ValueError("Choose a saved comparison arm other than B")
+    selection = repair._selection(directory)
+    if split == "test":
+        report = repair._final(directory, selection)
+    else:
+        report = _load(directory / f"{split}.json")
+        if digest_json(report) != selection["reports"][split]:
+            raise ValueError("Comparison evidence changed")
+
+    def rows(name):
+        if name not in report["rows"]:
+            raise ValueError("Arm unavailable on this split. Check repair status.")
+        data = _load(directory / f"{split}-{name}.json")["rows"]
+        if digest_json(data) != report["rows"][name]:
+            raise ValueError("Comparison traces changed")
+        return data
+
+    return paired_report(rows("B"), rows(arm), development=show_dev)
 
 
 def status(directory: Path) -> dict:
@@ -221,6 +263,23 @@ def _run(args):
 def execute(parser, args, argv, *, worker=False):
     try:
         if args.stage == "status":
+            if args.compare is not None:
+                from .episode_report import render_markdown
+
+                split = args.split or "dev"
+                paired = comparison(
+                    args.directory, args.compare, split, show_dev=args.show_dev
+                )
+                paired.update(split=split, arm=args.compare)
+                print(
+                    json.dumps(paired, indent=2)
+                    if args.json
+                    else f"## {split} · B vs {args.compare}\n\n"
+                    + render_markdown(paired)
+                )
+                return
+            if args.show_dev or args.split:
+                parser.error("Use --compare ARM with --split or --show-dev")
             report = status(args.directory)
             print(
                 json.dumps(report, indent=2)

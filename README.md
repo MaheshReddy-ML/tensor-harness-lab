@@ -18,26 +18,16 @@
 
 [Still image](assets/workflow.png) · [Architecture](docs/architecture.md) · [Compatibility matrix](docs/compatibility.md)
 
-Tensor Harness Lab compares context policies and experimental weight edits for small language models. A development-time teacher proposes a change. Paired evaluation checks accuracy, regressions, and input cost before promotion. The deployed student loads a verified overlay and runs independently.
-
-**When to use it.** Compare context policies under a fixed budget, reproduce a saved result, or test a bounded weight edit against its controls. The included fixture gives a runnable example with no model download. [Workflow diagram](assets/workflow.png) · [Research report](research/REPORT.md)
-
-**Experimental ReAct campaigns.** [Run a bounded teacher-guided trial](docs/astra.md), compare a policy and a sparse edit against matched controls, then evaluate the frozen student independently. The synthetic suite is separate from the published study.
-
-Run `thlab` for a command guide. Use `thlab campaign status RUN` to see which changes improved answers, which checks failed and what they cost. This view runs without model weights.
-
-**Reasoning and action repair.** [Replay a failed action](docs/repair.md), test targeted weight and harness changes against matched controls, and check the independent student. Start with `thlab repair --help`.
+Tensor Harness Lab tests changes to small language models. Compare two context policies on local tasks, inspect where answers lost evidence, or evaluate an experimental weight edit against matched controls. A teacher can propose a change during development. The deployed student runs independently.
 
 ## Quick start
 
-Use Python 3.11–3.14 on macOS or Linux for the tested core workflow. The optional MLX backend needs native Apple Silicon Python, local weights and the MLX extra. The demo and core check need no model download. This checkout includes `thlab report` and the experimental campaign module. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
+Use Python 3.11–3.14 on macOS or Linux. Download the wheel from the [GitHub release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest) and run these commands in its directory. The starter needs no API key or model download.
 
 ```sh
-git clone https://github.com/MaheshReddy-ML/tensor-harness-lab.git
-cd tensor-harness-lab
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install .
+python -m pip install ./tensor_harness_lab-1.3.0-py3-none-any.whl
 thlab doctor
 run_dir="$(mktemp -d)/trial"
 thlab demo --mode joint --weak-edit --out "$run_dir" --format text
@@ -45,9 +35,28 @@ thlab inspect --checkpoints "$run_dir/checkpoints"
 thlab report "$run_dir" --format markdown
 ```
 
-Run `thlab doctor --json` for a scriptable installation check. On Apple Silicon, `thlab doctor --model /path/to/snapshot` also loads a local snapshot and generates up to eight tokens. [Local readiness and limitations](docs/guide.md#local-readiness)
+The demo should accept the context policy and reject the weak weight edit. Run `thlab` to explore the commands. Interactive progress uses stderr. Add `--no-animation` to disable motion or omit `--format text` for JSON.
 
-The fixture accepts the harness and rejects the weak tensor edit. The run records both decisions. Interactive terminals show live stages on stderr. The example prints a compact decision summary on stdout. Add `--no-animation` to turn them off or set `NO_COLOR=1` to keep the motion without color. Omit `--format text` for JSON output. To try a cached model, install the Apple Silicon extra with `python -m pip install '.[mlx]'` and follow the [local model example](docs/guide.md#local-mlx-example).
+## Try your own cases
+
+```sh
+thlab pack init cases.json
+thlab pack validate cases.json
+thlab pack run cases.json --out comparison
+thlab pack report comparison --format markdown
+```
+
+Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.3.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
+
+| Goal | Guide |
+| --- | --- |
+| Check installation, snapshots or citations | [Diagnostics](docs/diagnostics.md) · [Compatibility](docs/compatibility.md) |
+| Build a task set and understand regressions | [Packs](docs/packs.md) · [Paired reports](docs/paired.md) |
+| Use context management from Python | [Text SDK](docs/sdk.md) · [Dependency-free imports](docs/performance.md#context-only-use) |
+| Study adaptive ReAct | [Campaigns](docs/astra.md) · [Action replay](docs/repair.md) |
+| Evaluate a teacher proposal and reversible tensor edits | [Architecture and controls](docs/architecture.md) · [Optimization guide](docs/guide.md) |
+
+## Optimization modes
 
 | Mode | What is compared |
 | --- | --- |
@@ -74,6 +83,8 @@ flowchart LR
 [Explore the ReAct loop, rollback and independent test](docs/architecture.md#repair-studies)
 
 ## Measured results
+
+The latest [independent action study](research/finish-results.md) retained the existing adaptive policy. Optional finish guidance reduced invalid generations by one on 32 confirmation cases. Verified successes stayed at six and retries stayed at three. No model update was promoted. [Engineering benchmarks](docs/performance.md) · [Roadmap](docs/roadmap.md)
 
 The locked harness study evaluated 192 held-out questions on two unchanged Qwen models across four context budgets. Results are pooled over 384 item–model observations per policy.
 

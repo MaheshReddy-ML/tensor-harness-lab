@@ -1,5 +1,19 @@
 # Architecture and validation
 
+## Local execution paths
+
+```mermaid
+flowchart LR
+    T[Text adapter] --> H[Budgeted context] --> A[Answer and visible sources]
+    P[Local pack] --> V[Check splits and permissions]
+    V --> R[Independent ReAct episodes]
+    R --> S[Private episode store]
+    S --> C[Paired aggregate report]
+    D[Completed repair study] --> C
+```
+
+The [text SDK](sdk.md) uses the supplied adapter directly. The [pack runner](packs.md) calls the same ReAct engine as the research workflow with explicit action permissions and a shared budget. It compares two policies without invoking a teacher, modifying weights or promoting a checkpoint. The original teacher proposal and evidence gates below remain available for optimization.
+
 ## Developer-controlled inputs
 
 An experiment receives a student adapter, a baseline harness, development and validation tasks, a separate unrelated regression suite, a teacher and explicit tensor permissions. A run uses one proposal and a private output directory. The same run can resume complete arms under a matching fingerprint. Another development iteration uses a new run and records model, data and version hashes. Freeze all execution choices before constructing or opening an external final suite. The optimizer and teacher have no final set parameter.

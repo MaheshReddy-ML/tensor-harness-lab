@@ -2,15 +2,16 @@
 
 import os
 import platform
+import shutil
 import sys
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .backend import MLXStudent
+from .backend import MLXStudent, inspect_mlx_snapshot, snapshot_fingerprint
 from .checkpoint import Checkpoints
-from .demo import run_demo
-from .storage import redact
+from .harness import Harness
+from .storage import read_json, redact
 
 
 def _mlx_status() -> str:
@@ -21,11 +22,65 @@ def _mlx_status() -> str:
     return "installed"
 
 
-def check(version: str, model: Path | None = None) -> dict:
+def _precision(path: Path) -> str:
+    config = read_json(path / "config.json", 1024 * 1024)
+    packed = config.get("quantization")
+    if packed is None:
+        packed = config.get("quantization_config")
+    if packed is not None:
+        bits = packed.get("bits") if isinstance(packed, dict) else None
+        if type(bits) is not int or bits not in (2, 3, 4, 5, 6, 8):
+            raise ValueError(
+                "Unrecognized packed precision. Check snapshot quantization bits."
+            )
+        return f"packed {bits}-bit"
+    dtype = config.get("dtype")
+    if dtype is None:
+        dtype = config.get("torch_dtype")
+    if dtype is None:
+        return "unspecified"
+    if dtype not in ("bfloat16", "float16", "float32"):
+        raise ValueError(
+            "Unsupported declared precision. Use a compatible text snapshot."
+        )
+    return f"dense {dtype}"
+
+
+def _inspect(path: Path, checkpoints: Path | None, thinking: bool) -> dict:
+    meta = inspect_mlx_snapshot(path)
+    result = {**meta, "precision": _precision(path), "inference": "skipped"}
+    if checkpoints is not None:
+        store = Checkpoints(checkpoints, create=False)
+        manifest = store.inspect(store.active())
+        if manifest["base"] != snapshot_fingerprint(
+            path, str(meta["architecture"]), thinking=thinking
+        ):
+            raise ValueError(
+                "Checkpoint fingerprint mismatch. Use the original snapshot and thinking mode."
+            )
+        budget = Harness(**manifest["harness"]).budget
+        if budget > int(meta["context_limit"]):
+            raise ValueError("Checkpoint budget exceeds model context limit.")
+        result.update(checkpoint="matched", budget=budget)
+    return result
+
+
+def check(
+    version: str,
+    model: Path | None = None,
+    *,
+    inspect_model: Path | None = None,
+    checkpoints: Path | None = None,
+    thinking: bool = False,
+) -> dict:
+    """Run the core fixture, optional MLX smoke, or metadata-only inspection."""
     report: dict = {
         "ok": False,
         "version": version,
         "python": platform.python_version(),
+        "python_tested": (3, 11) <= sys.version_info[:2] <= (3, 14),
+        "mlx_memory_limit_mib": 8192,
+        "numpy_available": find_spec("numpy") is not None,
         "system": f"{platform.system()} {platform.machine()}",
         "core": "pending",
         "mlx": _mlx_status(),
@@ -33,6 +88,26 @@ def check(version: str, model: Path | None = None) -> dict:
     try:
         if os.name != "posix":
             raise ValueError("Use Linux, macOS or WSL for POSIX file locking.")
+        report["free_bytes"] = shutil.disk_usage(".").free
+        try:
+            pages, size = os.sysconf("SC_PHYS_PAGES"), os.sysconf("SC_PAGE_SIZE")
+            if pages > 0 and size > 0:
+                report["physical_memory_bytes"] = pages * size
+        except (AttributeError, OSError, ValueError):
+            pass
+        if model is not None and inspect_model is not None:
+            raise ValueError("Choose either --model or --inspect-model.")
+        if checkpoints is not None and inspect_model is None:
+            raise ValueError("Pair --checkpoints with --inspect-model.")
+        if thinking and checkpoints is None:
+            raise ValueError("Use --thinking with --inspect-model and --checkpoints.")
+        if inspect_model is not None:
+            report["core"] = "skipped"
+            report["model"] = _inspect(inspect_model, checkpoints, thinking)
+            report["ok"] = True
+            return report
+        from .demo import run_demo
+
         with TemporaryDirectory(prefix="thlab check ") as work:
             run = Path(work) / "demo"
             trial = run_demo(run, weak=True)
@@ -52,7 +127,7 @@ def check(version: str, model: Path | None = None) -> dict:
                 )
             if report["mlx"] != "installed":
                 raise ValueError(report["mlx"])
-            student = MLXStudent(model, memory_mib=8192)
+            student = MLXStudent(model, memory_mib=report["mlx_memory_limit_mib"])
             prompt = student.prompt("Reply briefly.", "Say hello.")
             if len(prompt) + 8 > student.context_limit:
                 raise ValueError("Smoke prompt exceeds model context limit")
@@ -86,7 +161,24 @@ def render(report: dict) -> str:
         f"Core demo and rollback  {report['core']}",
         f"MLX  {report['mlx']}",
     ]
-    if "model" in report:
+    if not report.get("numpy_available", True):
+        lines.append("Install the core package with NumPy to run the demo.")
+    if not report.get("python_tested", True):
+        lines.append("Use Python 3.11–3.14 for tested core compatibility.")
+    if "free_bytes" in report:
+        lines.append(f"Free disk here  {report['free_bytes'] / 2**30:.1f} GiB")
+    if "physical_memory_bytes" in report:
+        lines.append(
+            f"Physical memory  {report['physical_memory_bytes'] / 2**30:.1f} GiB total"
+        )
+    if report.get("model", {}).get("inference") == "skipped":
+        meta = report["model"]
+        lines.append(
+            f"Metadata only  {meta['architecture']} · {meta['precision']} · {meta['context_limit']} context tokens · {meta['weight_bytes']} bytes"
+        )
+        if "checkpoint" in meta:
+            lines.append(f"Checkpoint  matched · {meta['budget']} tokens")
+    elif "model" in report:
         lines.append(f"Local inference  passed ({report['model']['architecture']})")
     if not report["ok"]:
         if report["error"] != report["mlx"]:

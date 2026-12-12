@@ -4,6 +4,8 @@ The wheel and source distribution are published as GitHub release assets. The co
 
 ## Local readiness
 
+Use [metadata and citation checks](diagnostics.md) to check a local snapshot and checkpoint before loading weights, or to reject unknown source IDs in a student response.
+
 Start with `thlab doctor`. It exercises a joint evaluation, retention of a successful harness, rejection of an ineffective edit and checkpoint rollback in a temporary directory. It reports whether the optional MLX packages are discoverable. The check works without a network connection after installation. Add `--json` for automation. A successful check exits with 0. A failed check exits with 2. A missing optional backend only fails when a model was requested.
 
 On a native Apple Silicon Python installation with the MLX extra, run `thlab doctor --model "$MODEL"` to check local loading and short generation. Use a trusted built-in text-only Qwen2 or Qwen3 MLX snapshot. The command sets an 8 GiB MLX allocation limit. A successful check means that the tested prompt produced text. It gives no quality guarantee, sustained memory estimate or assurance that packed weights are editable.

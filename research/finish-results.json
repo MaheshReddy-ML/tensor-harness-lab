@@ -1,0 +1,238 @@
+{
+  "development": {
+    "B": {
+      "n": 27,
+      "exact": 10,
+      "grounded": 7,
+      "completed": 25,
+      "verified": 6,
+      "attempted_actions": 77,
+      "raw_invalid": 14,
+      "rejected_calls": 14,
+      "executed_invalid": 0,
+      "retries": 12,
+      "first_pass": 10,
+      "seconds": 69.69568637401244,
+      "inference_seconds": 69.65114758598429,
+      "peak_gib": 3.0922204218804836,
+      "total_tokens": 14610,
+      "invalid_rate": 0.18181818181818182,
+      "recovery_rate": 0.0,
+      "recovery_rate_n": 6,
+      "recovered": 0,
+      "cases_with_retries": 6,
+      "retry_successes": 0,
+      "tokens_per_completed": 584.4,
+      "tokens_per_verified": 2435.0,
+      "seconds_per_verified": 11.615947729002073
+    },
+    "F": {
+      "n": 27,
+      "exact": 11,
+      "grounded": 7,
+      "completed": 27,
+      "verified": 6,
+      "attempted_actions": 74,
+      "raw_invalid": 9,
+      "rejected_calls": 9,
+      "executed_invalid": 0,
+      "retries": 9,
+      "first_pass": 10,
+      "seconds": 64.5412087460063,
+      "inference_seconds": 64.4975081680168,
+      "peak_gib": 3.0902062505483627,
+      "total_tokens": 13746,
+      "invalid_rate": 0.12162162162162163,
+      "recovery_rate": 0.16666666666666666,
+      "recovery_rate_n": 6,
+      "recovered": 1,
+      "cases_with_retries": 6,
+      "retry_successes": 1,
+      "tokens_per_completed": 509.1111111111111,
+      "tokens_per_verified": 2291.0,
+      "seconds_per_verified": 10.756868124334384
+    },
+    "exact": {
+      "wins": 1,
+      "losses": 0,
+      "p": 1.0,
+      "paired_ci95_pp": [
+        -48.56964800960866,
+        55.977055417016075
+      ],
+      "retained": 10
+    },
+    "verified": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0,
+      "paired_ci95_pp": [
+        -52.273351713312366,
+        52.273351713312366
+      ],
+      "retained": 6
+    },
+    "changed_families": 2,
+    "triggered_cases": 4,
+    "failed": [
+      "no verified gain"
+    ]
+  },
+  "confirmation": {
+    "B": {
+      "n": 32,
+      "exact": 10,
+      "grounded": 10,
+      "completed": 31,
+      "verified": 6,
+      "attempted_actions": 96,
+      "raw_invalid": 4,
+      "rejected_calls": 1,
+      "executed_invalid": 0,
+      "retries": 3,
+      "first_pass": 10,
+      "seconds": 89.58485616999678,
+      "inference_seconds": 89.53206571002738,
+      "peak_gib": 3.11639042198658,
+      "total_tokens": 17195,
+      "invalid_rate": 0.041666666666666664,
+      "recovery_rate": 0.0,
+      "recovery_rate_n": 1,
+      "recovered": 0,
+      "cases_with_retries": 1,
+      "retry_successes": 0,
+      "tokens_per_completed": 554.6774193548387,
+      "tokens_per_verified": 2865.8333333333335,
+      "seconds_per_verified": 14.93080936166613
+    },
+    "F": {
+      "n": 32,
+      "exact": 10,
+      "grounded": 10,
+      "completed": 32,
+      "verified": 6,
+      "attempted_actions": 96,
+      "raw_invalid": 3,
+      "rejected_calls": 1,
+      "executed_invalid": 0,
+      "retries": 3,
+      "first_pass": 10,
+      "seconds": 89.01168042099744,
+      "inference_seconds": 88.96076624399211,
+      "peak_gib": 3.1256830655038357,
+      "total_tokens": 17194,
+      "invalid_rate": 0.03125,
+      "recovery_rate": 0.0,
+      "recovery_rate_n": 1,
+      "recovered": 0,
+      "cases_with_retries": 1,
+      "retry_successes": 0,
+      "tokens_per_completed": 537.3125,
+      "tokens_per_verified": 2865.6666666666665,
+      "seconds_per_verified": 14.83528007016624
+    },
+    "exact": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0,
+      "paired_ci95_pp": [
+        -48.016139565996035,
+        48.016139565996035
+      ],
+      "retained": 10
+    },
+    "verified": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0,
+      "paired_ci95_pp": [
+        -48.016139565996035,
+        48.016139565996035
+      ],
+      "retained": 6
+    },
+    "changed_families": 1,
+    "triggered_cases": 1,
+    "failed": [
+      "retries threshold",
+      "no verified gain"
+    ]
+  },
+  "unrelated": {
+    "B": {
+      "n": 12,
+      "exact": 7,
+      "grounded": 7,
+      "completed": 12,
+      "verified": 7,
+      "attempted_actions": 24,
+      "raw_invalid": 12,
+      "rejected_calls": 11,
+      "executed_invalid": 0,
+      "retries": 12,
+      "first_pass": 2,
+      "seconds": 16.83273232999636,
+      "inference_seconds": 16.821739249007805,
+      "peak_gib": 3.0502585619688034,
+      "total_tokens": 3680,
+      "invalid_rate": 0.5,
+      "recovery_rate": 1.0,
+      "recovery_rate_n": 5,
+      "recovered": 5,
+      "cases_with_retries": 5,
+      "retry_successes": 5,
+      "tokens_per_completed": 306.6666666666667,
+      "tokens_per_verified": 525.7142857142857,
+      "seconds_per_verified": 2.4046760471423374
+    },
+    "F": {
+      "n": 12,
+      "exact": 7,
+      "grounded": 7,
+      "completed": 12,
+      "verified": 7,
+      "attempted_actions": 24,
+      "raw_invalid": 12,
+      "rejected_calls": 11,
+      "executed_invalid": 0,
+      "retries": 12,
+      "first_pass": 2,
+      "seconds": 16.960598208988813,
+      "inference_seconds": 16.94998850101183,
+      "peak_gib": 3.0502585619688034,
+      "total_tokens": 3680,
+      "invalid_rate": 0.5,
+      "recovery_rate": 1.0,
+      "recovery_rate_n": 5,
+      "recovered": 5,
+      "cases_with_retries": 5,
+      "retry_successes": 5,
+      "tokens_per_completed": 306.6666666666667,
+      "tokens_per_verified": 525.7142857142857,
+      "seconds_per_verified": 2.422942601284116
+    },
+    "exact": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0,
+      "paired_ci95_pp": [
+        -78.41002756996855,
+        78.41002756996855
+      ],
+      "retained": 7
+    },
+    "verified": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0,
+      "paired_ci95_pp": [
+        -78.41002756996855,
+        78.41002756996855
+      ],
+      "retained": 7
+    },
+    "changed_families": 0,
+    "triggered_cases": 0,
+    "failed": []
+  }
+}

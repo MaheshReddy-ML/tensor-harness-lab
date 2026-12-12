@@ -236,3 +236,43 @@ def test_budget_and_transfer(tmp_path):
     student.fingerprint = lambda: "different"
     report = r.transfer(student, tmp_path / "secondary", other)
     assert report["native"] == {a: {} for a in "ABC"}
+
+
+def test_comparison_protects_frozen_rows(tmp_path, monkeypatch, capsys):
+    import json
+    import sys
+
+    from tensor_harness_lab import cli, repair
+
+    student = _study(tmp_path)
+    repair.evaluate(student, tmp_path)
+    repair.freeze(student, tmp_path)
+    argv = [
+        "thlab",
+        "repair",
+        "status",
+        str(tmp_path),
+        "--compare",
+        "C",
+        "--split",
+        "test",
+        "--json",
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+    cli.main()
+    raw = capsys.readouterr().out
+    assert "repair-test-" not in raw and "cases" not in json.loads(raw)
+    assert json.loads(raw)["candidate"]["n"] == 27
+    argv.append("--show-dev")
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 2 and not capsys.readouterr().out
+    argv[-3] = "dev"
+    cli.main()
+    assert "cases" in json.loads(capsys.readouterr().out)
+    argv.pop()
+    argv[-2] = "test"
+    (tmp_path / "test-B.json").write_text("{}")
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 2 and not capsys.readouterr().out
