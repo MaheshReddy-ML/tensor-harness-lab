@@ -349,7 +349,7 @@ def _parse(text: str, diagnostic: Record):
         "schema",
         "normalize",
         "feedback",
-        "compact_rejections",
+        "finish_feedback",
         "preconditions",
         "retry_limit",
         "plan",

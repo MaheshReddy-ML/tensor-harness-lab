@@ -84,9 +84,9 @@ class RepairPolicy(Policy):
     schema: bool = False
     normalize: bool = False
     feedback: bool = False
-    compact_rejections: bool = False
     preconditions: bool = False
     retry_limit: int = 8
+    finish_feedback: bool = False
 
     def __post_init__(self):
         super().__post_init__()
@@ -151,15 +151,7 @@ def _prompt(
         if not policy.compact:
             fields.append("summary")
         selected[i] = {k: step[k] for k in fields}
-        if (
-            isinstance(policy, RepairPolicy)
-            and policy.compact_rejections
-            and step["error"]
-        ):
-            # Never demonstrate malformed calls in a retry prompt. The raw
-            # attempt, rejection, retry count and budgets stay in the trace.
-            selected[i] = {"error": True, "observation": step["observation"]}
-        elif isinstance(policy, RepairPolicy) and policy.normalize:
+        if isinstance(policy, RepairPolicy) and policy.normalize:
             selected[i]["observation"] = {
                 "rejection" if step["error"] else "result": step["observation"]
             }
@@ -299,6 +291,15 @@ def _prepare(
         )
     ):
         system = 'Submit your final answer using the available evidence. Return JSON only: {"summary":"...","action":"finish","answer":"..."}.'
+        if (
+            isinstance(policy, RepairPolicy)
+            and policy.finish_feedback
+            and steps
+            and steps[-1]["error"]
+            and steps[-1]["action"] in ("calculate", "lookup")
+            and "answer" in steps[-1]["arguments"]
+        ):
+            system = 'The previous action was rejected. Only finish is available now. Return exactly one JSON object with a string answer: {"action":"finish","summary":"brief evidence","answer":"value"}.'
     used = sum(s["input_tokens"] + s["output_tokens"] for s in steps)
     limit = min(2048, student.context_limit, _TOTAL - used) - _CAP
     tokens, keys, context = _prompt(student, system, task, steps, policy, limit, react)
