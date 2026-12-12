@@ -22,7 +22,7 @@ thlab answer 'Which color is recorded?' --model "$MODEL" \
   --checkpoints "$RUN/checkpoints" --documents documents.json --check-citations
 ```
 
-Without this option the command returns the usual raw output. With it, JSON output adds `citation_ids_valid` and `reason`. A strict JSON object must contain a nonempty string or integer answer and a nonempty list of string citations. Every cited ID must have been visible in the final context. No output is repaired and no extra generation occurs. A visible citation alone does not establish factual support.
+Without this option the command returns the usual raw output. With it, JSON output adds `citation_ids_valid` and `reason`. A strict JSON object must contain a nonempty string or integer answer and a nonempty list of string citations. Every cited ID must have been visible in the final context. By default the check evaluates the raw reply. [Optional rendering](#replay-explicit-source-ids) uses the same generation. A visible citation alone does not establish factual support.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -60,7 +60,7 @@ thlab answer 'What is the locker code?' --model "$MODEL" \
 
 Use either `--evidence` or `--check-citations`. The expected answer is a nonempty string. Supply one nonblank literal excerpt for each required source. The list of sources is exhaustive. All excerpts must appear in the original documents before the model loads. Keep labels and the raw command output private. The model receives the documents and question only, without the label file or any grading feedback.
 
-The command preserves the original response and returns `evidence_matched` and `reason`. Exit 0 requires `matched_evidence`. Exit 1 includes the existing citation failures and these additional cases.
+By default the command grades the original response and returns `evidence_matched` and `reason`. Exit 0 requires `matched_evidence`. Exit 1 includes the existing citation failures and these additional cases.
 
 | Reason | Meaning |
 |---|---|
@@ -71,3 +71,33 @@ The command preserves the original response and returns `evidence_matched` and `
 | `missing_excerpt` | The right ID was cited but the retained text lacks the complete annotated excerpt. |
 
 A malformed label or unknown original excerpt exits 2. A match establishes agreement with the local annotations. It cannot establish that a source is true, that it logically entails a claim, or that the model used it. Compaction that paraphrases an excerpt can fail this literal test. The original benchmark, ReAct grading and unflagged answers retain their existing semantics.
+
+## Replay explicit source IDs
+
+Use `--render-citations` alongside `--evidence` or `--check-citations` to grade a separate rendering of the same reply. For example, with the label and documents above, run
+
+```sh
+thlab answer 'What is the locker code?' --model "$MODEL" \
+  --checkpoints "$RUN/checkpoints" --documents documents.json \
+  --evidence label.json --render-citations
+```
+
+The JSON result keeps `raw` and adds `raw_reason` and `rendered`. With this option, `reason`, the pass flag and the exit status describe the rendered reply. Use `raw_reason` for the student's original performance. Omit the option to keep raw-only grading. No additional model call occurs.
+
+Here is a minimal offline reproduction for [#49](https://github.com/MaheshReddy-ML/tensor-harness-lab/issues/49).
+
+```python
+from tensor_harness_lab.citation_format import render_citations
+from tensor_harness_lab.harness import EvidenceLabel
+
+context = {"log": "Metal: tin."}
+label = EvidenceLabel("tin", {"log": "Metal: tin."})
+raw = '```json\n{"answer":"tin","citations":[{"source_id":"log","source":"Metal: tin."}]}\n```'
+assert label.check(raw, context) == "malformed_response"
+rendered = render_citations(raw, context)
+assert label.check(rendered, context) == "matched_evidence"
+```
+
+Pass the retained context from [answer_with_context](sdk.md#local-evidence-labels). The renderer accepts a single complete JSON object with just `answer` and `citations`, optionally in a plain or JSON Markdown fence. Use either a list of unique visible ID strings or a list of objects with an explicit `source_id` string. An optional `source` or `source_text` must be a literal excerpt of that ID's retained text. The renderer preserves the answer and citation order and drops verified quote fields from the separate rendering. It leaves already valid replies and ambiguous, truncated or unsupported forms untouched. It cannot infer IDs, choose the right sources or correct wrong answers.
+
+See the [locked comparison](../research/citation-results.md) for raw and rendered scores. Keep private outputs local.

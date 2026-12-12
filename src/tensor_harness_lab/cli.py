@@ -382,6 +382,11 @@ def main():
         action="store_true",
         help="require JSON and nonempty citations to visible IDs, exit 1 on rejection",
     )
+    commands["answer"].add_argument(
+        "--render-citations",
+        action="store_true",
+        help="grade a separate rendering of explicit source IDs with --evidence or --check-citations",
+    )
     commands["answer"].add_argument("--documents", type=Path, required=True)
     for name in ("rollback", "inspect", "export"):
         commands[name].add_argument("--version")
@@ -395,6 +400,12 @@ def main():
             parser.print_help()
         return
     args = parser.parse_args()
+    if (
+        args.command == "answer"
+        and args.render_citations
+        and not (args.check_citations or args.evidence is not None)
+    ):
+        parser.error("--render-citations requires --evidence or --check-citations")
     if args.command == "doctor":
         from .doctor import check, render
 
@@ -541,12 +552,22 @@ def main():
                 if args.check_citations or label is not None:
                     from .harness import check_citations
 
+                    def grade(reply: str) -> str:
+                        if label is not None:
+                            return label.check(reply, context)
+                        return check_citations(reply, tuple(context))
+
+                    reason = grade(raw)
+                    if args.render_citations:
+                        from .citation_format import render_citations
+
+                        rendered = render_citations(raw, context)
+                        result.update(raw_reason=reason, rendered=redact(rendered))
+                        reason = grade(rendered)
                     if label is not None:
-                        reason = label.check(raw, context)
                         passed = reason == "matched_evidence"
                         result.update(evidence_matched=passed, reason=reason)
                     else:
-                        reason = check_citations(raw, tuple(context))
                         passed = reason == "visible_ids"
                         result.update(citation_ids_valid=passed, reason=reason)
                     if not passed:

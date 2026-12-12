@@ -1,0 +1,286 @@
+{
+  "development": {
+    "n": 8,
+    "arms": {
+      "raw": {
+        "exact": 5,
+        "verified": 0,
+        "invalid": 8,
+        "tokens": 988,
+        "seconds": 11.781852,
+        "reasons": {
+          "malformed_response": 8
+        }
+      },
+      "rendered": {
+        "exact": 5,
+        "verified": 3,
+        "invalid": 4,
+        "tokens": 988,
+        "seconds": 11.782241,
+        "reasons": {
+          "malformed_response": 4,
+          "matched_evidence": 3,
+          "wrong_answer": 1
+        }
+      },
+      "instruction": {
+        "exact": 5,
+        "verified": 0,
+        "invalid": 8,
+        "tokens": 991,
+        "seconds": 7.494211,
+        "reasons": {
+          "malformed_response": 8
+        }
+      }
+    },
+    "pairs": {
+      "rendered": {
+        "exact": {
+          "retained": 5,
+          "gained": 0,
+          "lost": 0
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 3,
+          "lost": 0
+        }
+      },
+      "instruction": {
+        "exact": {
+          "retained": 5,
+          "gained": 0,
+          "lost": 0
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "changed": 4,
+    "overhead_ms": 0.38987
+  },
+  "confirmation": {
+    "n": 32,
+    "arms": {
+      "raw": {
+        "exact": 11,
+        "verified": 0,
+        "invalid": 32,
+        "tokens": 4160,
+        "seconds": 51.562275,
+        "reasons": {
+          "malformed_response": 29,
+          "missing_citations": 3
+        }
+      },
+      "rendered": {
+        "exact": 11,
+        "verified": 7,
+        "invalid": 17,
+        "tokens": 4160,
+        "seconds": 51.563624,
+        "reasons": {
+          "malformed_response": 14,
+          "matched_evidence": 7,
+          "missing_citations": 3,
+          "wrong_answer": 8
+        }
+      },
+      "instruction": {
+        "exact": 15,
+        "verified": 0,
+        "invalid": 32,
+        "tokens": 3941,
+        "seconds": 30.373565,
+        "reasons": {
+          "malformed_response": 32
+        }
+      }
+    },
+    "pairs": {
+      "rendered": {
+        "exact": {
+          "retained": 11,
+          "gained": 0,
+          "lost": 0
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 7,
+          "lost": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4
+        ],
+        "sign_p": 0.25
+      },
+      "instruction": {
+        "exact": {
+          "retained": 11,
+          "gained": 4,
+          "lost": 0
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      }
+    },
+    "changed": 15,
+    "overhead_ms": 1.34808
+  },
+  "regression": {
+    "n": 12,
+    "arms": {
+      "raw": {
+        "exact": 2,
+        "verified": 0,
+        "invalid": 12,
+        "tokens": 1659,
+        "seconds": 19.015731,
+        "reasons": {
+          "malformed_response": 12
+        }
+      },
+      "rendered": {
+        "exact": 2,
+        "verified": 1,
+        "invalid": 6,
+        "tokens": 1659,
+        "seconds": 19.016282,
+        "reasons": {
+          "malformed_response": 6,
+          "matched_evidence": 1,
+          "wrong_answer": 5
+        }
+      },
+      "instruction": {
+        "exact": 5,
+        "verified": 0,
+        "invalid": 12,
+        "tokens": 1493,
+        "seconds": 9.940922,
+        "reasons": {
+          "malformed_response": 12
+        }
+      }
+    },
+    "pairs": {
+      "rendered": {
+        "exact": {
+          "retained": 2,
+          "gained": 0,
+          "lost": 0
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "instruction": {
+        "exact": {
+          "retained": 1,
+          "gained": 4,
+          "lost": 1
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "changed": 6,
+    "overhead_ms": 0.55113
+  },
+  "local": {
+    "n": 8,
+    "arms": {
+      "raw": {
+        "exact": 3,
+        "verified": 0,
+        "invalid": 8,
+        "tokens": 953,
+        "seconds": 9.732418,
+        "reasons": {
+          "malformed_response": 8
+        }
+      },
+      "rendered": {
+        "exact": 3,
+        "verified": 2,
+        "invalid": 3,
+        "tokens": 953,
+        "seconds": 9.732864,
+        "reasons": {
+          "malformed_response": 3,
+          "matched_evidence": 2,
+          "wrong_answer": 3
+        }
+      },
+      "instruction": {
+        "exact": 3,
+        "verified": 0,
+        "invalid": 8,
+        "tokens": 991,
+        "seconds": 7.295347,
+        "reasons": {
+          "malformed_response": 8
+        }
+      }
+    },
+    "pairs": {
+      "rendered": {
+        "exact": {
+          "retained": 3,
+          "gained": 0,
+          "lost": 0
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 2,
+          "lost": 0
+        }
+      },
+      "instruction": {
+        "exact": {
+          "retained": 3,
+          "gained": 0,
+          "lost": 0
+        },
+        "verified": {
+          "retained": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "changed": 5,
+    "overhead_ms": 0.44592
+  }
+}
