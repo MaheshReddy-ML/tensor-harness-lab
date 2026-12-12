@@ -117,6 +117,27 @@ def inspect_mlx_snapshot(directory: Path) -> dict[str, str | int]:
     }
 
 
+def snapshot_fingerprint(
+    directory: Path, architecture: str, *, thinking: bool = False
+) -> str:
+    """Stream snapshot files using the same identity as a loaded MLX student."""
+    h = hashlib.sha256(f"mlx-lm:thinking={thinking}\n".encode())
+    if architecture == "qwen3" and not thinking:
+        # Do not reuse caches or overlays from the old silent thinking mode.
+        h.update(b"qwen3-nonthinking-v2\n")
+    for path in sorted(directory.iterdir()):
+        if path.is_file() and path.suffix in {
+            ".json",
+            ".safetensors",
+            ".txt",
+            ".model",
+            ".tiktoken",
+            ".jinja",
+        }:
+            h.update(f"{path.name}:{file_digest(path)}\n".encode())
+    return h.hexdigest()
+
+
 class MLXStudent:
     """Local MLX-LM text snapshot. Dense matrix edits preserve native dtype."""
 
@@ -162,21 +183,9 @@ class MLXStudent:
 
     def fingerprint(self, *, refresh: bool = False) -> str:
         if self._fingerprint is None or refresh:
-            h = hashlib.sha256(f"mlx-lm:thinking={self.thinking}\n".encode())
-            if self.architecture == "qwen3" and not self.thinking:
-                # Do not reuse caches or overlays from the old silent thinking mode.
-                h.update(b"qwen3-nonthinking-v2\n")
-            for path in sorted(self.directory.iterdir()):
-                if path.is_file() and path.suffix in {
-                    ".json",
-                    ".safetensors",
-                    ".txt",
-                    ".model",
-                    ".tiktoken",
-                    ".jinja",
-                }:
-                    h.update(f"{path.name}:{file_digest(path)}\n".encode())
-            self._fingerprint = h.hexdigest()
+            self._fingerprint = snapshot_fingerprint(
+                self.directory, self.architecture, thinking=self.thinking
+            )
         return self._fingerprint
 
     def encode(self, text):
