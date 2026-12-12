@@ -239,7 +239,8 @@ def _optimize(
     }
     identity = digest_json(
         {
-            "schema": 1,
+            # Never combine cached scores from different normalization rules.
+            "schema": 2,
             "base": fingerprint,
             "teacher": teacher_key,
             "mode": mode,
