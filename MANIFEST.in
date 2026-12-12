@@ -1,4 +1,4 @@
-include LICENSE README.md CITATION.cff CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md
+include LICENSE README.md CITATION.cff CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md build_backend.py
 recursive-include assets *.gif *.png
 recursive-include docs *.md
 recursive-include examples *.py *.json
