@@ -236,7 +236,7 @@ def _load(path: Path) -> Record:
 
 def _protocol(student, seed, allowed, mode):
     return {
-        "version": 2,
+        "version": 3,
         "student": student.fingerprint(),
         "seed": seed,
         "allowed": allowed,
@@ -459,7 +459,12 @@ def run_independent(student: Student, directory: Path, task: Task) -> Record:
         with checked_patch(student, patches[name]) as checked:
             if checked != manifest["tensors"][name]:
                 raise ValueError("Frozen tensor mismatch")
-            return run_task(student, task, policy)
+            return run_task(
+                student,
+                task,
+                policy,
+                legacy_feedback=manifest["protocol"]["version"] < 3,
+            )
 
 
 def evaluate_frozen(
@@ -473,11 +478,11 @@ def evaluate_frozen(
         expected = _protocol(student, seed, config["allowed"], config["mode"])
         # Historical campaigns can be read without regenerating or rescoring their test set.
         if (
-            config.get("version") == 1
+            config.get("version") in (1, 2)
             and (directory / "test.json").exists()
             and (directory / "freeze.json").exists()
         ):
-            expected["version"] = 1
+            expected["version"] = config["version"]
         if config != expected:
             raise ValueError("Frozen protocol mismatch")
         freeze = directory / "freeze.json"

@@ -122,10 +122,15 @@ def status(directory: Path) -> dict:
                         "verified",
                         "raw_invalid",
                         "attempted_actions",
+                        "rejected_calls",
+                        "executed_invalid",
+                        "invalid_at_cap",
+                        "failure_details",
                         "retries",
                         "total_tokens",
                         "seconds",
                     )
+                    if k in m
                 }
                 for arm, m in result["metrics"].items()
             }
@@ -147,6 +152,15 @@ def render(report: dict, width: int = 80) -> str:
             lines.append(
                 f"{name:8} {m['exact']:2}/{m['n']:<2} {m['verified']:5}     {m['raw_invalid']:3}/{m['attempted_actions']:<3} {m['retries']:5} {m['total_tokens']:8} {m['seconds']:6.1f}s"
             )
+            if m.get("failure_details"):
+                details = ", ".join(
+                    f"{reason} {count}"
+                    for reason, count in sorted(m["failure_details"].items())
+                )
+                lines.append(f"  {details}")
+                lines.append(
+                    f"  At cap {m['invalid_at_cap']}  Tool calls rejected {m['rejected_calls']}  Invalid executed {m['executed_invalid']}"
+                )
         for arm, errors in report["failures"][split].items():
             if errors:
                 lines.append(

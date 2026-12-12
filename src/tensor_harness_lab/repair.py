@@ -32,7 +32,7 @@ def _protocol(student: Student, allowed: dict) -> Record:
     if len(allowed) > 4:
         raise ValueError("At most four probe matrices")
     return {
-        "version": 1,
+        "version": 2,
         "checkpoint": student.fingerprint(),
         "adapter": type(student).__name__,
         "runtime": {
@@ -79,13 +79,25 @@ def lock(student: Student, directory: Path, allowed: dict) -> Record:
 
 def _check(student, directory):
     data = _load(directory / "protocol.json")
-    if data != _protocol(student, data["allowed"]):
+    expected = _protocol(student, data["allowed"])
+    if data["version"] == 1 and (directory / "final.json").is_file():
+        expected["version"] = 1
+    if data != expected:
         raise ValueError("Checkpoint, runtime or dataset differs from lock")
     return data
 
 
-def _episode(student: Student, task: Task, policy: Policy, prefix=None) -> Record:
-    row = run_task(student, task, policy, trace=True, prefix=prefix)
+def _episode(
+    student: Student, task: Task, policy: Policy, prefix=None, *, legacy_feedback=False
+) -> Record:
+    row = run_task(
+        student,
+        task,
+        policy,
+        trace=True,
+        prefix=prefix,
+        legacy_feedback=legacy_feedback,
+    )
     row["step_accuracy"] = step_accuracy(task, row)
     row["verified"] = verified(row)
     return row
@@ -164,6 +176,8 @@ def localize(row: Record, task: Task | None = None) -> Record:
             kinds.append("calculation differs from target")
         if step["error"]:
             kinds.append(step.get("error_kind") or "invalid")
+            if step.get("failure_detail") and step["failure_detail"] not in kinds:
+                kinds.append(step["failure_detail"])
         if step.get("repeated"):
             kinds.append("repetition")
             if i and row["steps"][i - 1]["error"]:
@@ -328,6 +342,7 @@ def _parse(text: str, diagnostic: Record):
         "schema",
         "normalize",
         "feedback",
+        "compact_rejections",
         "preconditions",
         "retry_limit",
         "plan",
@@ -715,7 +730,9 @@ def independent(student: Student, directory: Path, task: Task) -> Record:
         with checked_patch(student, patches[key]) as record:
             if record != final["native"][arm]:
                 raise ValueError("Deployment patch drift")
-            return _episode(student, task, policy)
+            return _episode(
+                student, task, policy, legacy_feedback=protocol["version"] == 1
+            )
 
 
 def transfer(
