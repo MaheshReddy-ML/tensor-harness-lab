@@ -1,0 +1,12 @@
+{
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "sha256": {
+    "study.py": "3467739bbb35ba83839cdeeb6711b0028cd5b92abcb607e22e8c13cb1aaf4270",
+    "inputs.json": "9dd037e5ffadfddb24d2679413c679964459b4c32bce0cb95cc674180f3d3fcc",
+    "inputs.py": "d15a55b1525fbab2b31c23140e28d667cb4c7b20fca338524309d1419b9c6daf",
+    "src/tensor_harness_lab/harness.py": "e46610224687d53f18d93415401d27f1bc927712837e8d77aa753f02e2180ef2",
+    "src/tensor_harness_lab/backend.py": "d9c4811d7634442eefea0660c4c06758b2b48807bbc58ac8d70f3da43c0ef2a5",
+    "src/tensor_harness_lab/storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c",
+    "src/tensor_harness_lab/citation_format.py": "ea350fc5ce39b1acb42537d32f508fbac42eba70200456ddf1c78da39aa3d2f3"
+  }
+}
