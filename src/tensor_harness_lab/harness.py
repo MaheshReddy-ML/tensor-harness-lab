@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from sys import float_info
 from typing import TypedDict
 
-from .backend import Generation, Student
+from .backend import Generation, TextStudent
 from .storage import strict_json
 
 _WORD = re.compile(r"\w+")
@@ -140,7 +140,10 @@ def validate_context_input(question: str, documents: dict[str, str]) -> None:
         raise ValueError("Invalid document IDs, types, or size")
 
 
-def answer(student: Student, policy: Harness, question: str, documents: dict[str, str]):
+def answer(
+    student: TextStudent, policy: Harness, question: str, documents: dict[str, str]
+) -> tuple[str, tuple[str, ...], list[dict], Telemetry]:
+    """Return raw student text, visible IDs, context decisions and usage."""
     if policy.budget > student.context_limit:
         raise ValueError("Budget exceeds adapter context limit")
     validate_context_input(question, documents)
@@ -233,6 +236,8 @@ def answer(student: Student, policy: Harness, question: str, documents: dict[str
         for field, count in counts:
             if type(count) is not int or count < 0:
                 raise ValueError(f"Invalid student generation {field}")
+        if generated.output_tokens > policy.generation_cap:
+            raise ValueError("Student adapter exceeded generation cap")
         measurements = [("seconds", generated.seconds)]
         if generated.peak_gib is not None:
             measurements.append(("peak_gib", generated.peak_gib))
