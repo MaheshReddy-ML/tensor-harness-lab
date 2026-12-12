@@ -45,3 +45,19 @@ The returned tuple contains raw text, visible document IDs, context decisions an
 - **Paired tasks.** Use [local task packs](packs.md) to run bounded ReAct actions with the same SDK and CLI implementation. The adapter also needs a stable fingerprint tied to the model, numerical settings and tokenizer. Compare [independent student episodes](paired.md) before considering any intervention.
 - **Model overlays.** Use `Checkpoints.use(student)` as a context manager with a matching fingerprint. Store dense snapshots at native precision. Use fresh inference state, or implement `invalidate_cache()` when the adapter reuses state. The tensor engine calls this hook after applying a nonempty patch and after restoration, including exceptional exits.
 - **Optimization.** `Student` adds the full tensor and checkpoint contract to `TextStudent`. [The optimizer guide](guide.md) documents proposals and gates. [Teacher-guided repair](repair.md) remains experimental. No teacher runs during independent student inference.
+
+## Local evidence labels
+
+```python
+from tensor_harness_lab.harness import EvidenceLabel, answer_with_context
+
+documents = {"record": "The recorded color is blue."}
+label = EvidenceLabel("blue", {"record": "color is blue"})
+label.validate(documents)
+raw, context, decisions, usage = answer_with_context(
+    student, Harness(), "Which color?", documents
+)
+assert label.check(raw, context) == "matched_evidence"
+```
+
+This uses the text adapter above. The context dictionary contains private retained text from the final call, including any truncation, eviction, retrieval or compaction. Use it directly for grading and avoid logging it. Pass the original documents to `validate` before inference. Passing them to `check` in place of the retained context could credit evidence the student never received. The regular `answer` API continues to return only the visible IDs. See [evidence labels](diagnostics.md#check-labeled-evidence-offline) for the exact grading rules.
