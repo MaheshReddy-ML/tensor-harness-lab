@@ -1,5 +1,7 @@
 """One auditable proposal per run, and independent deployment of accepted state."""
 
+from __future__ import annotations
+
 import math
 import platform
 import sys
@@ -8,23 +10,16 @@ from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, replace
 from itertools import islice
 from pathlib import Path
-
-import numpy as np
+from typing import TYPE_CHECKING
 
 from .backend import MLXStudent, Student, array_digest
 from .benchmark import Result, Task, compare, evaluate, pareto, summarize, verify_splits
-from .checkpoint import Checkpoints
 from .harness import Harness
 from .storage import digest_json, read_json, redact, run_lock, write_json
-from .teacher import Proposal, Teacher, TeacherUnavailable
-from .weights import (
-    Limits,
-    compile_edits,
-    evidence,
-    parse_program,
-    temporary_patch,
-    validate_permissions,
-)
+
+if TYPE_CHECKING:
+    from .teacher import Proposal, Teacher
+    from .weights import Limits
 
 MODES = ("harness-only", "wsp-only", "joint")
 
@@ -92,6 +87,8 @@ def decide(baseline, candidate, regression_base, regression, controls, gate):
 
 
 def validate_proposal(text: str, limits: Limits, mode: str) -> dict:
+    from .weights import parse_program
+
     plan = parse_program(text, limits)
     if mode == "wsp-only" and plan.get("harness"):
         raise ValueError("WSP-only mode cannot change the harness")
@@ -101,6 +98,8 @@ def validate_proposal(text: str, limits: Limits, mode: str) -> dict:
 
 
 def _recordable_proposal(proposal: Proposal, program_bytes: int) -> Proposal:
+    from .teacher import Proposal
+
     text = proposal.text
     teacher = (
         redact(proposal.teacher)[:160]
@@ -212,6 +211,18 @@ def _optimize(
     teacher_retries,
     on_stage,
 ):
+    import numpy as np
+
+    from .checkpoint import Checkpoints
+    from .teacher import Proposal, TeacherUnavailable
+    from .weights import (
+        Limits,
+        compile_edits,
+        evidence,
+        temporary_patch,
+        validate_permissions,
+    )
+
     limits = Limits() if limits is None else limits
     gate = Gate() if gate is None else gate
     if mode not in MODES:

@@ -7,9 +7,10 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
-import numpy as np
+if TYPE_CHECKING:
+    import numpy as np
 
 from .storage import read_json
 
@@ -52,6 +53,8 @@ def file_digest(path: Path) -> str:
 
 
 def array_digest(value: np.ndarray) -> str:
+    import numpy as np
+
     h = hashlib.sha256(f"{value.dtype}:{value.shape}:".encode())
     h.update(np.ascontiguousarray(value).data.cast("B"))
     return h.hexdigest()
@@ -245,9 +248,13 @@ class MLXStudent:
         setattr(parent, attr, snapshot)
 
     def tensor(self, name):
+        import numpy as np
+
         return np.array(self.snapshot_tensor(name).astype(self.mx.float32))
 
     def store_tensor(self, name, value):
+        import numpy as np
+
         original = self.snapshot_tensor(name)
         if tuple(original.shape) != tuple(value.shape) or not np.isfinite(value).all():
             raise ValueError("Invalid replacement tensor")
@@ -266,6 +273,7 @@ class MLXStudent:
         }
 
     def activation(self, module, tokens):
+        import numpy as np
         from mlx import nn
 
         mx = self.mx
@@ -300,6 +308,8 @@ class MLXStudent:
 
     def logits(self, tokens: list[int]) -> np.ndarray:
         """One uncached final-position distribution, with the generation memory cap."""
+        import numpy as np
+
         with self._memory_budget():
             logits = self.model(self.mx.array([tokens]))[0, -1]
             return np.array(logits.astype(self.mx.float32))
@@ -315,6 +325,7 @@ class MLXStudent:
         self, tokens: list[int], module: str, replacement: np.ndarray
     ) -> np.ndarray:
         """Replace only the final projection output for one diagnostic forward pass."""
+        import numpy as np
         from mlx import nn
 
         owner, slot = self._parent(module)
