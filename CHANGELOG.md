@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add optional [citation rendering](docs/diagnostics.md#replay-explicit-source-ids) to replay fenced JSON and explicit source objects without a retry. Keep the original reply and grade. The [locked comparison](research/citation-results.md) leaves the default prompt and strict grader unchanged (#49).
+
 ## 1.5.0
 
 - Clarify [security maintenance and backports](SECURITY.md#supported-releases) and document side-by-side upgrades and CLI version checks (#44).

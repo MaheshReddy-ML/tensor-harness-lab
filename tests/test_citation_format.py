@@ -88,3 +88,103 @@ def test_strict_or_unrecognized_replies_preserved(raw):
     assert check_citations(render(raw), tuple(CONTEXT)) == check_citations(
         raw, tuple(CONTEXT)
     )
+
+
+@pytest.mark.parametrize("check", ["--check-citations", "--evidence"])
+@pytest.mark.parametrize("mode", ["raw", "render", "wrong_id", "missing_excerpt"])
+def test_cli_citation_rendering_is_opt_in(tmp_path, capsys, monkeypatch, check, mode):
+    import sys
+
+    from tensor_harness_lab import Checkpoints, Generation, Harness, cli
+    from tensor_harness_lab.demo import ToyStudent
+
+    student = ToyStudent()
+    store = Checkpoints(tmp_path / "store")
+    policy = Harness(document_cap=8 if mode == "missing_excerpt" else 220)
+    store.activate(store.save(student, policy, {}))
+    docs = tmp_path / "documents.json"
+    docs.write_text(json.dumps(CONTEXT))
+    args = [
+        "thlab",
+        "answer",
+        "Which metal?",
+        "--model",
+        str(tmp_path),
+        "--checkpoints",
+        str(store.root),
+        "--documents",
+        str(docs),
+        check,
+    ]
+    if check == "--evidence":
+        label = tmp_path / "label.json"
+        label.write_text(
+            json.dumps({"answer": "tin", "support": {"log": "Metal: tin."}})
+        )
+        args.append(str(label))
+    if mode != "raw":
+        args.append("--render-citations")
+    ref = "unknown" if mode == "wrong_id" else "log"
+    raw = (
+        "```json\n"
+        + json.dumps({"answer": "tin", "citations": [{"source_id": ref}]})
+        + "\n```"
+    )
+    calls = []
+    monkeypatch.setattr(
+        student, "generate", lambda *args: calls.append(1) or Generation(raw, 8, 0)
+    )
+    monkeypatch.setattr(cli, "MLXStudent", lambda *a, **kw: student)
+    monkeypatch.setattr(sys, "argv", args)
+    failed = mode in {"raw", "wrong_id"} or (
+        mode == "missing_excerpt" and check == "--evidence"
+    )
+    if failed:
+        with pytest.raises(SystemExit) as error:
+            cli.main()
+        assert error.value.code == 1
+    else:
+        cli.main()
+    out = json.loads(capsys.readouterr().out)
+    assert calls == [1] and out["raw"] == raw
+    if mode == "raw":
+        assert "rendered" not in out and "raw_reason" not in out
+    else:
+        assert out["raw_reason"] == "malformed_response"
+        assert out["rendered"] == render(raw)
+    assert out["reason"] == (
+        "malformed_response"
+        if mode in {"raw", "wrong_id"}
+        else "missing_excerpt"
+        if failed
+        else "matched_evidence"
+        if check == "--evidence"
+        else "visible_ids"
+    )
+
+
+def test_render_requires_a_check_before_model_loading(monkeypatch, capsys, tmp_path):
+    import sys
+
+    from tensor_harness_lab import cli
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "thlab",
+            "answer",
+            "Q",
+            "--model",
+            str(tmp_path),
+            "--checkpoints",
+            str(tmp_path),
+            "--documents",
+            str(tmp_path / "missing.json"),
+            "--render-citations",
+        ],
+    )
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 2
+    assert "--render-citations requires" in capsys.readouterr().err
