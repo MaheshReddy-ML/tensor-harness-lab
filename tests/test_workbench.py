@@ -1,0 +1,148 @@
+"""Drive the installed command as a person and as a pipeline."""
+
+import errno
+import os
+import pty
+import re
+import select
+import subprocess
+import sys
+import termios
+import time
+
+import pytest
+
+
+def session(directory, *lines, width=80, color=True, encoding="utf-8"):
+    master, slave = pty.openpty()
+    termios.tcsetwinsize(slave, (28, width))
+    env = dict(os.environ, TERM="xterm-256color", PYTHONIOENCODING=encoding)
+    env.pop("NO_COLOR", None)
+    env.pop("COLUMNS", None)
+    if not color:
+        env["NO_COLOR"] = "1"
+    try:
+        with subprocess.Popen(
+            [sys.executable, "-m", "tensor_harness_lab.cli", "--no-animation"],
+            cwd=directory,
+            env=env,
+            stdin=slave,
+            stdout=slave,
+            stderr=slave,
+        ) as child:
+            os.close(slave)
+            slave = -1
+            chunks = []
+            prompt = ("  › " if encoding == "utf-8" else "  > ").encode()
+            try:
+                for line in (*lines, "/quit"):
+                    output = b""
+                    deadline = time.monotonic() + 12
+                    while prompt not in output:
+                        remaining = max(0, deadline - time.monotonic())
+                        assert select.select([master], [], [], remaining)[0], output
+                        data = os.read(master, 8192)
+                        assert data, output
+                        output += data
+                    chunks.append(output)
+                    os.write(master, (line + "\n").encode())
+                while select.select([master], [], [], 5)[0]:
+                    try:
+                        chunk = os.read(master, 8192)
+                    except OSError as exc:
+                        if exc.errno == errno.EIO:
+                            break
+                        raise
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                status = child.wait(timeout=5)
+            finally:
+                if child.poll() is None:
+                    child.kill()
+    finally:
+        os.close(master)
+        if slave != -1:
+            os.close(slave)
+    text = b"".join(chunks).decode(encoding)
+    assert status == 0 and "Traceback" not in text, text
+    return text
+
+
+def test_demo_in_session_and_saved_report(tmp_path):
+    output = session(tmp_path, '/demo "my run"', "/report")
+    assert "Tensor Harness Lab" in output and "\x1b[38;5;" in output
+    assert output.count("Harness accepted") == 2
+    assert output.count("Weight edit rejected") == 2
+    assert "thlab report 'my run'" in output
+    assert (tmp_path / "my run" / "report.json").is_file()
+
+
+def test_pack_session_and_recovery(tmp_path):
+    output = session(
+        tmp_path,
+        '/init "data set.json"',
+        "/validate",
+        "/compare",
+        "/resume",
+        "/report",
+        "/init 'data set.json'",
+        "/help",
+        color=False,
+    )
+    assert "Pack ready" in output and "2 cases" in output
+    assert output.count("Local comparison") == 3 and "retained" in output
+    assert "already exists" in output
+    assert "[38;" not in output and "episode-" not in output
+    assert (tmp_path / "comparison" / "complete.json").exists()
+
+
+def test_invalid_commands_never_become_shell_or_flags(tmp_path):
+    output = session(
+        tmp_path, "/init --help", '/demo "', "/run foo", "!touch sentinel", "/doctor"
+    )
+    assert "Core demo and rollback" in output and "Unknown command" in output
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize(
+    "width,encoding", [(36, "utf-8"), (80, "ascii"), (120, "utf-8")]
+)
+def test_landing_fits_terminal_and_quitting_writes_nothing(tmp_path, width, encoding):
+    output = session(tmp_path, width=width, encoding=encoding, color=False)
+    assert "/demo" in output and "/compare" in output
+    assert all(
+        len(line) < width
+        for line in re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]", "", output).splitlines()
+    )
+    assert not list(tmp_path.iterdir())
+
+
+def test_redirected_session_never_reads_commands(tmp_path):
+    result = subprocess.run(
+        [sys.executable, "-m", "tensor_harness_lab.cli"],
+        cwd=tmp_path,
+        input="/demo\n",
+        capture_output=True,
+        text=True,
+        timeout=5,
+        check=True,
+    )
+    assert "usage: thlab" in result.stdout and "\x1b" not in result.stdout
+    assert not result.stderr and not list(tmp_path.iterdir())
+
+
+def test_repeated_demo_keeps_existing_folder(tmp_path):
+    (tmp_path / "trial").mkdir()
+    output = session(
+        tmp_path,
+        "/demo",
+        "/report",
+        "/report missing",
+        "/init",
+        "/validate",
+        color=False,
+    )
+    assert "Folder already exists" in output and "2 cases" in output
+    assert "Use /report FOLDER" in output
+    assert not list((tmp_path / "trial").iterdir())

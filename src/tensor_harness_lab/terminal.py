@@ -7,11 +7,12 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from threading import Event, Lock, Thread
 from time import monotonic
+from typing import TextIO
 
 _CLEAR = "\r\x1b[2K"
-_TEAL = 79
-_LAVENDER = 147
-_AMBER = 215
+TEAL = 79
+LAVENDER = 147
+AMBER = 215
 _STAGES = {
     "loading-student": "Loading student",
     "loading-teacher": "Loading teacher",
@@ -36,28 +37,33 @@ _STAGES = {
 }
 
 
+def interactive(stream: TextIO) -> bool:
+    return stream.isatty() and os.environ.get("TERM") not in (None, "", "dumb")
+
+
+def paint(text: str, color: int) -> str:
+    if "NO_COLOR" in os.environ:
+        return text
+    return f"\x1b[38;5;{color}m{text}\x1b[0m"
+
+
+def supports_symbols(stream: TextIO) -> bool:
+    try:
+        "◆⠋▰▱├╰─✓×◢◤›→".encode(stream.encoding or "utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 class TerminalProgress:
     def __init__(self, disabled: bool = False):
         self._stream = sys.stderr
-        self.enabled = (
-            not disabled
-            and self._stream.isatty()
-            and os.environ.get("TERM") not in (None, "", "dumb")
-        )
-        self._color = "NO_COLOR" not in os.environ
-        try:
-            "◆⠋▰▱├╰─✓×".encode(self._stream.encoding or "utf-8")
-        except UnicodeEncodeError:
-            self._unicode = False
-        else:
-            self._unicode = True
+        self.enabled = not disabled and interactive(self._stream)
+        self._unicode = supports_symbols(self._stream)
         self._lock = Lock()
         self._started = 0.0
         self._frame = 0
         self._stage = "Preparing run"
-
-    def _paint(self, text: str, color: int) -> str:
-        return f"\x1b[38;5;{color}m{text}\x1b[0m" if self._color else text
 
     def _write(self, text: str) -> None:
         if self.enabled:
@@ -83,7 +89,7 @@ class TerminalProgress:
         text = f"{self._stage}  {monotonic() - self._started:.1f}s"
         available = width - 1
         head = head[:available]
-        self._write(_CLEAR + self._paint(head, _TEAL) + text[: available - len(head)])
+        self._write(_CLEAR + paint(head, TEAL) + text[: available - len(head)])
 
     def _update(self, event: str) -> None:
         if event in _STAGES or re.fullmatch(r"[a-zA-Z0-9 /-]{1,64}", event):
@@ -97,9 +103,10 @@ class TerminalProgress:
         if not self.enabled:
             yield None
             return
+        self._stage = label
         self._started = monotonic()
         mark = "◆" if self._unicode else "*"
-        self._write(f" {self._paint(mark, _TEAL)} Tensor Harness Lab  /  {label}\n")
+        self._write(f" {paint(mark, TEAL)} Tensor Harness Lab  /  {label}\n")
         self._draw()
         stop = Event()
 
@@ -121,7 +128,7 @@ class TerminalProgress:
     def complete(self, label: str) -> None:
         tail = "╰─" if self._unicode else "+-"
         self._write(
-            f" {self._paint(tail, _TEAL)} {label}  ({monotonic() - self._started:.1f}s)\n"
+            f" {paint(tail, TEAL)} {label}  ({monotonic() - self._started:.1f}s)\n"
         )
 
     def decisions(self, report: dict) -> None:
@@ -143,11 +150,11 @@ class TerminalProgress:
                 if self._unicode
                 else ("+" if accepted else "x")
             )
-            color = _TEAL if accepted else _AMBER
+            color = TEAL if accepted else AMBER
             effect = decision.get("effect")
             gain = f"  {effect['delta_pp']:+.2f} pp" if effect is not None else ""
             self._write(
-                f" {self._paint(branch, _LAVENDER)} {self._paint(mark, color)} {label} {status}{gain}\n"
+                f" {paint(branch, LAVENDER)} {paint(mark, color)} {label} {status}{gain}\n"
             )
             if not accepted:
                 failed = [

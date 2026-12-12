@@ -27,7 +27,7 @@ Use Python 3.11–3.14 on macOS or Linux. Download the wheel from the [GitHub re
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install ./tensor_harness_lab-1.3.0-py3-none-any.whl
+python -m pip install ./tensor_harness_lab-1.4.0-py3-none-any.whl
 thlab doctor
 run_dir="$(mktemp -d)/trial"
 thlab demo --mode joint --weak-edit --out "$run_dir" --format text
@@ -35,7 +35,26 @@ thlab inspect --checkpoints "$run_dir/checkpoints"
 thlab report "$run_dir" --format markdown
 ```
 
-The demo should accept the context policy and reject the weak weight edit. Run `thlab` to explore the commands. Interactive progress uses stderr. Add `--no-animation` to disable motion or omit `--format text` for JSON.
+The demo should accept the context policy and reject the weak weight edit. Run `thlab` in a terminal for an interactive session or `thlab --help` for the command list. Interactive progress uses stderr. Add `--no-animation` to disable motion or omit `--format text` for JSON.
+
+## Work in the terminal
+
+Start `thlab` in a writable directory. No files are created until you choose an action. Try these commands one at a time.
+
+```text
+/doctor
+/demo trial-two
+/report
+/init cases.json
+/validate
+/compare comparison
+/report
+/quit
+```
+
+Edit the JSON file before validating to use your own cases. The session remembers the last pack and result until you quit. Quote paths containing spaces. The default paths are `trial`, `cases.json` and `comparison`. Choose fresh paths for new work. Use `/resume FOLDER` to continue a matching fixture comparison after `/validate FILE`. The session uses the offline fixture. For local models, use the explicit commands below.
+
+Use `/help` to see shortcuts. Where Python readline is available, Tab completes commands and Up recalls previous input. Ctrl-C cancels the current action and Ctrl-D at an empty prompt exits. Set `NO_COLOR=1` to omit colors or use `thlab --no-animation` for static output. Piping the bare command prints help and exits.
 
 ## Try your own cases
 
@@ -46,7 +65,7 @@ thlab pack run cases.json --out comparison
 thlab pack report comparison --format markdown
 ```
 
-Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.3.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
+Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.4.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
 
 | Goal | Guide |
 | --- | --- |
