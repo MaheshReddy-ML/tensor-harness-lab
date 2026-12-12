@@ -260,7 +260,14 @@ def _boundary(
 
 
 def _prepare(
-    student: Student, task: Task, policy: Policy, mode: str, steps: list[dict]
+    student: Student,
+    task: Task,
+    policy: Policy,
+    mode: str,
+    steps: list[dict],
+    *,
+    context_limit: int = 2048,
+    permissions: frozenset[str] | None = None,
 ):
     react = mode == "react"
     system = _instructions(mode, policy, bool(task.facts))
@@ -300,8 +307,12 @@ def _prepare(
             and "answer" in steps[-1]["arguments"]
         ):
             system = 'The previous action was rejected. Only finish is available now. Return exactly one JSON object with a string answer: {"action":"finish","summary":"brief evidence","answer":"value"}.'
+    elif react and permissions is not None and len(permissions) < 2:
+        system += (
+            " Permitted actions: " + ", ".join([*sorted(permissions), "finish"]) + "."
+        )
     used = sum(s["input_tokens"] + s["output_tokens"] for s in steps)
-    limit = min(2048, student.context_limit, _TOTAL - used) - _CAP
+    limit = min(context_limit, student.context_limit, _TOTAL - used) - _CAP
     tokens, keys, context = _prompt(student, system, task, steps, policy, limit, react)
     return tokens, keys, context, limit
 
@@ -326,12 +337,22 @@ def run_task(
     prefix: list[dict] | None = None,
     trace: bool = False,
     legacy_feedback: bool = False,
+    context_limit: int = 2048,
+    permissions: frozenset[str] | None = None,
 ) -> dict[str, Any]:
     """Resume from trusted, hash-checked trace steps or begin a new task.
 
     Prefixes count against logical step/token budgets. Elapsed time measures
     this invocation. A digest detects corruption, not malicious writers.
     """
+    if type(context_limit) is not int or not _CAP < context_limit <= 2048:
+        raise ValueError("Invalid context limit")
+    if permissions is not None and not (
+        isinstance(permissions, frozenset) and permissions <= {"lookup", "calculate"}
+    ):
+        raise ValueError("Invalid tool permissions")
+    if prefix and (permissions is not None or context_limit != 2048):
+        raise ValueError("Restricted runs must start at a fresh task boundary")
     start = monotonic()
     react = mode == "react"
     steps: list[dict[str, Any]] = deepcopy(prefix or [])
@@ -371,7 +392,15 @@ def run_task(
     outputs = sum(s["output_tokens"] for s in steps)
     invalid = sum(s["error"] for s in steps)
     for _ in range(boundary, policy.max_steps if react else 1):
-        tokens, visible, context, limit = _prepare(student, task, policy, mode, steps)
+        tokens, visible, context, limit = _prepare(
+            student,
+            task,
+            policy,
+            mode,
+            steps,
+            context_limit=context_limit,
+            permissions=permissions,
+        )
         if len(tokens) > limit:
             status = (
                 "token_limit"
@@ -425,6 +454,15 @@ def run_task(
                     "long_summary" if len(summary) > 512 else "missing_summary"
                 )
                 raise ValueError("Include a brief summary.")
+            if (
+                permissions is not None
+                and action in ("lookup", "calculate")
+                and action not in permissions
+            ):
+                detail = "permission"
+                raise ValueError(
+                    "Tool disabled for this pack. Choose a permitted action."
+                )
             observation = _act(task, action, args, react)
             if action == "finish":
                 if react and policy.verify and not checking:
@@ -438,7 +476,11 @@ def run_task(
             observation = str(exc)
             if action == "invalid" or observation.startswith("Include"):
                 error_kind = "schema"
-            elif action not in ("lookup", "calculate", "finish"):
+            elif detail == "permission" or action not in (
+                "lookup",
+                "calculate",
+                "finish",
+            ):
                 error_kind = "tool"
             elif observation.startswith("Unknown key"):
                 error_kind = "unknown_key"
