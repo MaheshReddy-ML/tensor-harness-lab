@@ -53,6 +53,8 @@ def smoke(artifact: Path) -> None:
             )
             return json.loads(completed.stdout)
 
+        if not cli("doctor", "--json")["ok"]:
+            raise RuntimeError("Installed environment failed the local check")
         for mode, intervention in (
             ("harness-only", "harness"),
             ("wsp-only", "weights"),

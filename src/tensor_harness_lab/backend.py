@@ -160,6 +160,9 @@ class MLXStudent:
     def fingerprint(self, *, refresh: bool = False) -> str:
         if self._fingerprint is None or refresh:
             h = hashlib.sha256(f"mlx-lm:thinking={self.thinking}\n".encode())
+            if self.architecture == "qwen3" and not self.thinking:
+                # Do not reuse caches or overlays from the old silent thinking mode.
+                h.update(b"qwen3-nonthinking-v2\n")
             for path in sorted(self.directory.iterdir()):
                 if path.is_file() and path.suffix in {
                     ".json",
@@ -180,7 +183,7 @@ class MLXStudent:
         return self.tokenizer.decode(list(tokens))
 
     def prompt(self, system, user):
-        return list(
+        tokens = list(
             self.tokenizer.apply_chat_template(
                 [
                     {"role": "system", "content": system},
@@ -191,6 +194,16 @@ class MLXStudent:
                 enable_thinking=self.thinking,
             )
         )
+
+        # Older Qwen3 snapshots accept enable_thinking but ignore it. Only
+        # complete the bare assistant header, never modify generated content.
+        if (
+            self.architecture == "qwen3"
+            and not self.thinking
+            and self.decode(tokens[-32:]).endswith("<|im_start|>assistant\n")
+        ):
+            tokens.extend(self.encode("<think>\n\n</think>\n\n"))
+        return tokens
 
     def generate(self, tokens, cap):
         import time

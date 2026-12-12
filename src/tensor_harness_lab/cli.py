@@ -263,6 +263,17 @@ def main():
         "--no-animation", action="store_true", help="disable animated terminal progress"
     )
     subs = parser.add_subparsers(dest="command", required=True)
+    doctor = subs.add_parser(
+        "doctor", help="check the installation, rollback and optional local inference"
+    )
+    doctor.add_argument(
+        "--model",
+        type=Path,
+        help="load a local MLX snapshot and generate up to eight tokens",
+    )
+    doctor.add_argument(
+        "--json", action="store_true", help="print machine-readable diagnostics"
+    )
     descriptions = {
         "demo": "try a synthetic optimization without downloading weights",
         "run": "evaluate a teacher proposal from a configuration file",
@@ -339,6 +350,17 @@ def main():
         parser.print_help()
         return
     args = parser.parse_args()
+    if args.command == "doctor":
+        from .doctor import check, render
+
+        try:
+            result = check(installed_version, args.model)
+        except KeyboardInterrupt:
+            parser.exit(130, "thlab: local check interrupted.\n")
+        print(json.dumps(result) if args.json else render(result))
+        if not result["ok"]:
+            raise SystemExit(2)
+        return
     if args.command == "repair":
         repair_cli.execute(parser, args, sys.argv[sys.argv.index("repair") + 1 :])
         return
@@ -447,7 +469,19 @@ def main():
                 }
     except KeyboardInterrupt:
         parser.exit(130, "thlab: interrupted. Completed stages can be resumed.\n")
-    except (ValueError, TypeError, OSError, KeyError, ImportError, RuntimeError) as exc:
+    except ImportError as exc:
+        parser.exit(
+            2,
+            f"thlab: {redact(str(exc))}. Run thlab doctor to check the local runtime.\n",
+        )
+    except (
+        ValueError,
+        TypeError,
+        OSError,
+        KeyError,
+        RuntimeError,
+        OverflowError,
+    ) as exc:
         parser.exit(2, f"thlab: {redact(str(exc))}\n")
     print(json.dumps(result, indent=2))
 

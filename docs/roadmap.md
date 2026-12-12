@@ -4,11 +4,9 @@ Tensor Harness Lab has a testable local workflow for evaluating and deploying a 
 
 The [completed-run report](guide.md#share-a-completed-run) is implemented.
 
-| Priority | What to add | Acceptance check |
-| --- | --- | --- |
-| 1 | A tested custom-task example that a contributor can run end to end | A clean install starts from user-editable JSON, rejects overlapping splits, and reaches teacher-free deployment with the deterministic fixture. Explain how to repeat it with a cached MLX model. |
-| 2 | A reproducible Apple Silicon smoke job and release attestations | Keep the default CI model-free. Pin and document the cached snapshot for hardware checks, run native BF16 edit/restore separately from quantized inference, and verify signed build provenance for release files. |
-| 3 | An extensible retrieval-policy interface and a strong conventional baseline | Introduce a second policy implementation only after both policies pass the same token budgets, citation checks and immutable evaluation fixtures. Any new research claims require separately locked evaluation. |
-| 4 | A second backend only after the adapter contract is exercised independently | Require parity on token accounting, temporary tensor restoration, checkpoint fingerprints and unsupported-format errors before advertising another backend. |
+## Next milestones after 1.2.1
 
-Keep packed quantized editing and additional teacher optimization rounds experimental. Prioritize observable diagnostics and repeatable installation ahead of an expanded model matrix.
+1. **Let teams test their own data.** Add a local, editable task pack with a command that checks split overlap, tool permissions, context budgets and scoring before loading a model. A new user should be able to run it from an installed wheel, recover after interruption and compare a candidate with their own baseline.
+2. **Make regressions easy to explain.** Add a paired failure report that separates parse errors, action selection, bad arguments, missing evidence and final answers. Show exactly which development cases improved or regressed. Keep frozen case contents private and surface cost per verified success.
+3. **Validate generalization.** Lock fresh, family-separated confirmation cases and a new unrelated regression suite before evaluating the strongest development candidate. Require retention of prior successes, lower invalid rate and fewer retries. Reject an edit that ties its matched random controls.
+4. **Extend compatibility with evidence.** Add repeatable Apple Silicon hardware checks and a second adapter behind conformance tests. Verify token caps, cache invalidation, cancellation, fingerprint mismatches and rollback before advertising another backend.

@@ -32,7 +32,7 @@ def _protocol(student: Student, allowed: dict) -> Record:
     if len(allowed) > 4:
         raise ValueError("At most four probe matrices")
     return {
-        "version": 1,
+        "version": 2,
         "checkpoint": student.fingerprint(),
         "adapter": type(student).__name__,
         "runtime": {
@@ -79,13 +79,27 @@ def lock(student: Student, directory: Path, allowed: dict) -> Record:
 
 def _check(student, directory):
     data = _load(directory / "protocol.json")
-    if data != _protocol(student, data["allowed"]):
-        raise ValueError("Checkpoint, runtime or dataset differs from lock")
+    expected = _protocol(student, data["allowed"])
+    if data["version"] == 1 and (directory / "final.json").is_file():
+        expected["version"] = 1
+    if data != expected:
+        raise ValueError(
+            "Checkpoint, runtime, dataset or protocol differs from lock. Use a new study directory."
+        )
     return data
 
 
-def _episode(student: Student, task: Task, policy: Policy, prefix=None) -> Record:
-    row = run_task(student, task, policy, trace=True, prefix=prefix)
+def _episode(
+    student: Student, task: Task, policy: Policy, prefix=None, *, legacy_feedback=False
+) -> Record:
+    row = run_task(
+        student,
+        task,
+        policy,
+        trace=True,
+        prefix=prefix,
+        legacy_feedback=legacy_feedback,
+    )
     row["step_accuracy"] = step_accuracy(task, row)
     row["verified"] = verified(row)
     return row
@@ -164,6 +178,8 @@ def localize(row: Record, task: Task | None = None) -> Record:
             kinds.append("calculation differs from target")
         if step["error"]:
             kinds.append(step.get("error_kind") or "invalid")
+            if step.get("failure_detail") and step["failure_detail"] not in kinds:
+                kinds.append(step["failure_detail"])
         if step.get("repeated"):
             kinds.append("repetition")
             if i and row["steps"][i - 1]["error"]:
@@ -227,12 +243,22 @@ def observe(
         return rows
 
 
+def development_boundary(case: str, index: int) -> int:
+    target = next((i for i, t in enumerate(tasks("dev")) if t.id == case), None)
+    if target is None or type(index) is not int or not 0 <= index < ADAPTIVE.max_steps:
+        raise ValueError(
+            "Unknown development boundary. Choose a case and zero-based step from failures.json."
+        )
+    return target
+
+
 def diagnose(
     student: Student, directory: Path, case: str, index: int, progress: Progress = None
 ) -> Record:
     """Return a development-only diagnostic packet for a manual or SDK teacher."""
     from .counterfactual import probe, replays
 
+    target = development_boundary(case, index)
     with run_lock(directory):
         protocol = _check(student, directory)
         if any(
@@ -244,12 +270,7 @@ def diagnose(
             student, directory, protocol, "dev", ADAPTIVE, "B", {}, progress=progress
         )
         dev = tasks("dev")
-        target = next((i for i, t in enumerate(dev) if t.id == case), None)
-        if (
-            target is None
-            or type(index) is not int
-            or not 0 <= index < len(rows[target]["steps"])
-        ):
+        if index >= len(rows[target]["steps"]):
             raise ValueError("Unknown development boundary")
         path = directory / f"diagnostic-{target}-{index}.json"
         task, row = dev[target], rows[target]
@@ -328,6 +349,7 @@ def _parse(text: str, diagnostic: Record):
         "schema",
         "normalize",
         "feedback",
+        "finish_feedback",
         "preconditions",
         "retry_limit",
         "plan",
@@ -715,7 +737,9 @@ def independent(student: Student, directory: Path, task: Task) -> Record:
         with checked_patch(student, patches[key]) as record:
             if record != final["native"][arm]:
                 raise ValueError("Deployment patch drift")
-            return _episode(student, task, policy)
+            return _episode(
+                student, task, policy, legacy_feedback=protocol["version"] == 1
+            )
 
 
 def transfer(

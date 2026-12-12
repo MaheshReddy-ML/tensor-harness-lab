@@ -1,10 +1,11 @@
 [build-system]
 requires = ["setuptools>=77", "packaging>=24.2"]
-build-backend = "setuptools.build_meta"
+build-backend = "build_backend"
+backend-path = ["."]
 
 [project]
 name = "tensor-harness-lab"
-version = "1.2.0"
+version = "1.2.1"
 description = "Controlled teacher-guided tensor editing and text inference-harness evaluation"
 readme = "README.md"
 authors = [{name = "Mahesh"}]

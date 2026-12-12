@@ -74,17 +74,21 @@ class Harness:
             raise ValueError("Invalid instruction or action limit")
 
 
-def json_object(raw):
+def parse_object(raw: str) -> dict | None:
     if not isinstance(raw, str) or len(raw) > 32768:
-        return {}
+        return None
     raw = raw.strip()
     if raw.startswith("```") and raw.endswith("```") and "\n" in raw:
         raw = raw.split("\n", 1)[1][:-3]
     try:
         value = strict_json(raw)
     except (ValueError, RecursionError):
-        return {}
-    return value if isinstance(value, dict) else {}
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def json_object(raw):
+    return parse_object(raw) or {}
 
 
 class Telemetry(TypedDict):
