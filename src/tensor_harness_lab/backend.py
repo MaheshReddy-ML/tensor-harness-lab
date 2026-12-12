@@ -121,7 +121,9 @@ class MLXStudent:
         self, directory: Path, *, thinking: bool = False, memory_mib: int | None = None
     ):
         self.directory = directory.resolve(strict=True)
-        self.context_limit = int(inspect_mlx_snapshot(self.directory)["context_limit"])
+        metadata = inspect_mlx_snapshot(self.directory)
+        self.architecture = str(metadata["architecture"])
+        self.context_limit = int(metadata["context_limit"])
         if type(thinking) is not bool:
             raise ValueError("thinking must be a boolean")
         if memory_mib is not None and (
@@ -135,9 +137,10 @@ class MLXStudent:
         self.mx = mx
         self.memory_mib = memory_mib
         with self._memory_budget():
-            self.model, self.tokenizer = load(
+            loaded = load(
                 str(self.directory), tokenizer_config={"trust_remote_code": False}
             )
+            self.model, self.tokenizer = loaded[:2]
             self.model.eval()
         self._fingerprint: str | None = None
 
@@ -281,3 +284,16 @@ class MLXStudent:
                 return tuple(np.array(v) for v in tap.captured)
         finally:
             setattr(owner, slot, original)
+
+    def logits(self, tokens: list[int]) -> np.ndarray:
+        """One uncached final-position distribution, with the generation memory cap."""
+        with self._memory_budget():
+            logits = self.model(self.mx.array([tokens]))[0, -1]
+            return np.array(logits.astype(self.mx.float32))
+
+    def parameter_count(self) -> int:
+        from mlx.utils import tree_flatten
+
+        parameters: dict[str, Any] = {}
+        tree_flatten(self.model.parameters(), destination=parameters)
+        return sum(int(p.size) for p in parameters.values())

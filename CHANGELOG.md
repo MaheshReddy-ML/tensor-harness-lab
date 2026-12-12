@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Add experimental ReAct campaigns with a manual or SDK teacher, bounded tools, development-only diagnosis, sparse WSP controls and independent student replay.
+- Add 12 synthetic task families, paired metrics, regression and resource gates, integrity checks and a portable freeze manifest. No model weights are distributed.
+- Include the reporting and reliability changes from 1.1.0rc1. Existing CLI commands and locked research aggregates are unchanged.
+
 ## 1.1.0rc1
 
 - Add read-only JSON and Markdown summaries of completed local optimization runs. Summaries compare validation arms, promotion checks, control results, and token efficiency. They identify both the selected checkpoint and the current checkpoint after rollback.
