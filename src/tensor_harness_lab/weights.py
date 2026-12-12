@@ -309,9 +309,15 @@ def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 
 @contextmanager
 def temporary_patch(student, patch):
     records = {}
+    invalidate = getattr(student, "invalidate_cache", None) if patch else None
     with ExitStack() as restore:
+        if invalidate is not None:
+            # First in, last out. Clear even when a write or rollback raises.
+            restore.callback(invalidate)
         for name, value in patch.items():
             original = student.snapshot_tensor(name)
             restore.callback(student.restore_tensor, name, original)
             records[name] = student.store_tensor(name, value)
+        if invalidate is not None:
+            invalidate()
         yield records

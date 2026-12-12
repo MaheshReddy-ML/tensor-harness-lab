@@ -31,3 +31,16 @@ Without this option the command returns the usual raw output. With it, JSON outp
 | 2 | Argument, configuration or runtime error |
 
 In Python, pass the raw text and visible tuple returned by `answer` to `tensor_harness_lab.harness.check_citations(raw, visible)`. It returns the same reason string. The benchmark scoring contract is unchanged.
+
+## Why the prompt stays unchanged
+
+For [issue 32](https://github.com/MaheshReddy-ML/tensor-harness-lab/issues/32) we also compared two instructions on eight new, synthetic, short document questions. Both arms used the same local checkpoints as the [action study](action-study.md), a 512-token context, 80-token generation cap, no teacher and alternating order within each model. Four questions had a distractor. Exact requires the case-sensitive answer in a JSON object. Evidence requires the annotated source among nonempty visible citations. Verified requires both.
+
+The reference instruction was `Return {"answer":"short value","citations":["source-id"]}. Use only string source IDs.` The alternative was `Return one JSON object with a short string answer and a citations array. Copy the supporting document ID exactly from its square brackets.`
+
+| Model | Exact before → after | Exact losses | Evidence retained / lost / gained | Verified before → after | Verified losses | Tokens per verified before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5 1.5B | 6 → 0 | 6 | 0 / 5 / 0 | 5 → 0 | 5 | 127.4 → undefined |
+| Qwen3 1.7B | 3 → 4 | 0 | 1 / 5 / 1 | 3 → 2 | 2 | 228.7 → 397.5 |
+
+Reject the alternative. Removing a literal placeholder while also changing the wording does not isolate the effect of the placeholder. This small development check supplies a counterexample to relying on exact answers alone. It gives no estimate of general citation quality.

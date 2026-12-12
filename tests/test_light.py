@@ -10,7 +10,7 @@ import pytest
 @pytest.mark.parametrize(
     "snippet",
     [
-        """from tensor_harness_lab import Harness, Generation, answer
+        """from tensor_harness_lab import Harness, Generation, TextStudent, answer, check_citations
 assert not any('tensor_harness_lab.'+m in sys.modules for m in ('teacher','weights','checkpoint','repair'))
 class Local:
     context_limit = 1024

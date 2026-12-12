@@ -3,9 +3,9 @@
 from importlib import import_module
 from typing import TYPE_CHECKING
 
-from .backend import Generation, MLXStudent, Student
+from .backend import Generation, MLXStudent, Student, TextStudent
 from .benchmark import Task, compare, evaluate, load_tasks, summarize
-from .harness import Harness, answer
+from .harness import Harness, answer, check_citations
 from .optimize import Gate, optimize
 
 if TYPE_CHECKING:
@@ -49,7 +49,9 @@ __all__ = [
     "Student",
     "Task",
     "Teacher",
+    "TextStudent",
     "answer",
+    "check_citations",
     "compare",
     "evaluate",
     "load_tasks",
