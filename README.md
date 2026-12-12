@@ -26,6 +26,8 @@ Tensor Harness Lab compares context policies and experimental weight edits for s
 
 Run `thlab` for a command guide. Use `thlab campaign status RUN` to see which changes improved answers, which checks failed and what they cost. This view runs without model weights.
 
+**Reasoning and action repair.** [Replay a failed action](docs/repair.md), test targeted weight and harness changes against matched controls, and check the independent student. Start with `thlab repair --help`.
+
 ## Quick start
 
 Try the deterministic workflow with Python 3.11 or newer. This checkout includes `thlab report` and the experimental campaign module. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
@@ -56,13 +58,17 @@ Use `thlab export` to copy an accepted overlay to a fresh directory. Deploy it w
 
 ```mermaid
 flowchart LR
-    T[Development teacher] --> P[Bounded proposal]
+    R[Failed development action] --> C[Counterfactual replay]
+    C --> T[Development teacher]
+    T --> P[Bounded weight or harness proposal]
     P --> E[Paired validation and regression checks]
     E -->|Pass| A[Verified overlay]
     E -->|Fail| O[Prior checkpoint]
     A --> S[Independent student inference]
     O --> S
 ```
+
+[Explore the ReAct loop, rollback and independent test](docs/architecture.md#repair-studies)
 
 ## Measured results
 

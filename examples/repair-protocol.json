@@ -1,0 +1,46 @@
+{
+  "digest": "a1cbe455a415ed3f46a0efe9bfaeb7d1cfea19ddbbfd894ed4c22f351840de75",
+  "data": {
+    "version": 1,
+    "checkpoint": "005264191911bc1b5c06fdba29d5297f3a3cc9823aa5169b7b0c645980981868",
+    "adapter": "MLXStudent",
+    "runtime": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.31.3",
+      "transformers": "5.26.0",
+      "numpy": "2.5.5"
+    },
+    "allowed": {
+      "model.layers.0.self_attn.o_proj.weight": null,
+      "model.layers.7.self_attn.o_proj.weight": null
+    },
+    "datasets": {
+      "dev": "f8d9e566731cf93ab5b1228e5d15efff1d78a5c45327d1450e86e1c3220d80bc",
+      "validation": "dfc801fe5a73ea160065e4e8074e6733003460b14641b6aac8c85b74eda62cf8",
+      "test": "0b955089686d3b823bbafbfb0dc447abcf37f7b1277066aa411444cceb71b02c",
+      "regression": "71cbd6e4ba9049b0f9cb7b2be838d2053d2a7a0a15327ee3671ee696238f14cf"
+    },
+    "adaptive": "2f18039682e8eb86ef87f82aaa596bb2b16195f224d1d66c33054e55f9bd27f1",
+    "sizes": {
+      "dev": 27,
+      "validation": 27,
+      "regression": 27,
+      "test": 27
+    },
+    "seeds": [
+      6741,
+      98821
+    ],
+    "design": {
+      "screen": 4,
+      "teacher_calls": 2,
+      "alpha": 0.05,
+      "interval": "paired Hoeffding 95%",
+      "test": "two-sided exact McNemar, descriptive",
+      "max_cost_ratio": 1.25,
+      "primary": "verified successes vs B, retain exact, grounded and completed cases; reduce invalid rate and retries",
+      "weight": "strict verified gain over same-policy unchanged and both random controls",
+      "final": "A/B/C plus surviving weight families, one locked pass; no reselection"
+    }
+  }
+}
