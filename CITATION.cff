@@ -4,8 +4,7 @@ type: software
 title: Tensor Harness Lab
 authors:
   - given-names: Mahesh
-version: "1.1.0rc1"
-date-released: "2026-12-08"
+version: "1.1.0"
 repository-code: https://github.com/MaheshReddy-ML/tensor-harness-lab
 license: Apache-2.0
 references:

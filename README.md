@@ -22,12 +22,14 @@ Tensor Harness Lab compares context policies and experimental weight edits for s
 
 **When to use it.** Compare context policies under a fixed budget, reproduce a saved result, or test a bounded weight edit against its controls. The included fixture gives a runnable example with no model download. [Workflow diagram](assets/workflow.png) · [Research report](research/REPORT.md)
 
+**Experimental ReAct campaigns.** [Run a bounded teacher-guided trial](docs/astra.md), compare a policy and a sparse edit against matched controls, then evaluate the frozen student independently. The synthetic suite is separate from the published study.
+
 ## Quick start
 
-Try the deterministic workflow with Python 3.11 or newer. The command below checks out the published QA candidate, which includes `thlab report`. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
+Try the deterministic workflow with Python 3.11 or newer. This checkout includes `thlab report` and the experimental campaign module. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
 
 ```sh
-git clone --branch v1.1.0-rc.1 https://github.com/MaheshReddy-ML/tensor-harness-lab.git
+git clone https://github.com/MaheshReddy-ML/tensor-harness-lab.git
 cd tensor-harness-lab
 python -m venv .venv
 . .venv/bin/activate

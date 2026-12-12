@@ -1,0 +1,8 @@
+{
+ "case":"dev-logic-42","step":0,"cause":"tool",
+ "hypotheses":["The model is sensitive to action example order despite the empty lookup list.","Repetition persists independently of the early attention contrast between two empty-key prompts."],
+ "experiment":"Use the adaptive policy and test sensitivity to a small projection along the dev math versus logic contrast. Compare each component, the combination and same-column random edits. A logit shift alone is insufficient evidence of localization.",
+ "confidence":0.1,
+ "harness":{"adaptive":true},
+ "edits":[{"op":"project_out","tensor":"model.layers.0.self_attn.o_proj.weight","probe":"model.layers.0.self_attn.o_proj.weight","count":4,"strength":0.1}]
+}
