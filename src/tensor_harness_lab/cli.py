@@ -25,7 +25,7 @@ from .harness import Harness, answer, validate_context_input
 from .optimize import MODES, Gate, candidate_harness, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
 from .teacher import FileTeacher, LocalTeacher, Teacher
-from .terminal import TerminalProgress
+from .terminal import TerminalProgress, interactive
 from .weights import Limits, validate_permissions
 
 
@@ -247,7 +247,7 @@ def main():
         prog="thlab",
         description="Tensor Harness Lab  /  Compare student behavior and keep verified improvements.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Try a local example without a model download\n  thlab demo --out ./trial --weak-edit --format text\n  thlab report ./trial --format markdown\n\nExplore teacher-guided research\n  thlab campaign --help",
+        epilog="Open the local session with thlab in a terminal.\n\nTry a local example without a model download\n  thlab demo --out ./trial --weak-edit --format text\n  thlab report ./trial --format markdown\n\nExplore teacher-guided research\n  thlab campaign --help",
     )
     try:
         installed_version = package_version("tensor-harness-lab")
@@ -379,8 +379,13 @@ def main():
     for name in ("rollback", "inspect", "export"):
         commands[name].add_argument("--version")
     commands["export"].add_argument("--out", type=Path, required=True)
-    if len(sys.argv) == 1:
-        parser.print_help()
+    if sys.argv[1:] in ([], ["--no-animation"]):
+        if sys.stdin.isatty() and interactive(sys.stdout):
+            from .workbench import session
+
+            session(installed_version, disabled=len(sys.argv) > 1)
+        else:
+            parser.print_help()
         return
     args = parser.parse_args()
     if args.command == "doctor":
@@ -426,7 +431,9 @@ def main():
             if args.format == "text":
                 from .reporting import render_decisions
 
-                print(render_decisions(full, args.out))
+                print(
+                    render_decisions(full, args.out, terminal=interactive(sys.stdout))
+                )
                 return
             progress.decisions(full)
             result = {k: full[k] for k in ("original", "active", "decisions")}
@@ -471,7 +478,11 @@ def main():
                 if args.format == "text":
                     from .reporting import render_decisions
 
-                    print(render_decisions(full, args.out))
+                    print(
+                        render_decisions(
+                            full, args.out, terminal=interactive(sys.stdout)
+                        )
+                    )
                     return
                 progress.decisions(full)
                 result = {k: full[k] for k in ("original", "active", "decisions")}
