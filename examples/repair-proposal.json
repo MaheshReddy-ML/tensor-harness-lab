@@ -1,0 +1,17 @@
+{
+  "case": "repair-dev-wages-0",
+  "step": 0,
+  "cause": "tool",
+  "hypotheses": [
+    "The tool descriptions bias the first action toward arithmetic before retrieval.",
+    "The student favors arithmetic even with explicit preconditions and a valid retrieval schema."
+  ],
+  "confidence": 0.35,
+  "experiment": "Contrast the schema and preconditions with the smallest layer 0 dose that increased lookup probability. Compare both components, their combination and matched random controls.",
+  "policy": {"schema": true, "preconditions": true, "feedback": true, "normalize": true},
+  "tensor": "model.layers.0.self_attn.o_proj.weight",
+  "dose": 0.025,
+  "benefit": "Fewer invented arguments and premature calculations.",
+  "cost": "Longer instructions and a reversible four-column projection.",
+  "risk": "The probability shift is tiny and nonmonotonic. Formatting changes can displace correct arithmetic."
+}
