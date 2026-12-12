@@ -89,14 +89,11 @@ def checked_patch(
     if not patch:
         yield {}
         return
-    invalidate = getattr(student, "invalidate_cache", None)
     total = _parameters(student)
     before = {name: student.tensor(name).copy() for name in patch}
     original = {name: array_digest(value) for name, value in before.items()}
     try:
         with temporary_patch(student, patch) as stored:
-            if invalidate:
-                invalidate()
             records = {}
             for name, base in before.items():
                 actual = student.tensor(name)
@@ -126,8 +123,6 @@ def checked_patch(
                 if array_digest(student.tensor(name)) != record["digest"]:
                     raise RuntimeError("Tensor changed during evaluation")
     finally:
-        if invalidate:
-            invalidate()
         for name, digest in original.items():
             if array_digest(student.tensor(name)) != digest:
                 raise RuntimeError(f"Tensor rollback failed for {name}")

@@ -21,7 +21,6 @@ from .benchmark import (
     verify_splits,
 )
 from .checkpoint import Checkpoints
-from .demo import run_demo
 from .harness import Harness, answer, validate_context_input
 from .optimize import MODES, Gate, candidate_harness, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
@@ -244,8 +243,6 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
 
 
 def main():
-    from . import campaign, repair_cli
-
     parser = argparse.ArgumentParser(
         prog="thlab",
         description="Tensor Harness Lab  /  Compare student behavior and keep verified improvements.",
@@ -266,10 +263,26 @@ def main():
     doctor = subs.add_parser(
         "doctor", help="check the installation, rollback and optional local inference"
     )
-    doctor.add_argument(
+    model_checks = doctor.add_mutually_exclusive_group()
+    model_checks.add_argument(
         "--model",
         type=Path,
         help="load a local MLX snapshot and generate up to eight tokens",
+    )
+    model_checks.add_argument(
+        "--inspect-model",
+        type=Path,
+        help="inspect local snapshot metadata without loading MLX",
+    )
+    doctor.add_argument(
+        "--checkpoints",
+        type=Path,
+        help="verify active overlay against --inspect-model by hashing the snapshot",
+    )
+    doctor.add_argument(
+        "--thinking",
+        action="store_true",
+        help="compare --checkpoints with thinking enabled",
     )
     doctor.add_argument(
         "--json", action="store_true", help="print machine-readable diagnostics"
@@ -287,16 +300,31 @@ def main():
         name: subs.add_parser(name, help=text, description=text)
         for name, text in descriptions.items()
     }
-    repair_cli.configure(
-        subs.add_parser(
-            "repair", help="diagnose failures and test weight and harness repairs"
-        )
+    pack_parser = subs.add_parser(
+        "pack", help="create, validate and compare editable local ReAct tasks"
     )
-    campaign.configure(
-        subs.add_parser(
-            "campaign", help="inspect, test and freeze a ReAct intervention"
-        )
+    repair_parser = subs.add_parser(
+        "repair", help="diagnose failures and test weight and harness repairs"
     )
+    campaign_parser = subs.add_parser(
+        "campaign", help="inspect, test and freeze a ReAct intervention"
+    )
+    # Load the research-specific subparsers only for their commands.
+    selected_command = next(
+        (arg for arg in sys.argv[1:] if not arg.startswith("-")), None
+    )
+    if selected_command == "pack":
+        from . import pack_cli
+
+        pack_cli.configure(pack_parser)
+    if selected_command == "repair":
+        from . import repair_cli
+
+        repair_cli.configure(repair_parser)
+    if selected_command == "campaign":
+        from . import campaign
+
+        campaign.configure(campaign_parser)
     report = subs.add_parser("report", help="summarize a completed run for sharing")
     report.add_argument("run_directory", type=Path)
     report.add_argument("--format", choices=("json", "markdown"), default="json")
@@ -342,6 +370,11 @@ def main():
     bench.add_argument("--exclude", type=Path, nargs="+")
     bench.add_argument("--out", type=Path, required=True)
     commands["answer"].add_argument("question")
+    commands["answer"].add_argument(
+        "--check-citations",
+        action="store_true",
+        help="require JSON and nonempty citations to visible IDs, exit 1 on rejection",
+    )
     commands["answer"].add_argument("--documents", type=Path, required=True)
     for name in ("rollback", "inspect", "export"):
         commands[name].add_argument("--version")
@@ -354,12 +387,21 @@ def main():
         from .doctor import check, render
 
         try:
-            result = check(installed_version, args.model)
+            result = check(
+                installed_version,
+                args.model,
+                inspect_model=args.inspect_model,
+                checkpoints=args.checkpoints,
+                thinking=args.thinking,
+            )
         except KeyboardInterrupt:
             parser.exit(130, "thlab: local check interrupted.\n")
         print(json.dumps(result) if args.json else render(result))
         if not result["ok"]:
             raise SystemExit(2)
+        return
+    if args.command == "pack":
+        pack_cli.execute(parser, args, sys.argv[sys.argv.index("pack") + 1 :])
         return
     if args.command == "repair":
         repair_cli.execute(parser, args, sys.argv[sys.argv.index("repair") + 1 :])
@@ -377,6 +419,8 @@ def main():
                 print(render_markdown(result).rstrip("\n"))
                 return
         elif args.command == "demo":
+            from .demo import run_demo
+
             with progress.activity(f"{args.mode} demo") as stage:
                 full = run_demo(args.out, args.mode, args.weak_edit, on_stage=stage)
             if args.format == "text":
@@ -460,13 +504,24 @@ def main():
                             args.question,
                             documents,
                         )
-                progress.complete("Answer ready")
                 result = {
                     "raw": redact(raw),
                     "visible": visible,
                     "decisions": decisions,
                     "telemetry": telemetry,
                 }
+                if args.check_citations:
+                    from .harness import check_citations
+
+                    reason = check_citations(raw, visible)
+                    result.update(
+                        citation_ids_valid=reason == "visible_ids", reason=reason
+                    )
+                    if reason != "visible_ids":
+                        progress.complete("Answer rejected")
+                        print(json.dumps(result, indent=2))
+                        raise SystemExit(1)
+                progress.complete("Answer ready")
     except KeyboardInterrupt:
         parser.exit(130, "thlab: interrupted. Completed stages can be resumed.\n")
     except ImportError as exc:

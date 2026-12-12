@@ -2,6 +2,8 @@
 
 Use `thlab repair` for a bounded research study. Use [campaign](astra.md) for the earlier episode-level experiment. Both leave the model snapshot unchanged. Phase II has its own [selection rules](repair-protocol.md), [architecture](architecture.md#repair-studies) and private run directory.
 
+Read a [paired comparison of saved arms](paired.md) to check lost answers, missing evidence and cost per verified success.
+
 ## Upgrade from 1.2.0
 
 The current repair protocol is version 2. The earlier campaign protocol is now version 3. Malformed actions receive a JSON format rejection distinct from a missing summary. Start fresh for unfinished studies. Completed records remain readable with status. For Qwen3 with thinking disabled, prompt handling and the fingerprint changed. Recreate affected checkpoints and runs instead of transplanting old overlays or editing fingerprints. Use the original release and lock to replay a historical setup.

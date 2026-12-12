@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from unicodedata import decimal
 
-from .harness import Harness, answer, json_object, validate_context_input
+from .harness import Harness, Telemetry, answer, json_object, validate_context_input
 from .storage import read_bytes, redact, strict_json, write_json
 
 
@@ -115,7 +115,7 @@ class Result:
     schema_ok: bool
     raw: str
     decisions: list
-    telemetry: dict
+    telemetry: Telemetry
     budget: int
 
 

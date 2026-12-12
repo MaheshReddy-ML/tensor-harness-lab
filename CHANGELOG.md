@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- Compare two student policies using `thlab pack` with local task files, split checks, explicit tool permissions, timeouts and resumable episode records.
+- Inspect paired failures and evidence costs with `thlab repair status RUN --compare C`. Protected splits omit case IDs.
+- Load context management without importing NumPy, teachers or weight operators. Add a typed `TextStudent` protocol, metadata-only doctor checks and optional answer citation validation (#32).
+- Reject adapter token overruns (#35) and invalidate cached state when applying and restoring temporary weights (#36). Extend the repeatable MLX checks.
+- Retain the accepted adaptive policy after [independent confirmation](research/finish-results.md) failed two gates. No weight edit or prompt change was promoted.
+
 ## 1.2.1
 
 - Add `thlab doctor` for an offline installation and rollback check, plus optional short MLX generation. Catch invalid research stages and impossible case identifiers before inference.

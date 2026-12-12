@@ -31,7 +31,7 @@ The first exploratory retry variant omitted rejected fields from history and mad
 | Broad finish guidance | 11 | 6 | 26 | 13/77 | 12 | 14,833 |
 | Misplaced answer only | 11 | 6 | 27 | 9/74 | 9 | 13,746 |
 
-The single extra exact answer lacked the required evidence. Verified count stayed at six. The paired exact result had one gain, zero losses and a two-sided McNemar p-value of 1.0. Multiple designs were explored on these cases. Keep this option off by default pending fresh confirmation.
+The single extra exact answer lacked the required evidence. Verified count stayed at six. The paired exact result had one gain, zero losses and a two-sided McNemar p-value of 1.0. Multiple designs were explored on these cases. The [new paired confirmation](../research/finish-results.md) failed the retry and verified gain thresholds. Keep this option off by default.
 
 ## Qwen3 chat formatting
 

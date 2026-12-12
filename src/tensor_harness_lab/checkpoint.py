@@ -1,5 +1,7 @@
 """Content-addressed local checkpoint overlays with an atomic active pointer."""
 
+from __future__ import annotations
+
 import hashlib
 import json
 import os
@@ -10,8 +12,10 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import numpy as np
+if TYPE_CHECKING:
+    import numpy as np
 
 from .backend import Student, array_digest, file_digest
 from .harness import Harness
@@ -58,6 +62,8 @@ class Checkpoints:
         *,
         parent: str | None = None,
     ) -> str:
+        import numpy as np
+
         base = student.fingerprint()
         if not _hash_id(base) or (
             parent is not None and self.inspect(parent)["base"] != base
@@ -216,6 +222,8 @@ class Checkpoints:
 
     @contextmanager
     def use(self, student: Student, version: str | None = None) -> Iterator[Harness]:
+        import numpy as np
+
         version = version or self.active()
         meta = self.inspect(version)
         if meta["base"] != student.fingerprint():
