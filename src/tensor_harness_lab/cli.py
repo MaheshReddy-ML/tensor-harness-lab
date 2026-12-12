@@ -300,6 +300,9 @@ def main():
         name: subs.add_parser(name, help=text, description=text)
         for name, text in descriptions.items()
     }
+    pack_parser = subs.add_parser(
+        "pack", help="create, validate and compare editable local ReAct tasks"
+    )
     repair_parser = subs.add_parser(
         "repair", help="diagnose failures and test weight and harness repairs"
     )
@@ -307,11 +310,18 @@ def main():
         "campaign", help="inspect, test and freeze a ReAct intervention"
     )
     # Load the research-specific subparsers only for their commands.
-    if "repair" in sys.argv[1:]:
+    selected_command = next(
+        (arg for arg in sys.argv[1:] if not arg.startswith("-")), None
+    )
+    if selected_command == "pack":
+        from . import pack_cli
+
+        pack_cli.configure(pack_parser)
+    if selected_command == "repair":
         from . import repair_cli
 
         repair_cli.configure(repair_parser)
-    if "campaign" in sys.argv[1:]:
+    if selected_command == "campaign":
         from . import campaign
 
         campaign.configure(campaign_parser)
@@ -389,6 +399,9 @@ def main():
         print(json.dumps(result) if args.json else render(result))
         if not result["ok"]:
             raise SystemExit(2)
+        return
+    if args.command == "pack":
+        pack_cli.execute(parser, args, sys.argv[sys.argv.index("pack") + 1 :])
         return
     if args.command == "repair":
         repair_cli.execute(parser, args, sys.argv[sys.argv.index("repair") + 1 :])

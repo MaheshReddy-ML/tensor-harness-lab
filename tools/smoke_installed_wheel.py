@@ -55,6 +55,22 @@ def smoke(artifact: Path) -> None:
 
         if not cli("doctor", "--json")["ok"]:
             raise RuntimeError("Installed environment failed the local check")
+        pack = root / "editable cases.json"
+        output = root / "local pack"
+        cli("pack", "init", pack)
+        if not cli("pack", "validate", pack)["valid"]:
+            raise RuntimeError("Installed starter pack failed preflight")
+        run = ("pack", "run", pack, "--out", output)
+        paired = cli(*run)
+        if (
+            cli(*run, "--resume") != paired
+            or cli("pack", "report", output) != paired
+            or any(
+                split["verified"]["retained"] != 1 or "cases" in split
+                for split in paired["splits"].values()
+            )
+        ):
+            raise RuntimeError("Pack resume or private comparison failed")
         for mode, intervention in (
             ("harness-only", "harness"),
             ("wsp-only", "weights"),
