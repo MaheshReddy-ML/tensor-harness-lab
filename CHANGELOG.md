@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Clarify [security maintenance and backports](SECURITY.md#supported-releases) and document side-by-side upgrades and CLI version checks (#44).
 - Add optional [evidence labels](docs/diagnostics.md#check-labeled-evidence-offline) to check answers, complete citation sets and the exact excerpts retained in the final context.
 - Keep model and harness defaults after [a locked comparison](research/window-results.md) found no gains in verified answers.
 - Add an [experimental CPU SDK adapter](docs/compatibility.md#experimental-cpu-adapter) for one local Qwen2.5-0.5B snapshot, with isolated dependencies and a hardware check.
