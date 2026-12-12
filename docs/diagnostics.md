@@ -44,3 +44,30 @@ The reference instruction was `Return {"answer":"short value","citations":["sour
 | Qwen3 1.7B | 3 → 4 | 0 | 1 / 5 / 1 | 3 → 2 | 2 | 228.7 → 397.5 |
 
 Reject the alternative. Removing a literal placeholder while also changing the wording does not isolate the effect of the placeholder. This small development check supplies a counterexample to relying on exact answers alone. It gives no estimate of general citation quality.
+
+## Check labeled evidence offline
+
+A document can survive while its supporting sentence is lost to a token cap. For an evaluation with known answers, keep a label file beside your documents. This stricter mode uses the exact text retained for the last student call.
+
+For example, save these two files and run the check against an active local checkpoint.
+
+```sh
+printf '%s\n' '{"log":"The locker code is R49.","note":"The door is blue."}' > documents.json
+printf '%s\n' '{"answer":"R49","support":{"log":"The locker code is R49."}}' > label.json
+thlab answer 'What is the locker code?' --model "$MODEL" \
+  --checkpoints "$RUN/checkpoints" --documents documents.json --evidence label.json
+```
+
+Use either `--evidence` or `--check-citations`. The expected answer is a nonempty string. Supply one nonblank literal excerpt for each required source. The list of sources is exhaustive. All excerpts must appear in the original documents before the model loads. Keep labels and the raw command output private. The model receives the documents and question only, without the label file or any grading feedback.
+
+The command preserves the original response and returns `evidence_matched` and `reason`. Exit 0 requires `matched_evidence`. Exit 1 includes the existing citation failures and these additional cases.
+
+| Reason | Meaning |
+|---|---|
+| `wrong_answer` | Different answer after trimming surrounding whitespace and converting an integer to text. Comparison is case sensitive. |
+| `duplicate_citation` | The same ID was cited twice. |
+| `missing_support` | At least one required source was omitted. |
+| `extra_citation` | A visible source outside the label was cited. |
+| `missing_excerpt` | The right ID was cited but the retained text lacks the complete annotated excerpt. |
+
+A malformed label or unknown original excerpt exits 2. A match establishes agreement with the local annotations. It cannot establish that a source is true, that it logically entails a claim, or that the model used it. Compaction that paraphrases an excerpt can fail this literal test. The original benchmark, ReAct grading and unflagged answers retain their existing semantics.
