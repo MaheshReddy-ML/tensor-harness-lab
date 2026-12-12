@@ -56,3 +56,18 @@ Repeating the same five-process comparison after integrating the new commands ga
 | Completed report | 49.1 | 48.3–55.2 |
 
 Pack validation used five separate `thlab pack validate cases.json` processes after creating the starter in a fresh pip environment. The first demo and help invocation still showed substantial startup variation. These figures describe a local run with warm filesystem caches and do not predict other machines.
+
+## Post-1.4.0 development build
+
+Compared with the archived 1.4.0 QA profile on the same M5, macOS arm64, Python 3.14.6 and NumPy 2.5.5. The development wheel retains the old version metadata pending release. It was installed in a separate environment. The table shows five-process medians in milliseconds with the development range. The two sessions were separate, with warm file caches. Small differences do not establish a speedup.
+
+| Workload | 1.4.0 | Development | Range |
+|---|---:|---:|---:|
+| SDK import | 31.4 | 31.4 | 30.8–31.6 |
+| Context policy | 31.2 | 30.8 | 30.6–31.1 |
+| CLI help | 47.9 | 47.4 | 47.3–47.7 |
+| Metadata dry run | 48.3 | 47.7 | 47.4–48.0 |
+| Joint demo | 135.2 | 135.7 | 134.8–137.0 |
+| Completed report | 49.1 | 49.0 | 48.4–49.5 |
+
+The wheel grew from 109,987 to 114,396 bytes. The installed package grew from 333,146 to 347,266 bytes by RECORD. The three deterministic report digests and the resumed checkpoint identifier matched. The existing timeout and interruption checks passed. Starter pack preflight took a median 49.2 ms. The CPU experiment uses a separate environment. Its dependencies and model costs are excluded from these core measurements.
