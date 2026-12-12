@@ -60,7 +60,17 @@ def decide(baseline, candidate, regression_base, regression, controls, gate):
     delta = compare(baseline, candidate)
     r = compare(regression_base, regression) if regression else None
     control_results = [compare(c, candidate) for c in controls]
+    # Compare with the active checkpoint on both splits, case by case.
+    paired = [
+        *zip(baseline, candidate, strict=True),
+        *zip(regression_base, regression, strict=True),
+    ]
     checks = {
+        "validation_retained": delta["losses"] == 0,
+        "grounding_retained": all(
+            a.grounded is not True or b.grounded is True for a, b in paired
+        ),
+        "schema_retained": all(not a.schema_ok or b.schema_ok for a, b in paired),
         "sample": len(candidate) >= gate.min_cases,
         "gain": delta["delta_pp"] >= gate.min_gain_pp,
         "paired_test": delta["exact_p"] <= gate.alpha,
@@ -427,7 +437,7 @@ def _optimize(
         )
     base_val = arm("base", baseline, "validation", tasks=validation)
     base_reg = arm("base", baseline, "regression", tasks=regression)
-    active_val = base_val
+    active_val, active_reg = base_val, base_reg
     decisions = {}
     try:
         plan = validate_proposal(proposal.text, limits, mode)
@@ -445,7 +455,7 @@ def _optimize(
             decision = decide(base_val, candidate, base_reg, guard, [], gate)
             decisions["harness"] = decision
             if decision["accepted"]:
-                active, active_val = proposed, candidate
+                active, active_val, active_reg = proposed, candidate, guard
                 selected = repo.save(student, active, {}, parent=base_version)
                 stage("harness-validated")
                 repo.activate(selected)
@@ -464,7 +474,7 @@ def _optimize(
                 arm(f"random_{i}", active, "validation", r, validation)
                 for i, r in enumerate(randoms, 1)
             ]
-            decision = decide(active_val, candidate, base_reg, guard, controls, gate)
+            decision = decide(active_val, candidate, active_reg, guard, controls, gate)
             decisions["weights"] = decision
             weights = {"operations": details, "control_seeds": [6741, 98821]}
             if decision["accepted"]:

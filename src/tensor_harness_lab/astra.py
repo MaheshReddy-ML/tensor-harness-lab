@@ -1,5 +1,6 @@
 """Episode-boundary research controller. The only model calls are through trusted adapters."""
 
+import math
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -78,43 +79,68 @@ def parse_report(raw: str, trajectories: list[Record]) -> Record:
     return data
 
 
-def passes(candidate: list[Record], controls: list[list[Record]]) -> bool:
-    """Require paired gains without losing any correct or grounded case."""
+def verified(row: Record) -> bool:
+    """Exact, grounded and all objectively verifiable episode milestones reached."""
+    return bool(
+        row["exact"] and row["grounded"] and row.get("step_accuracy") in (None, 1)
+    )
+
+
+def gate_failures(candidate: list[Record], control: list[Record]) -> list[str]:
+    """Return every failed check so a rejection is actionable without inspecting raw traces."""
     if (
         len(candidate) < GATE["minimum_cases"]
+        or len(candidate) != len(control)
         or len({r["id"] for r in candidate}) != len(candidate)
-        or not controls
         or not any(r["locality"] for r in candidate)
+        or any(
+            (a["id"], a["locality"]) != (b["id"], b["locality"])
+            for a, b in zip(candidate, control)
+        )
     ):
-        return False
-    for control in controls:
-        pairs = list(zip(candidate, control, strict=True))
-        if any(
-            a["id"] != b["id"]
-            or (b["exact"] and not a["exact"])
-            or (b["grounded"] and not a["grounded"])
-            for a, b in pairs
-        ):
-            return False
+        return ["unmatched or insufficient cases"]
+    for row in (*candidate, *control):
         if (
-            sum(a["exact"] and not b["exact"] for a, b in pairs)
-            < GATE["minimum_net_wins"]
+            type(row["total_tokens"]) is not int
+            or row["total_tokens"] < 0
+            or type(row["seconds"]) not in (int, float)
+            or not math.isfinite(row["seconds"])
+            or row["seconds"] < 0
+            or any(
+                type(row.get(key)) is not bool
+                for key in ("exact", "grounded", "completed")
+            )
+            or type(row.get("invalid_calls")) is not int
+            or row["invalid_calls"] < 0
         ):
-            return False
-        if (
-            sum(a["grounded"] and not b["grounded"] for a, b in pairs)
-            < GATE["minimum_net_wins"]
+            return ["invalid measurements"]
+    failures = []
+    for metric in ("exact", "grounded", "verified", "completed"):
+        new = [verified(r) if metric == "verified" else r[metric] for r in candidate]
+        old = [verified(r) if metric == "verified" else r[metric] for r in control]
+        if sum(b and not a for a, b in zip(new, old)) > GATE["max_losses"]:
+            failures.append(f"{metric} losses")
+        if metric != "completed" and sum(new) - sum(old) < GATE["minimum_net_wins"]:
+            failures.append(f"insufficient {metric} gain")
+    if sum(r["invalid_calls"] for r in candidate) > sum(
+        r["invalid_calls"] for r in control
+    ):
+        failures.append("more invalid calls")
+    for metric, limit in (
+        ("total_tokens", "max_token_ratio"),
+        ("seconds", "max_latency_ratio"),
+    ):
+        if sum(r[metric] for r in candidate) > GATE[limit] * sum(
+            r[metric] for r in control
         ):
-            return False
-        for metric, limit in (
-            ("total_tokens", "max_token_ratio"),
-            ("seconds", "max_latency_ratio"),
-        ):
-            if sum(r[metric] for r in candidate) > GATE[limit] * sum(
-                r[metric] for r in control
-            ):
-                return False
-    return True
+            failures.append(f"{metric} limit")
+    return failures
+
+
+def passes(candidate: list[Record], controls: list[list[Record]]) -> bool:
+    return bool(controls) and all(
+        not gate_failures(candidate, control) for control in controls
+    )
 
 
 def _roll(
@@ -148,7 +174,10 @@ def _matrix(student, tasks, patches, policy, baseline=None):
                     policy if mode == "optimized" else Policy(),
                     "react" if mode == "optimized" else mode,
                 )
-    metrics = {key: summarize(rows) for key, rows in arms.items()}
+    metrics = {
+        key: {**summarize(rows), "verified": sum(map(verified, rows))}
+        for key, rows in arms.items()
+    }
     interaction = None
     if "targeted/optimized" in metrics:
         interaction = 100 * (
@@ -187,7 +216,7 @@ def _load(path: Path) -> Record:
 
 def _protocol(student, seed, allowed, mode):
     return {
-        "version": 1,
+        "version": 2,
         "student": student.fingerprint(),
         "seed": seed,
         "allowed": allowed,
@@ -265,9 +294,11 @@ def _experiment(student, dev, protocol, baseline, attempt):
         }
         if split == "validation" and result["tensors"] != attempt["dev"]["tensors"]:
             raise ValueError("Checkpoint integrity failure")
-        if not passes(
-            result["rows"][candidate], [result["rows"][key] for key in sorted(controls)]
-        ):
+        result["checks_failed"] = {
+            key: gate_failures(result["rows"][candidate], result["rows"][key])
+            for key in sorted(controls)
+        }
+        if any(result["checks_failed"].values()):
             attempt["reason"] = split + " rejected"
             return
     attempt["reason"] = "accepted"
@@ -406,7 +437,15 @@ def evaluate_frozen(student: Student, directory: Path) -> Record:
         state = _load(directory / "state.json")
         config = state["protocol"]
         seed = config["seed"]
-        if config != _protocol(student, seed, config["allowed"], config["mode"]):
+        expected = _protocol(student, seed, config["allowed"], config["mode"])
+        # Historical campaigns can be read without regenerating or rescoring their test set.
+        if (
+            config.get("version") == 1
+            and (directory / "test.json").exists()
+            and (directory / "freeze.json").exists()
+        ):
+            expected["version"] = 1
+        if config != expected:
             raise ValueError("Frozen protocol mismatch")
         freeze = directory / "freeze.json"
         output = directory / "test.json"
@@ -431,5 +470,10 @@ def evaluate_frozen(student: Student, directory: Path) -> Record:
             "selected": manifest["selected"],
             **_matrix(student, suite("test", seed), patches, policy),
         }
+        # Report test concerns separately. Never choose a replacement using held-out labels.
+        if result["selected"] != BASE:
+            result["review"] = gate_failures(
+                result["rows"][result["selected"]], result["rows"][BASE]
+            )
         _save(output, result)
         return result

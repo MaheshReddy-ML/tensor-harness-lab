@@ -29,6 +29,11 @@ _CHECKS = {
     "random_controls": "Matched random controls",
     "input_cost": "Input token limit",
 }
+_RETENTION = {
+    "validation_retained": "Previously correct validation answers retained",
+    "grounding_retained": "Grounded answers retained",
+    "schema_retained": "Valid responses retained",
+}
 
 
 def _object(value: object, label: str) -> dict:
@@ -127,7 +132,11 @@ def _decision(value: object) -> dict:
         raise ValueError("Invalid matched-control comparisons")
     return {
         "accepted": accepted,
-        "checks": {name: _boolean(checks.get(name), "gate check") for name in _CHECKS},
+        "checks": {
+            name: _boolean(checks.get(name), "gate check")
+            for name in (*_CHECKS, *_RETENTION)
+            if name in _CHECKS or name in checks
+        },
         "effect": _contrast(data.get("effect")),
         "regression": _contrast(regression) if regression is not None else None,
         "controls": [_contrast(control) for control in controls],
@@ -244,7 +253,9 @@ def render_markdown(summary: dict) -> str:
             lines.append("Rejected before paired evaluation.")
             continue
         for check, passed in decision["checks"].items():
-            lines.append(f"- {_CHECKS[check]} {'passed' if passed else 'failed'}")
+            lines.append(
+                f"- {(_CHECKS | _RETENTION)[check]} {'passed' if passed else 'failed'}"
+            )
         lines.extend(
             (
                 "",
