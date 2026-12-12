@@ -263,10 +263,26 @@ def main():
     doctor = subs.add_parser(
         "doctor", help="check the installation, rollback and optional local inference"
     )
-    doctor.add_argument(
+    model_checks = doctor.add_mutually_exclusive_group()
+    model_checks.add_argument(
         "--model",
         type=Path,
         help="load a local MLX snapshot and generate up to eight tokens",
+    )
+    model_checks.add_argument(
+        "--inspect-model",
+        type=Path,
+        help="inspect local snapshot metadata without loading MLX",
+    )
+    doctor.add_argument(
+        "--checkpoints",
+        type=Path,
+        help="verify active overlay against --inspect-model by hashing the snapshot",
+    )
+    doctor.add_argument(
+        "--thinking",
+        action="store_true",
+        help="compare --checkpoints with thinking enabled",
     )
     doctor.add_argument(
         "--json", action="store_true", help="print machine-readable diagnostics"
@@ -344,6 +360,11 @@ def main():
     bench.add_argument("--exclude", type=Path, nargs="+")
     bench.add_argument("--out", type=Path, required=True)
     commands["answer"].add_argument("question")
+    commands["answer"].add_argument(
+        "--check-citations",
+        action="store_true",
+        help="require JSON and nonempty citations to visible IDs, exit 1 on rejection",
+    )
     commands["answer"].add_argument("--documents", type=Path, required=True)
     for name in ("rollback", "inspect", "export"):
         commands[name].add_argument("--version")
@@ -356,7 +377,13 @@ def main():
         from .doctor import check, render
 
         try:
-            result = check(installed_version, args.model)
+            result = check(
+                installed_version,
+                args.model,
+                inspect_model=args.inspect_model,
+                checkpoints=args.checkpoints,
+                thinking=args.thinking,
+            )
         except KeyboardInterrupt:
             parser.exit(130, "thlab: local check interrupted.\n")
         print(json.dumps(result) if args.json else render(result))
@@ -464,13 +491,24 @@ def main():
                             args.question,
                             documents,
                         )
-                progress.complete("Answer ready")
                 result = {
                     "raw": redact(raw),
                     "visible": visible,
                     "decisions": decisions,
                     "telemetry": telemetry,
                 }
+                if args.check_citations:
+                    from .harness import check_citations
+
+                    reason = check_citations(raw, visible)
+                    result.update(
+                        citation_ids_valid=reason == "visible_ids", reason=reason
+                    )
+                    if reason != "visible_ids":
+                        progress.complete("Answer rejected")
+                        print(json.dumps(result, indent=2))
+                        raise SystemExit(1)
+                progress.complete("Answer ready")
     except KeyboardInterrupt:
         parser.exit(130, "thlab: interrupted. Completed stages can be resumed.\n")
     except ImportError as exc:

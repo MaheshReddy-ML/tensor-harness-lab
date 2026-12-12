@@ -87,6 +87,28 @@ def parse_object(raw: str) -> dict | None:
     return value if isinstance(value, dict) else None
 
 
+def check_citations(raw: str, visible: tuple[str, ...]) -> str:
+    """Check strict JSON and visible source IDs, without judging factual support."""
+    if not isinstance(raw, str) or len(raw) > 32768:
+        return "malformed_response"
+    try:
+        obj = strict_json(raw)
+    except ValueError:
+        return "malformed_response"
+    if (
+        not isinstance(obj, dict)
+        or type(obj.get("answer")) not in (str, int)
+        or not str(obj["answer"]).strip()
+    ):
+        return "missing_answer"
+    refs = obj.get("citations")
+    if not isinstance(refs, list) or not refs:
+        return "missing_citations"
+    if any(not isinstance(ref, str) or not ref.strip() for ref in refs):
+        return "invalid_citation"
+    return "visible_ids" if set(refs) <= set(visible) else "unknown_citation"
+
+
 def json_object(raw):
     return parse_object(raw) or {}
 
