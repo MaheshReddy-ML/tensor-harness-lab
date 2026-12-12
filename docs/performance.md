@@ -40,3 +40,19 @@ PYTHONPATH="$(echo tensor_harness_lab-*-py3-none-any.whl)" python -S -c 'from te
 ```
 
 This path supports text context management with a caller-supplied adapter. Install the normal wheel to use the CLI, tensor methods or optimization. The test suite exercises a complete text response with site packages disabled.
+
+## Integrated 1.3.0 candidate
+
+Repeating the same five-process comparison after integrating the new commands gave the following results. The wheel was 105,870 bytes and installed package files totaled 321,602 bytes according to RECORD. NumPy remained the only direct core dependency. All three report digests and the resumed checkpoint matched 1.2.1.
+
+| Workload | Median ms | Range ms |
+|---|---:|---:|
+| Import SDK | 31.3 | 30.9–40.1 |
+| Context policy | 31.2 | 30.5–31.5 |
+| CLI help | 47.5 | 46.9–456.2 |
+| Metadata dry run | 47.9 | 47.4–49.3 |
+| Starter pack validation | 49.9 | 48.7–52.6 |
+| Joint demo | 132.8 | 132.7–865.1 |
+| Completed report | 49.1 | 48.3–55.2 |
+
+Pack validation used five separate `thlab pack validate cases.json` processes after creating the starter in a fresh pip environment. The first demo and help invocation still showed substantial startup variation. These figures describe a local run with warm filesystem caches and do not predict other machines.
