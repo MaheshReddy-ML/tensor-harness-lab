@@ -10,7 +10,7 @@ from pathlib import Path
 from . import repair
 from .astra import _load
 from .backend import MLXStudent
-from .storage import redact
+from .storage import read_regular_json, redact
 from .teacher import FileTeacher
 from .terminal import TerminalProgress
 
@@ -237,8 +237,34 @@ def execute(parser, args, argv, *, worker=False):
             and not (args.directory / "protocol.json").is_file()
         ):
             parser.error("Start with thlab repair lock MODEL RUN")
+        if args.stage in ("diagnose", "nominate"):
+            repair.development_boundary(args.case, args.step)
+        if args.stage in ("observe", "diagnose", "nominate") and any(
+            (args.directory / f"{name}.json").exists()
+            for name in ("candidate", "selection", "seal", "source")
+        ):
+            parser.error("Study sealed. Use thlab repair status RUN.")
+        if args.stage == "lock":
+            if len(args.tensor) > 4 or len(args.tensor) != len(set(args.tensor)):
+                parser.error("Choose up to four distinct projection tensors.")
+            repair.validate_permissions(dict.fromkeys(args.tensor), [])
+        if args.stage == "transfer" and not (args.source / "candidate.json").is_file():
+            parser.error(
+                "Seal a source proposal with thlab repair screen MODEL RUN first."
+            )
+        if (
+            args.stage in ("screen", "evaluate")
+            and not (args.directory / "ledger.json").is_file()
+        ):
+            parser.error("Run thlab repair nominate before screening or evaluation.")
+        if args.stage == "freeze" and not (args.directory / "selection.json").is_file():
+            parser.error("Run thlab repair evaluate before freezing.")
         if args.stage == "nominate" and not args.report.is_file():
             parser.error("Supply a teacher proposal with --report FILE.json")
+        if args.stage == "nominate" and not isinstance(
+            read_regular_json(args.report, 8192), dict
+        ):
+            parser.error("Expected a JSON object in the teacher report.")
         if worker:
             result = _run(args)
             if sys.stderr.isatty():

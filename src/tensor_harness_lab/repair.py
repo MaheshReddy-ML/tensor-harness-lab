@@ -83,7 +83,9 @@ def _check(student, directory):
     if data["version"] == 1 and (directory / "final.json").is_file():
         expected["version"] = 1
     if data != expected:
-        raise ValueError("Checkpoint, runtime or dataset differs from lock")
+        raise ValueError(
+            "Checkpoint, runtime, dataset or protocol differs from lock. Use a new study directory."
+        )
     return data
 
 
@@ -241,12 +243,22 @@ def observe(
         return rows
 
 
+def development_boundary(case: str, index: int) -> int:
+    target = next((i for i, t in enumerate(tasks("dev")) if t.id == case), None)
+    if target is None or type(index) is not int or not 0 <= index < ADAPTIVE.max_steps:
+        raise ValueError(
+            "Unknown development boundary. Choose a case and zero-based step from failures.json."
+        )
+    return target
+
+
 def diagnose(
     student: Student, directory: Path, case: str, index: int, progress: Progress = None
 ) -> Record:
     """Return a development-only diagnostic packet for a manual or SDK teacher."""
     from .counterfactual import probe, replays
 
+    target = development_boundary(case, index)
     with run_lock(directory):
         protocol = _check(student, directory)
         if any(
@@ -258,12 +270,7 @@ def diagnose(
             student, directory, protocol, "dev", ADAPTIVE, "B", {}, progress=progress
         )
         dev = tasks("dev")
-        target = next((i for i, t in enumerate(dev) if t.id == case), None)
-        if (
-            target is None
-            or type(index) is not int
-            or not 0 <= index < len(rows[target]["steps"])
-        ):
+        if index >= len(rows[target]["steps"]):
             raise ValueError("Unknown development boundary")
         path = directory / f"diagnostic-{target}-{index}.json"
         task, row = dev[target], rows[target]
