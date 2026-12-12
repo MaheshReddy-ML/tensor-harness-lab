@@ -1,0 +1,6 @@
+{
+ "case":"dev-math-42","step":0,"cause":"tool",
+ "hypotheses":["Unconditional lookup examples prime invalid calls with empty key lists.","The model cannot transition from observations to a final answer."],
+ "experiment":"Hide unavailable lookups and cue a final answer on repetition. Compare against the unchanged action menu with equal budgets.",
+ "confidence":0.55,"harness":{"adaptive":true},"edits":[]
+}
