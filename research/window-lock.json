@@ -1,0 +1,9 @@
+{
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "hashes": {
+    "study.py": "5b8af1166e331f45965310a2ac4b72d0eec8292d35dbcf2760f109e67a4f6b16",
+    "inputs.json": "94acab74735443a05f0323cb28e5e16330ed711c0002e2d45da9ec743043428b",
+    "src/tensor_harness_lab/harness.py": "e46610224687d53f18d93415401d27f1bc927712837e8d77aa753f02e2180ef2",
+    "src/tensor_harness_lab/backend.py": "d9c4811d7634442eefea0660c4c06758b2b48807bbc58ac8d70f3da43c0ef2a5"
+  }
+}

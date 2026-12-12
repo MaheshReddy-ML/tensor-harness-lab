@@ -1,0 +1,348 @@
+{
+  "development": {
+    "n": 8,
+    "arms": {
+      "prefix": {
+        "exact": 1,
+        "verified": 0,
+        "exposed": 2,
+        "invalid": 8,
+        "tokens": 2927,
+        "seconds": 16.571,
+        "peak": 3.138,
+        "reasons": {
+          "malformed_response": 8
+        }
+      },
+      "suffix": {
+        "exact": 0,
+        "verified": 0,
+        "exposed": 2,
+        "invalid": 8,
+        "tokens": 2974,
+        "seconds": 17.0866,
+        "peak": 3.138,
+        "reasons": {
+          "malformed_response": 8
+        }
+      },
+      "window": {
+        "exact": 2,
+        "verified": 0,
+        "exposed": 8,
+        "invalid": 8,
+        "tokens": 2957,
+        "seconds": 16.7327,
+        "peak": 3.138,
+        "reasons": {
+          "malformed_response": 8
+        }
+      },
+      "instruction": {
+        "exact": 0,
+        "verified": 0,
+        "exposed": 8,
+        "invalid": 8,
+        "tokens": 2441,
+        "seconds": 2.3065,
+        "peak": 3.143,
+        "reasons": {
+          "malformed_response": 8
+        }
+      }
+    },
+    "paired": {
+      "prefix to window": {
+        "exact": {
+          "retained": 1,
+          "lost": 0,
+          "gained": 1
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      },
+      "suffix to window": {
+        "exact": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 2
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      },
+      "window to instruction": {
+        "exact": {
+          "retained": 0,
+          "lost": 2,
+          "gained": 0
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      }
+    }
+  },
+  "confirmation": {
+    "n": 32,
+    "arms": {
+      "prefix": {
+        "exact": 6,
+        "verified": 0,
+        "exposed": 8,
+        "invalid": 32,
+        "tokens": 11667,
+        "seconds": 62.6773,
+        "peak": 3.138,
+        "reasons": {
+          "malformed_response": 27,
+          "missing_citations": 3,
+          "invalid_citation": 2
+        }
+      },
+      "suffix": {
+        "exact": 1,
+        "verified": 0,
+        "exposed": 8,
+        "invalid": 32,
+        "tokens": 11803,
+        "seconds": 66.0606,
+        "peak": 3.138,
+        "reasons": {
+          "malformed_response": 29,
+          "missing_citations": 2,
+          "invalid_citation": 1
+        }
+      },
+      "window": {
+        "exact": 9,
+        "verified": 0,
+        "exposed": 29,
+        "invalid": 32,
+        "tokens": 11745,
+        "seconds": 64.8426,
+        "peak": 3.139,
+        "reasons": {
+          "malformed_response": 29,
+          "missing_citations": 2,
+          "invalid_citation": 1
+        }
+      },
+      "instruction": {
+        "exact": 0,
+        "verified": 0,
+        "exposed": 29,
+        "invalid": 32,
+        "tokens": 9763,
+        "seconds": 9.4835,
+        "peak": 3.143,
+        "reasons": {
+          "malformed_response": 32
+        }
+      }
+    },
+    "paired": {
+      "prefix to window": {
+        "exact": {
+          "retained": 6,
+          "lost": 0,
+          "gained": 3
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      },
+      "suffix to window": {
+        "exact": {
+          "retained": 1,
+          "lost": 0,
+          "gained": 8
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      },
+      "window to instruction": {
+        "exact": {
+          "retained": 0,
+          "lost": 9,
+          "gained": 0
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      }
+    }
+  },
+  "regression": {
+    "n": 12,
+    "arms": {
+      "prefix": {
+        "exact": 2,
+        "verified": 0,
+        "exposed": 12,
+        "invalid": 12,
+        "tokens": 1703,
+        "seconds": 19.3925,
+        "peak": 2.958,
+        "reasons": {
+          "malformed_response": 12
+        }
+      },
+      "suffix": {
+        "exact": 2,
+        "verified": 0,
+        "exposed": 12,
+        "invalid": 12,
+        "tokens": 1703,
+        "seconds": 19.3242,
+        "peak": 2.958,
+        "reasons": {
+          "malformed_response": 12
+        }
+      },
+      "window": {
+        "exact": 2,
+        "verified": 0,
+        "exposed": 12,
+        "invalid": 12,
+        "tokens": 1703,
+        "seconds": 19.1757,
+        "peak": 2.958,
+        "reasons": {
+          "malformed_response": 12
+        }
+      },
+      "instruction": {
+        "exact": 0,
+        "verified": 0,
+        "exposed": 12,
+        "invalid": 11,
+        "tokens": 1148,
+        "seconds": 3.3201,
+        "peak": 2.962,
+        "reasons": {
+          "malformed_response": 11,
+          "wrong_answer": 1
+        }
+      }
+    },
+    "paired": {
+      "prefix to window": {
+        "exact": {
+          "retained": 2,
+          "lost": 0,
+          "gained": 0
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      },
+      "suffix to window": {
+        "exact": {
+          "retained": 2,
+          "lost": 0,
+          "gained": 0
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      },
+      "window to instruction": {
+        "exact": {
+          "retained": 0,
+          "lost": 2,
+          "gained": 0
+        },
+        "verified": {
+          "retained": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "family_deltas": [
+          0,
+          0,
+          0
+        ],
+        "sign_p": 1.0
+      }
+    }
+  }
+}

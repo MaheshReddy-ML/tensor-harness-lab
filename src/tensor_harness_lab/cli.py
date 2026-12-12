@@ -21,7 +21,7 @@ from .benchmark import (
     verify_splits,
 )
 from .checkpoint import Checkpoints
-from .harness import Harness, answer, validate_context_input
+from .harness import EvidenceLabel, Harness, answer_with_context, validate_context_input
 from .optimize import MODES, Gate, candidate_harness, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
 from .teacher import FileTeacher, LocalTeacher, Teacher
@@ -370,7 +370,14 @@ def main():
     bench.add_argument("--exclude", type=Path, nargs="+")
     bench.add_argument("--out", type=Path, required=True)
     commands["answer"].add_argument("question")
-    commands["answer"].add_argument(
+    checks = commands["answer"].add_mutually_exclusive_group()
+    checks.add_argument(
+        "--evidence",
+        type=Path,
+        metavar="LABEL.json",
+        help="check the answer and retained excerpts against a local evidence label",
+    )
+    checks.add_argument(
         "--check-citations",
         action="store_true",
         help="require JSON and nonempty citations to visible IDs, exit 1 on rejection",
@@ -502,6 +509,16 @@ def main():
             else:
                 documents = read_json(args.documents, 8 * 1024 * 1024)
                 validate_context_input(args.question, documents)
+                label = None
+                if args.evidence is not None:
+                    spec = read_json(args.evidence, 8 * 1024 * 1024)
+                    if not isinstance(spec, dict) or spec.keys() != {
+                        "answer",
+                        "support",
+                    }:
+                        raise ValueError("Expected evidence fields answer and support")
+                    label = EvidenceLabel(**spec)
+                    label.validate(documents)
                 with progress.activity("Student inference") as stage:
                     if stage is not None:
                         stage("loading-student")
@@ -509,7 +526,7 @@ def main():
                     with repo.use(student) as harness:
                         if stage is not None:
                             stage("answering")
-                        raw, visible, decisions, telemetry = answer(
+                        raw, context, decisions, telemetry = answer_with_context(
                             student,
                             harness,
                             args.question,
@@ -517,18 +534,22 @@ def main():
                         )
                 result = {
                     "raw": redact(raw),
-                    "visible": visible,
+                    "visible": tuple(context),
                     "decisions": decisions,
                     "telemetry": telemetry,
                 }
-                if args.check_citations:
+                if args.check_citations or label is not None:
                     from .harness import check_citations
 
-                    reason = check_citations(raw, visible)
-                    result.update(
-                        citation_ids_valid=reason == "visible_ids", reason=reason
-                    )
-                    if reason != "visible_ids":
+                    if label is not None:
+                        reason = label.check(raw, context)
+                        passed = reason == "matched_evidence"
+                        result.update(evidence_matched=passed, reason=reason)
+                    else:
+                        reason = check_citations(raw, tuple(context))
+                        passed = reason == "visible_ids"
+                        result.update(citation_ids_valid=passed, reason=reason)
+                    if not passed:
                         progress.complete("Answer rejected")
                         print(json.dumps(result, indent=2))
                         raise SystemExit(1)
