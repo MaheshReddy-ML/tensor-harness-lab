@@ -1,0 +1,38 @@
+{
+  "model": "005264191911bc1b5c06fdba29d5297f3a3cc9823aa5169b7b0c645980981868",
+  "cases": "648b37383b4be33bf3d5564c33099d1bf49d6e7051e5740d1ee93c7f38f866e5",
+  "runner": "f87a5e652301634b31c431c4b1de2eba8d220d22f91e16bb334f69a0cfa72f47",
+  "arms": {
+    "B": {
+      "adaptive": true,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": false,
+      "strict": true,
+      "max_steps": 8
+    },
+    "F": {
+      "adaptive": true,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": false,
+      "strict": true,
+      "max_steps": 8,
+      "schema": false,
+      "normalize": false,
+      "feedback": false,
+      "preconditions": false,
+      "retry_limit": 8,
+      "finish_feedback": true
+    }
+  },
+  "steps": 8,
+  "per_step": 128,
+  "total": 8192,
+  "memory_mib": 8192,
+  "teacher_calls": 0
+}
