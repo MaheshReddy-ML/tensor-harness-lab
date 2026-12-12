@@ -1,6 +1,7 @@
 """Read-only, shareable views of completed optimization runs."""
 
 import re
+import shlex
 from pathlib import Path
 from sys import float_info, maxsize
 
@@ -28,6 +29,11 @@ _CHECKS = {
     "regressions": "Regression limit",
     "random_controls": "Matched random controls",
     "input_cost": "Input token limit",
+}
+_RETENTION = {
+    "validation_retained": "Previously correct validation answers retained",
+    "grounding_retained": "Grounded answers retained",
+    "schema_retained": "Valid responses retained",
 }
 
 
@@ -127,7 +133,11 @@ def _decision(value: object) -> dict:
         raise ValueError("Invalid matched-control comparisons")
     return {
         "accepted": accepted,
-        "checks": {name: _boolean(checks.get(name), "gate check") for name in _CHECKS},
+        "checks": {
+            name: _boolean(checks.get(name), "gate check")
+            for name in (*_CHECKS, *_RETENTION)
+            if name in _CHECKS or name in checks
+        },
         "effect": _contrast(data.get("effect")),
         "regression": _contrast(regression) if regression is not None else None,
         "controls": [_contrast(control) for control in controls],
@@ -244,7 +254,9 @@ def render_markdown(summary: dict) -> str:
             lines.append("Rejected before paired evaluation.")
             continue
         for check, passed in decision["checks"].items():
-            lines.append(f"- {_CHECKS[check]} {'passed' if passed else 'failed'}")
+            lines.append(
+                f"- {(_CHECKS | _RETENTION)[check]} {'passed' if passed else 'failed'}"
+            )
         lines.extend(
             (
                 "",
@@ -290,3 +302,32 @@ def render_markdown(summary: dict) -> str:
     else:
         lines.append("No evaluation arms recorded.")
     return "\n".join(lines) + "\n"
+
+
+def render_decisions(report: dict, directory: Path) -> str:
+    """Compact, allowlisted terminal view of a completed optimization."""
+    lines = ["Tensor Harness Lab  /  Validation", ""]
+    labels = _CHECKS | _RETENTION
+    for key, title in _DECISIONS.items():
+        if key not in report["decisions"]:
+            continue
+        decision = _decision(report["decisions"][key])
+        outcome = "accepted" if decision["accepted"] else "rejected"
+        effect = decision.get("effect")
+        lines.append(f"{title} {outcome}")
+        if effect:
+            lines.append(
+                f"  {effect['delta_pp']:+.2f} pp   {effect['wins']} wins   {effect['losses']} losses"
+            )
+            for check, passed in decision["checks"].items():
+                if not passed:
+                    lines.append("  Failed  " + labels[check])
+        else:
+            lines.append("  Proposal rejected before evaluation")
+    selected = _sha256(report["active"], "selected checkpoint")
+    lines.extend(["", f"Selected checkpoint  {selected[:12]}"])
+    if str(directory).isprintable():
+        lines.append(
+            f"Full report  thlab report {shlex.quote(str(directory))} --format markdown"
+        )
+    return "\n".join(lines)

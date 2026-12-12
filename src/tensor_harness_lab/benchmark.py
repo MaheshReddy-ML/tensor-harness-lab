@@ -85,16 +85,20 @@ def verify_splits(*splits):
 
 def norm(value):
     text = str(value).strip().casefold()
-    if re.fullmatch(r"[+−-]?(?:\d+(?:\.\d+)?|\.\d+)", text):
+    if any(ch.isdecimal() for ch in text):
+        # Keep punctuation in numeric expressions, units and identifiers.
+        # Removing it can turn a negative into a positive or change an exponent.
         number = text.replace("−", "-")
         if not number.isascii():
             number = "".join(
                 str(decimal(ch)) if ch.isdecimal() else ch for ch in number
             )
-        if "." in number:
+        if re.fullmatch(r"[+-]?[0-9]+", number):
+            digits = number.lstrip("+-").lstrip("0")
+            return ("-" if number.startswith("-") else "") + digits if digits else "0"
+        if re.fullmatch(r"[+-]?[0-9]*\.[0-9]+", number):
             return number.removeprefix("+")
-        digits = number.lstrip("+-").lstrip("0")
-        return ("-" if number.startswith("-") else "") + digits if digits else "0"
+        return " ".join(number.split())
     return " ".join(re.findall(r"\w+", text))
 
 

@@ -32,18 +32,14 @@ def smoke(artifact: Path) -> None:
         )
         env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
         entrypoint = environment / "bin" / "thlab"
-        subprocess.run(
-            [
-                environment / "bin" / "python",
-                "-m",
-                "tensor_harness_lab.campaign",
-                "--help",
-            ],
-            cwd=root,
-            env=env,
-            check=True,
-            capture_output=True,
-        )
+        for command in ("campaign", "repair"):
+            subprocess.run(
+                [entrypoint, command, "status", "--help"],
+                cwd=root,
+                env=env,
+                check=True,
+                capture_output=True,
+            )
         store = root / "joint" / "checkpoints"
 
         def cli(*args: str | Path) -> dict:

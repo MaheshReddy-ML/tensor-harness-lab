@@ -45,7 +45,7 @@ The tensor runtime is a closed declarative interpreter. Program inputs have no P
 
 ## Promotion and statistics
 
-The default gate requires at least 32 validation cases, at least +1 absolute accuracy point, two-sided exact paired McNemar `p <= 0.05`, and no lost previously correct unrelated regression cases. For WSP it also requires strict net wins against both matched random controls. Controls are matched before native rounding. Runtime reports give actual stored change counts and native perturbation norms when the backend exposes them. These are operational promotion checks, not a confirmatory multiplicity procedure.
+The default gate requires at least 32 validation cases, at least +1 absolute accuracy point, two-sided exact paired McNemar `p <= 0.05`, and no lost previously correct unrelated regression cases. Validation must retain previously correct answers. Both validation and unrelated cases must retain grounded answers and schema validity. A weight edit is measured against the active checkpoint after any accepted policy. For WSP the gate also requires strict net wins against both matched random controls. Controls are matched before native rounding. Runtime reports give actual stored change counts and native perturbation norms when the backend exposes them. These are operational promotion checks, not a confirmatory multiplicity procedure.
 
 - Harness-only compares the candidate with the original harness and weights.
 - WSP-only holds the baseline harness fixed and compares original, target and two controls.
@@ -56,6 +56,38 @@ All compared arms use the same case list, model and generation budgets. When stu
 ## Checkpoints and rollback
 
 A checkpoint directory records the base fingerprint, harness settings, parent, and hashes for each changed tensor. The stored overlays hold the native-rounded values as portable float32 arrays. The same base and numerical settings are required when loading. Model files remain in the caller's immutable local snapshot. Checksum validation guards against accidental corruption and mismatch. It is not a digital signature for third-party checkpoints. The `CURRENT` pointer changes atomically after a successful write. SDK inference temporarily applies verified overlays and restores the resident model on exit. Direct source checkpoints are preserved, and the release includes no fine-tuned or edited model weights.
+
+## Repair studies
+
+```mermaid
+flowchart TD
+    R[Student reasons] --> A[Validate action and arguments]
+    A --> O[Observe lookup, calculation or rejection]
+    O --> U[Update bounded context]
+    U --> R
+    U -->|Development failure| L[Find earliest observable divergence]
+    L --> P[Counterfactual replay and optional activation probes]
+    P --> T[Teacher compares hypotheses]
+    M[Experiment ledger] --> T
+    T --> W[Targeted rank-one edit and random controls]
+    T --> H[Harness repair]
+    T --> J[Joint trial]
+    T -->|Abstain| B[Keep accepted adaptive policy]
+    W --> X[Isolated boundary replay and rollback]
+    H --> X
+    J --> X
+    X --> M
+    X --> S[Seal proposal and screen without teacher]
+    S --> V[Paired development, validation and regression]
+    V --> F[Lock selection and run fresh teacher-free test]
+    F -->|Gate failure| B
+    F -->|Pass| D[Independent student]
+    B --> D
+```
+
+The [repair workflow](repair.md) reuses the ReAct loop, deterministic tool environment, sparse edit compiler and teacher adapters. The teacher is a file or trusted SDK provider. Development replay reconstructs a prefix at a completed step boundary. The original rollout can finish before that reconstruction. No external action is repeated. MLX uses fresh generation state and temporary hooks. The rank-one program uses the output contrast between two development prompts and up to four permitted input features. Two doses and two same-column random seeds test sensitivity. Native digests verify patch application and restoration.
+
+The teacher never participates in comparison arms or fresh inference. Only the development branch of this diagram can request a proposal. Each patch is reapplied transiently from the measured program under the pinned base fingerprint. The active checkpoint in the separate optimization API is unaffected. A single-position activation replacement is a local diagnostic. Automatic attribution of hidden reasoning mechanisms and unconstrained online weight editing remain outside this workflow.
 
 ## Limitations
 

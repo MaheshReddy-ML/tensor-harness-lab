@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+- Add the experimental `thlab repair` workflow with step replay, conditional action probes, reversible edits, matched controls, sealed decisions and read-only status.
+- Separate assisted evidence from teacher-free comparisons on 108 synthetic cases. The initial weight and hybrid screens failed to improve verified success. No model update ships.
+
+- Preserve correct validation cases, grounding and response validity. Compare joint edits with the active harness. Fix false numeric matches and isolate older scores.
+- Require verified ReAct milestones and guard completions and invalid calls. Show held-out trade-offs separately.
+- Add `thlab campaign`, read-only campaign status, per-episode progress, actionable errors and compact `demo` and `run` output.
+
 ## 1.1.0
 
 - Add experimental ReAct campaigns with a manual or SDK teacher, bounded tools, development-only diagnosis, sparse WSP controls and independent student replay.

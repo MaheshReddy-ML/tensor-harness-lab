@@ -34,6 +34,12 @@ The small fixture exercises scoring and intentionally falls short of the default
 
 `run --timeout SECONDS` supervises a local process. A deadline exits with code 124. Keyboard interruption exits with code 130. `run.json` records the most recent stage. Resume reuses completed arm ledgers and a valid saved proposal. An interrupted arm restarts in full. Use a fresh directory after changing configuration or repairing corruption. A completed resume returns the saved report. An explicit rollback remains in effect.
 
+## Read decisions in the terminal
+
+Use `thlab demo --out ./trial --weak-edit --format text` to see which checkpoint survived and why. The same option works for `run` after evaluation. Both keep JSON as the default for scripts. View [campaign comparisons](astra.md#read-a-campaign-without-loading-a-model) with `thlab campaign status RUN`.
+
+The optimizer now guards correct validation cases and preserves grounded answers and valid response schemas on validation and regression splits. In joint mode a weight edit must preserve the accepted harness's unrelated gains. Numeric grading preserves punctuation in answers containing digits, including units, fractions and exponents. Start a fresh run directory when upgrading from 1.1.0. Older completed reports remain readable with `thlab report`, while earlier evaluation caches cannot be resumed under the new scoring rules.
+
 ## Share a completed run
 
 ```sh

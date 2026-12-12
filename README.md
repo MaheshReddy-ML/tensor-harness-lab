@@ -24,6 +24,10 @@ Tensor Harness Lab compares context policies and experimental weight edits for s
 
 **Experimental ReAct campaigns.** [Run a bounded teacher-guided trial](docs/astra.md), compare a policy and a sparse edit against matched controls, then evaluate the frozen student independently. The synthetic suite is separate from the published study.
 
+Run `thlab` for a command guide. Use `thlab campaign status RUN` to see which changes improved answers, which checks failed and what they cost. This view runs without model weights.
+
+**Reasoning and action repair.** [Replay a failed action](docs/repair.md), test targeted weight and harness changes against matched controls, and check the independent student. Start with `thlab repair --help`.
+
 ## Quick start
 
 Try the deterministic workflow with Python 3.11 or newer. This checkout includes `thlab report` and the experimental campaign module. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
@@ -35,12 +39,12 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install .
 run_dir="$(mktemp -d)/trial"
-thlab demo --mode joint --weak-edit --out "$run_dir"
+thlab demo --mode joint --weak-edit --out "$run_dir" --format text
 thlab inspect --checkpoints "$run_dir/checkpoints"
 thlab report "$run_dir" --format markdown
 ```
 
-The fixture accepts the harness and rejects the weak tensor edit. The run records both decisions. Interactive terminals show live stages and a decision summary on stderr. Add `--no-animation` to turn them off or set `NO_COLOR=1` to keep the motion without color. Stdout remains JSON. To try a cached model, install the Apple Silicon extra with `python -m pip install '.[mlx]'` and follow the [local model example](docs/guide.md#local-mlx-example).
+The fixture accepts the harness and rejects the weak tensor edit. The run records both decisions. Interactive terminals show live stages on stderr. The example prints a compact decision summary on stdout. Add `--no-animation` to turn them off or set `NO_COLOR=1` to keep the motion without color. Omit `--format text` for JSON output. To try a cached model, install the Apple Silicon extra with `python -m pip install '.[mlx]'` and follow the [local model example](docs/guide.md#local-mlx-example).
 
 | Mode | What is compared |
 | --- | --- |
@@ -54,13 +58,17 @@ Use `thlab export` to copy an accepted overlay to a fresh directory. Deploy it w
 
 ```mermaid
 flowchart LR
-    T[Development teacher] --> P[Bounded proposal]
+    R[Failed development action] --> C[Counterfactual replay]
+    C --> T[Development teacher]
+    T --> P[Bounded weight or harness proposal]
     P --> E[Paired validation and regression checks]
     E -->|Pass| A[Verified overlay]
     E -->|Fail| O[Prior checkpoint]
     A --> S[Independent student inference]
     O --> S
 ```
+
+[Explore the ReAct loop, rollback and independent test](docs/architecture.md#repair-studies)
 
 ## Measured results
 

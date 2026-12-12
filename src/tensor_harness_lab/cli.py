@@ -244,7 +244,14 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="thlab")
+    from . import campaign, repair_cli
+
+    parser = argparse.ArgumentParser(
+        prog="thlab",
+        description="Tensor Harness Lab  /  Compare student behavior and keep verified improvements.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="Try a local example without a model download\n  thlab demo --out ./trial --weak-edit --format text\n  thlab report ./trial --format markdown\n\nExplore teacher-guided research\n  thlab campaign --help",
+    )
     try:
         installed_version = package_version("tensor-harness-lab")
     except PackageNotFoundError:
@@ -256,18 +263,29 @@ def main():
         "--no-animation", action="store_true", help="disable animated terminal progress"
     )
     subs = parser.add_subparsers(dest="command", required=True)
-    commands = {
-        name: subs.add_parser(name)
-        for name in (
-            "run",
-            "demo",
-            "benchmark",
-            "answer",
-            "rollback",
-            "inspect",
-            "export",
-        )
+    descriptions = {
+        "demo": "try a synthetic optimization without downloading weights",
+        "run": "evaluate a teacher proposal from a configuration file",
+        "benchmark": "compare two checkpoints on the same cases",
+        "answer": "ask the active student using local documents",
+        "inspect": "show checkpoint details and lineage",
+        "rollback": "restore a previously saved checkpoint",
+        "export": "copy a verified checkpoint to a new directory",
     }
+    commands = {
+        name: subs.add_parser(name, help=text, description=text)
+        for name, text in descriptions.items()
+    }
+    repair_cli.configure(
+        subs.add_parser(
+            "repair", help="diagnose failures and test weight and harness repairs"
+        )
+    )
+    campaign.configure(
+        subs.add_parser(
+            "campaign", help="inspect, test and freeze a ReAct intervention"
+        )
+    )
     report = subs.add_parser("report", help="summarize a completed run for sharing")
     report.add_argument("run_directory", type=Path)
     report.add_argument("--format", choices=("json", "markdown"), default="json")
@@ -277,6 +295,13 @@ def main():
             action="store_true",
             default=argparse.SUPPRESS,
             help="disable animated terminal progress",
+        )
+    for name in ("demo", "run"):
+        commands[name].add_argument(
+            "--format",
+            choices=("json", "text"),
+            default="json",
+            help="choose compact terminal text or JSON (default)",
         )
     config = commands["run"]
     config.add_argument("config", type=Path)
@@ -289,7 +314,11 @@ def main():
     demo = commands["demo"]
     demo.add_argument("--out", type=Path, required=True)
     demo.add_argument("--mode", choices=MODES, default="joint")
-    demo.add_argument("--weak-edit", action="store_true")
+    demo.add_argument(
+        "--weak-edit",
+        action="store_true",
+        help="demonstrate rejection of an ineffective edit",
+    )
     for name in ("benchmark", "answer", "rollback", "inspect", "export"):
         commands[name].add_argument("--checkpoints", type=Path, required=True)
     for name in ("benchmark", "answer"):
@@ -306,7 +335,16 @@ def main():
     for name in ("rollback", "inspect", "export"):
         commands[name].add_argument("--version")
     commands["export"].add_argument("--out", type=Path, required=True)
+    if len(sys.argv) == 1:
+        parser.print_help()
+        return
     args = parser.parse_args()
+    if args.command == "repair":
+        repair_cli.execute(parser, args, sys.argv[sys.argv.index("repair") + 1 :])
+        return
+    if args.command == "campaign":
+        campaign.execute(parser, args, sys.argv[sys.argv.index("campaign") + 1 :])
+        return
     progress = TerminalProgress(disabled=args.no_animation)
     try:
         if args.command == "report":
@@ -319,6 +357,11 @@ def main():
         elif args.command == "demo":
             with progress.activity(f"{args.mode} demo") as stage:
                 full = run_demo(args.out, args.mode, args.weak_edit, on_stage=stage)
+            if args.format == "text":
+                from .reporting import render_decisions
+
+                print(render_decisions(full, args.out))
+                return
             progress.decisions(full)
             result = {k: full[k] for k in ("original", "active", "decisions")}
         elif args.command == "run":
@@ -334,6 +377,8 @@ def main():
                 ]
                 if args.out is not None:
                     command += ["--out", str(args.out)]
+                if args.format == "text":
+                    command.extend(["--format", "text"])
                 if args.resume:
                     command.append("--resume")
                 if args.dry_run:
@@ -357,6 +402,11 @@ def main():
                     full = run(
                         args.config, args.out, resume=args.resume, on_stage=stage
                     )
+                if args.format == "text":
+                    from .reporting import render_decisions
+
+                    print(render_decisions(full, args.out))
+                    return
                 progress.decisions(full)
                 result = {k: full[k] for k in ("original", "active", "decisions")}
         elif args.command == "benchmark":
