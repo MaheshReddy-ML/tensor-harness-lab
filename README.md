@@ -22,12 +22,12 @@ Tensor Harness Lab tests changes to small language models. Compare two context p
 
 ## Quick start
 
-Use Python 3.11–3.14 on macOS or Linux. Download the wheel from the [GitHub release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest) and run these commands in its directory. The starter needs no API key or model download.
+Use Python 3.11–3.14 on macOS or Linux. Download the wheel from the [GitHub release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest) and run these commands in its directory. Replace the example filename with the wheel you downloaded. The starter needs no API key or model download.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install ./tensor_harness_lab-1.4.0-py3-none-any.whl
+python -m pip install ./tensor_harness_lab-1.5.0-py3-none-any.whl
 thlab doctor
 run_dir="$(mktemp -d)/trial"
 thlab demo --mode joint --weak-edit --out "$run_dir" --format text
@@ -79,7 +79,7 @@ thlab pack run cases.json --out comparison
 thlab pack report comparison --format markdown
 ```
 
-Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.4.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
+Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.5.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
 
 | Goal | Guide |
 | --- | --- |

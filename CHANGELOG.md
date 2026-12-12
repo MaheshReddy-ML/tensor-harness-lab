@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
 
 - Clarify [security maintenance and backports](SECURITY.md#supported-releases) and document side-by-side upgrades and CLI version checks (#44).
 - Add optional [evidence labels](docs/diagnostics.md#check-labeled-evidence-offline) to check answers, complete citation sets and the exact excerpts retained in the final context.
