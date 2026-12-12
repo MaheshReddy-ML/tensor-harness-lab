@@ -34,9 +34,9 @@ def smoke(artifact: Path) -> None:
         entrypoint = environment / "bin" / "thlab"
         subprocess.run(
             [
-                environment / "bin" / "python",
-                "-m",
-                "tensor_harness_lab.campaign",
+                entrypoint,
+                "campaign",
+                "status",
                 "--help",
             ],
             cwd=root,

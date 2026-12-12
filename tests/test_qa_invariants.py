@@ -34,6 +34,11 @@ def test_paired_p_value_matches_exact_binomial_tail(wins, losses):
 @pytest.mark.parametrize(
     "prediction, expected, correct",
     [
+        ("-10%", "10%", False),
+        ("1e-3", "1e+3", False),
+        ("3/4", "3-4", False),
+        ("−5 kg", "5 kg", False),
+        ("−٥ kg", "-5 kg", True),
         ("-1.5", "1.5", False),
         ("1 5", "1.5", False),
         ("-1.5", "-1.5", True),
