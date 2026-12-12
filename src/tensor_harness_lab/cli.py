@@ -21,7 +21,6 @@ from .benchmark import (
     verify_splits,
 )
 from .checkpoint import Checkpoints
-from .demo import run_demo
 from .harness import Harness, answer, validate_context_input
 from .optimize import MODES, Gate, candidate_harness, optimize, validate_proposal
 from .storage import digest_json, read_json, redact, write_json
@@ -244,8 +243,6 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
 
 
 def main():
-    from . import campaign, repair_cli
-
     parser = argparse.ArgumentParser(
         prog="thlab",
         description="Tensor Harness Lab  /  Compare student behavior and keep verified improvements.",
@@ -287,16 +284,21 @@ def main():
         name: subs.add_parser(name, help=text, description=text)
         for name, text in descriptions.items()
     }
-    repair_cli.configure(
-        subs.add_parser(
-            "repair", help="diagnose failures and test weight and harness repairs"
-        )
+    repair_parser = subs.add_parser(
+        "repair", help="diagnose failures and test weight and harness repairs"
     )
-    campaign.configure(
-        subs.add_parser(
-            "campaign", help="inspect, test and freeze a ReAct intervention"
-        )
+    campaign_parser = subs.add_parser(
+        "campaign", help="inspect, test and freeze a ReAct intervention"
     )
+    # Load the research-specific subparsers only for their commands.
+    if "repair" in sys.argv[1:]:
+        from . import repair_cli
+
+        repair_cli.configure(repair_parser)
+    if "campaign" in sys.argv[1:]:
+        from . import campaign
+
+        campaign.configure(campaign_parser)
     report = subs.add_parser("report", help="summarize a completed run for sharing")
     report.add_argument("run_directory", type=Path)
     report.add_argument("--format", choices=("json", "markdown"), default="json")
@@ -377,6 +379,8 @@ def main():
                 print(render_markdown(result).rstrip("\n"))
                 return
         elif args.command == "demo":
+            from .demo import run_demo
+
             with progress.activity(f"{args.mode} demo") as stage:
                 full = run_demo(args.out, args.mode, args.weak_edit, on_stage=stage)
             if args.format == "text":

@@ -1,10 +1,14 @@
 """Closed tensor instruction set. Program values are data, never Python."""
 
+from __future__ import annotations
+
 import math
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
-import numpy as np
+if TYPE_CHECKING:
+    import numpy as np
 
 from .storage import strict_json
 
@@ -102,6 +106,8 @@ def validate_permissions(allowed: dict, probes) -> None:
 
 def evidence(student, probes, allowed, dev):
     """Capture bounded mean last-position activation contrasts on development."""
+    import numpy as np
+
     cases = {row.id: row for row in dev}
     bank = {}
     samples = {}
@@ -149,6 +155,8 @@ def _checked_columns(columns, permission, size, limits):
 
 
 def _finite_fp32(values: np.ndarray, label: str) -> np.ndarray:
+    import numpy as np
+
     with np.errstate(over="ignore", invalid="ignore"):
         stored = values.astype(np.float32)
     if not np.isfinite(stored).all():
@@ -158,6 +166,8 @@ def _finite_fp32(values: np.ndarray, label: str) -> np.ndarray:
 
 def compile_edits(student, program, allowed, bank, limits: Limits, seeds=(6741, 98821)):
     """Compile a short patch and same-column, pre-rounding norm controls."""
+    import numpy as np
+
     edits = {}
     controls: list[dict[str, np.ndarray]] = [{} for _ in seeds]
     detail: list[dict] = []
