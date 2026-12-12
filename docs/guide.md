@@ -2,12 +2,28 @@
 
 The wheel and source distribution are published as GitHub release assets. The core workflow assumes a POSIX host. The supported MLX runtime uses Apple Silicon.
 
+## Local readiness
+
+Start with `thlab doctor`. It exercises a joint evaluation, retention of a successful harness, rejection of an ineffective edit and checkpoint rollback in a temporary directory. It reports whether the optional MLX packages are discoverable. The check works without a network connection after installation. Add `--json` for automation. A successful check exits with 0. A failed check exits with 2. A missing optional backend only fails when a model was requested.
+
+On a native Apple Silicon Python installation with the MLX extra, run `thlab doctor --model "$MODEL"` to check local loading and short generation. Use a trusted built-in text-only Qwen2 or Qwen3 MLX snapshot. The command sets an 8 GiB MLX allocation limit. A successful check means that the tested prompt produced text. It gives no quality guarantee, sustained memory estimate or assurance that packed weights are editable.
+
+| Environment | Scope |
+| --- | --- |
+| Linux and macOS with Python 3.11–3.14 | Core workflow, deterministic fixture, reports, checkpoint tools, trusted Python adapters |
+| Apple Silicon macOS with MLX | Local inference and research with compatible snapshots. Dense floating-point projections only for edits |
+| Native Windows | Unsupported POSIX locking and file operations. Use a Linux environment for the core. WSL has no MLX support here |
+| Hosted or multi-user service | Outside the tested trust boundary. Keep stores private and serialize access to a student |
+
+Use a new output directory for each run. Inspect a failure before resuming. If the model, inputs or protocol have changed, use a separate directory. For controlled local research, check out the release tag and run `uv sync --locked --extra mlx` on Apple Silicon, or `uv sync --locked` for the core. A normal pip install resolves compatible versions and may differ from this lock.
+
 ## Local MLX example
 
 Install on Apple Silicon with `python -m pip install -e '.[mlx]'`. Select the directory containing the snapshot's `config.json`, tokenizer and safetensors files.
 
 ```sh
 MODEL=/absolute/path/to/text-model-snapshot
+thlab doctor --model "$MODEL"
 scratch="$(mktemp -d)"
 python examples/make_mlx_example.py "$MODEL" --small --out "$scratch/example"
 thlab run "$scratch/example/config.json" --dry-run

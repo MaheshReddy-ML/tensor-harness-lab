@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1
+
+- Add `thlab doctor` for an offline installation and rollback check, plus optional short MLX generation. Catch invalid research stages and impossible case identifiers before inference.
+- Respect disabled thinking in legacy Qwen3 chat templates. Separate formatting failures, invalid arguments, cap hits and tool rejection in traces and reports.
+- Normalize source archive timestamps, ownership and modes during the build. Compare independent builds in CI and check file contents before packaging.
+- Add opt-in finish guidance for misplaced answers and record the [development follow-up](docs/action-study.md). No new model or policy is promoted. [Review upgrade requirements](docs/repair.md#upgrade-from-120) before resuming earlier studies.
+
 ## 1.2.0
 
 - Add the experimental `thlab repair` workflow with step replay, conditional action probes, reversible edits, matched controls, sealed decisions and read-only status.

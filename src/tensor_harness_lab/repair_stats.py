@@ -1,6 +1,7 @@
 """Paired descriptive repair statistics and prespecified screening rules."""
 
 import math
+from collections import Counter
 from sys import float_info
 
 from . import episodes
@@ -77,6 +78,14 @@ def summarize(rows: list[dict]) -> dict:
         summary[key] = sum(r[key] for r in rows)
     n = summary["attempted_actions"]
     summary["invalid_rate"] = summary["raw_invalid"] / n if n else None
+    steps = [s for r in rows for s in r["steps"]]
+    if steps and all("failure_detail" in s for s in steps):
+        summary["failure_details"] = dict(
+            Counter(s["failure_detail"] for s in steps if s["error"])
+        )
+        summary["invalid_at_cap"] = sum(
+            s["error"] and s["output_at_cap"] for s in steps
+        )
     summary["verified"] = sum(map(verified, rows))
     summary["first_pass"] = sum(r["first_pass"] for r in rows)
     summary["first_pass_rate"] = summary["first_pass"] / len(rows)

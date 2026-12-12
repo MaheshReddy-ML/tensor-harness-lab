@@ -2,9 +2,15 @@
 
 Use `thlab repair` for a bounded research study. Use [campaign](astra.md) for the earlier episode-level experiment. Both leave the model snapshot unchanged. Phase II has its own [selection rules](repair-protocol.md), [architecture](architecture.md#repair-studies) and private run directory.
 
+## Upgrade from 1.2.0
+
+The current repair protocol is version 2. The earlier campaign protocol is now version 3. Malformed actions receive a JSON format rejection distinct from a missing summary. Start fresh for unfinished studies. Completed records remain readable with status. For Qwen3 with thinking disabled, prompt handling and the fingerprint changed. Recreate affected checkpoints and runs instead of transplanting old overlays or editing fingerprints. Use the original release and lock to replay a historical setup.
+
+The new trace fields `failure_detail` and `output_at_cap` distinguish malformed JSON, missing summaries, noninteger calculator operands and history fields echoed into actions. The cap marker records length, without assuming a cause. Status reports separate counts of raw invalid generations, rejected tool calls and invalid tool executions. Never use the frozen test to select new settings. [Development follow-up](action-study.md)
+
 ## Reproduce the first study
 
-Use the locked MLX environment on Apple Silicon, a local Qwen2.5-1.5B-Instruct BF16 snapshot at revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` and an empty private directory. Set MODEL to that local snapshot. The following commands use the study's recorded proposal. They require no teacher service.
+For an exact historical protocol reproduction, check out tag `v1.2.0` first. Use the locked MLX environment on Apple Silicon, a local Qwen2.5-1.5B-Instruct BF16 snapshot at revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` and an empty private directory. Set MODEL to that local snapshot. The following commands use the study's recorded proposal. They require no teacher service.
 
 ```sh
 uv sync --locked --extra mlx

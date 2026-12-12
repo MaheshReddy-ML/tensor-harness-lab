@@ -30,7 +30,7 @@ Run `thlab` for a command guide. Use `thlab campaign status RUN` to see which ch
 
 ## Quick start
 
-Try the deterministic workflow with Python 3.11 or newer. This checkout includes `thlab report` and the experimental campaign module. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
+Use Python 3.11–3.14 on macOS or Linux for the tested core workflow. The optional MLX backend needs native Apple Silicon Python, local weights and the MLX extra. The demo and core check need no model download. This checkout includes `thlab report` and the experimental campaign module. For the stable package, see the [latest stable release](https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest).
 
 ```sh
 git clone https://github.com/MaheshReddy-ML/tensor-harness-lab.git
@@ -38,11 +38,14 @@ cd tensor-harness-lab
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install .
+thlab doctor
 run_dir="$(mktemp -d)/trial"
 thlab demo --mode joint --weak-edit --out "$run_dir" --format text
 thlab inspect --checkpoints "$run_dir/checkpoints"
 thlab report "$run_dir" --format markdown
 ```
+
+Run `thlab doctor --json` for a scriptable installation check. On Apple Silicon, `thlab doctor --model /path/to/snapshot` also loads a local snapshot and generates up to eight tokens. [Local readiness and limitations](docs/guide.md#local-readiness)
 
 The fixture accepts the harness and rejects the weak tensor edit. The run records both decisions. Interactive terminals show live stages on stderr. The example prints a compact decision summary on stdout. Add `--no-animation` to turn them off or set `NO_COLOR=1` to keep the motion without color. Omit `--format text` for JSON output. To try a cached model, install the Apple Silicon extra with `python -m pip install '.[mlx]'` and follow the [local model example](docs/guide.md#local-mlx-example).
 
