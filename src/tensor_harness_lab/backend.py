@@ -297,3 +297,33 @@ class MLXStudent:
         parameters: dict[str, Any] = {}
         tree_flatten(self.model.parameters(), destination=parameters)
         return sum(int(p.size) for p in parameters.values())
+
+    def patched_logits(
+        self, tokens: list[int], module: str, replacement: np.ndarray
+    ) -> np.ndarray:
+        """Replace only the final projection output for one diagnostic forward pass."""
+        from mlx import nn
+
+        owner, slot = self._parent(module)
+        original = getattr(owner, slot)
+        mx = self.mx
+        if not slot or slot.isdecimal() or not np.isfinite(replacement).all():
+            raise ValueError("Invalid activation patch")
+
+        class Patch(nn.Module):
+            def __init__(self, base):
+                super().__init__()
+                self.base = base
+
+            def __call__(self, value):
+                result = self.base(value)
+                if result.shape[-1:] != replacement.shape:
+                    raise ValueError("Incompatible activation")
+                final = mx.array(replacement).astype(result.dtype)[None, None, :]
+                return mx.concatenate([result[:, :-1], final], axis=1)
+
+        setattr(owner, slot, Patch(original))
+        try:
+            return self.logits(tokens)
+        finally:
+            setattr(owner, slot, original)

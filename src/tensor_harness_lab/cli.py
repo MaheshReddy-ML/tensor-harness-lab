@@ -244,7 +244,7 @@ def benchmark(args, *, on_stage: Callable[[str], None] | None = None):
 
 
 def main():
-    from . import campaign
+    from . import campaign, repair_cli
 
     parser = argparse.ArgumentParser(
         prog="thlab",
@@ -276,6 +276,11 @@ def main():
         name: subs.add_parser(name, help=text, description=text)
         for name, text in descriptions.items()
     }
+    repair_cli.configure(
+        subs.add_parser(
+            "repair", help="diagnose failures and test weight and harness repairs"
+        )
+    )
     campaign.configure(
         subs.add_parser(
             "campaign", help="inspect, test and freeze a ReAct intervention"
@@ -334,6 +339,9 @@ def main():
         parser.print_help()
         return
     args = parser.parse_args()
+    if args.command == "repair":
+        repair_cli.execute(parser, args, sys.argv[sys.argv.index("repair") + 1 :])
+        return
     if args.command == "campaign":
         campaign.execute(parser, args, sys.argv[sys.argv.index("campaign") + 1 :])
         return
