@@ -47,14 +47,17 @@ jobs:
         with:
           enable-cache: false
       - run: uv sync --locked --python ${{ matrix.python }}
-      - run: uv run --frozen ruff check src tests examples tools research/*.py
-      - run: uv run --frozen ruff format --check src tests examples tools research/*.py
+      - run: uv run --frozen ruff check build_backend.py src tests examples tools research/*.py
+      - run: uv run --frozen ruff format --check build_backend.py src tests examples tools research/*.py
       - run: uv run --frozen mypy src
       - run: uv run --frozen pytest -q --cov=tensor_harness_lab --cov-report=term-missing
       - run: uv run --frozen python research/audit_locked_results.py research
       - run: uv build
       - run: uv run --frozen twine check dist/*
       - run: uv run --frozen python tools/smoke_installed_wheel.py dist/*.whl
+      - name: Compare independent source builds
+        if: matrix.python == '3.12'
+        run: uv run --frozen python tools/check_sdist.py dist/*.tar.gz
       - name: Smoke-test installation from the source distribution
         if: matrix.python == '3.12'
         run: uv run --frozen python tools/smoke_installed_wheel.py dist/*.tar.gz

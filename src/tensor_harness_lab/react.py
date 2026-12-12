@@ -9,7 +9,7 @@ from time import monotonic
 from typing import Any
 
 from .backend import Student
-from .harness import json_object, validate_context_input
+from .harness import parse_object, validate_context_input
 from .storage import digest_json
 
 _CAP = 128
@@ -86,6 +86,7 @@ class RepairPolicy(Policy):
     feedback: bool = False
     preconditions: bool = False
     retry_limit: int = 8
+    finish_feedback: bool = False
 
     def __post_init__(self):
         super().__post_init__()
@@ -164,26 +165,39 @@ def _prompt(
         {
             s["arguments"]["key"]
             for s in selected.values()
-            if s["action"] == "lookup" and not s["error"]
+            if not s["error"] and s["action"] == "lookup"
         }
     )
     return tokens, retained, sorted(selected)
 
 
-def _parse(text: str, mode: str) -> tuple[str, str, dict]:
+def _parse(text: str, mode: str) -> tuple[str, str, dict, str | None]:
     payload = (
-        json_object(text) if mode != "direct" else {"action": "finish", "answer": text}
+        parse_object(text) if mode != "direct" else {"action": "finish", "answer": text}
     )
+    if payload is None:
+        return "invalid", "", {}, "invalid_json"
+    detail = "missing_action" if "action" not in payload else None
     action = payload.pop("action", "invalid")
     summary = payload.pop("summary", "")
     if not isinstance(action, str) or not isinstance(summary, str):
-        return "invalid", "", {}
+        return "invalid", "", {}, "invalid_fields"
     try:
         # Reject escaped lone surrogates before re-encoding a history or trace.
         json.dumps((action, summary, payload), ensure_ascii=False).encode()
     except (UnicodeError, RecursionError):
-        return "invalid", "", {}
-    return action, summary, payload
+        return "invalid", "", {}, "invalid_encoding"
+    return action, summary, payload, detail
+
+
+def _argument_failure(action: str, args: dict) -> str:
+    if {"observation", "error", "arguments"}.intersection(args):
+        return "history_fields"
+    if action == "calculate" and any(
+        k in args and type(args[k]) is not int for k in ("a", "b")
+    ):
+        return "operand_type"
+    return "arguments"
 
 
 def _act(task: Task, action: str, args: dict, react: bool) -> str:
@@ -277,6 +291,15 @@ def _prepare(
         )
     ):
         system = 'Submit your final answer using the available evidence. Return JSON only: {"summary":"...","action":"finish","answer":"..."}.'
+        if (
+            isinstance(policy, RepairPolicy)
+            and policy.finish_feedback
+            and steps
+            and steps[-1]["error"]
+            and steps[-1]["action"] in ("calculate", "lookup")
+            and "answer" in steps[-1]["arguments"]
+        ):
+            system = 'The previous action was rejected. Only finish is available now. Return exactly one JSON object with a string answer: {"action":"finish","summary":"brief evidence","answer":"value"}.'
     used = sum(s["input_tokens"] + s["output_tokens"] for s in steps)
     limit = min(2048, student.context_limit, _TOTAL - used) - _CAP
     tokens, keys, context = _prompt(student, system, task, steps, policy, limit, react)
@@ -302,6 +325,7 @@ def run_task(
     *,
     prefix: list[dict] | None = None,
     trace: bool = False,
+    legacy_feedback: bool = False,
 ) -> dict[str, Any]:
     """Resume from trusted, hash-checked trace steps or begin a new task.
 
@@ -334,7 +358,7 @@ def run_task(
     retrieved = {
         s["arguments"]["key"]
         for s in steps
-        if s["action"] == "lookup" and not s["error"]
+        if not s["error"] and s["action"] == "lookup"
     }
     retained = steps[-1]["retained"] if steps else []
     answer = None
@@ -377,7 +401,7 @@ def run_task(
         outputs += result.output_tokens
         if result.peak_gib is not None:
             peak = max(peak or 0.0, result.peak_gib)
-        action, summary, args = _parse(result.text, mode)
+        action, summary, args, detail = _parse(result.text, mode)
         step: dict[str, Any] = {
             "summary": summary,
             "action": action,
@@ -390,9 +414,16 @@ def run_task(
         actions.append(signature)
         error_kind = None
         try:
+            if detail and not legacy_feedback:
+                raise ValueError(
+                    "Return one JSON object with an action and a brief summary."
+                )
             if len(summary) > 512 or (
                 mode != "direct" and policy.strict and not summary.strip()
             ):
+                detail = detail or (
+                    "long_summary" if len(summary) > 512 else "missing_summary"
+                )
                 raise ValueError("Include a brief summary.")
             observation = _act(task, action, args, react)
             if action == "finish":
@@ -413,6 +444,12 @@ def run_task(
                 error_kind = "unknown_key"
             else:
                 error_kind = "arguments"
+            if not detail:
+                detail = (
+                    _argument_failure(action, args)
+                    if error_kind == "arguments"
+                    else error_kind
+                )
             invalid += 1
         error = error_kind is not None
         step.update(observation=observation, error=error)
@@ -444,6 +481,8 @@ def run_task(
                 context_removed=sorted(set(previous) - set(context)),
                 compacted=context if policy.compact else [],
                 error_kind=error_kind,
+                failure_detail=detail,
+                output_at_cap=result.output_tokens == _CAP,
                 rejected=error and action not in ("finish", "invalid"),
                 executed=not error and action in ("lookup", "calculate"),
                 retry=bool(steps and steps[-1]["error"]),
