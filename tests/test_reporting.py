@@ -174,3 +174,16 @@ def test_current_checkpoint_must_belong_to_run_model(ready_run):
     checkpoints.activate(other)
     with pytest.raises(ValueError, match="base model"):
         summarize_run(ready_run)
+
+
+def test_retention_checks_render_only_when_recorded(ready_run):
+    record = _report(ready_run)
+    summary = summarize_run(ready_run)
+    assert "Grounded answers retained passed" in render_markdown(summary)
+    for key in ("grounding_retained", "schema_retained", "validation_retained"):
+        record["decisions"]["harness"]["checks"].pop(key)
+    _replace_report(ready_run, record)
+    assert (
+        "grounding_retained"
+        not in summarize_run(ready_run)["decisions"]["harness"]["checks"]
+    )

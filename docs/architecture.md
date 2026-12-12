@@ -45,7 +45,7 @@ The tensor runtime is a closed declarative interpreter. Program inputs have no P
 
 ## Promotion and statistics
 
-The default gate requires at least 32 validation cases, at least +1 absolute accuracy point, two-sided exact paired McNemar `p <= 0.05`, and no lost previously correct unrelated regression cases. For WSP it also requires strict net wins against both matched random controls. Controls are matched before native rounding. Runtime reports give actual stored change counts and native perturbation norms when the backend exposes them. These are operational promotion checks, not a confirmatory multiplicity procedure.
+The default gate requires at least 32 validation cases, at least +1 absolute accuracy point, two-sided exact paired McNemar `p <= 0.05`, and no lost previously correct unrelated regression cases. Validation must retain previously correct answers. Both validation and unrelated cases must retain grounded answers and schema validity. A weight edit is measured against the active checkpoint after any accepted policy. For WSP the gate also requires strict net wins against both matched random controls. Controls are matched before native rounding. Runtime reports give actual stored change counts and native perturbation norms when the backend exposes them. These are operational promotion checks, not a confirmatory multiplicity procedure.
 
 - Harness-only compares the candidate with the original harness and weights.
 - WSP-only holds the baseline harness fixed and compares original, target and two controls.
