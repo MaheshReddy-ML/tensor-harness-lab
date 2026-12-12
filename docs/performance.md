@@ -59,7 +59,7 @@ Pack validation used five separate `thlab pack validate cases.json` processes af
 
 ## Post-1.4.0 development build
 
-Compared with the archived 1.4.0 QA profile on the same M5, macOS arm64, Python 3.14.6 and NumPy 2.5.5. The development wheel retains the old version metadata pending release. It was installed in a separate environment. The table shows five-process medians in milliseconds with the development range. The two sessions were separate, with warm file caches. Small differences do not establish a speedup.
+Compared with the archived 1.4.0 QA profile on the same M5, macOS arm64, Python 3.14.6 and NumPy 2.5.5. The comparison used a pre-release build with 1.4.0 metadata installed in a separate environment, before updating release documentation and version numbers. The table shows five-process medians in milliseconds with the development range. The two sessions were separate, with warm file caches. Small differences do not establish a speedup.
 
 | Workload | 1.4.0 | Development | Range |
 |---|---:|---:|---:|

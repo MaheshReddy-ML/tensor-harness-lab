@@ -6,6 +6,8 @@ Read a [paired comparison of saved arms](paired.md) to check lost answers, missi
 
 ## Upgrade from 1.2.0
 
+Review the [support policy](../SECURITY.md#supported-releases) and [upgrade checklist](../README.md#upgrade-an-existing-installation) before switching environments.
+
 The current repair protocol is version 2. The earlier campaign protocol is now version 3. Malformed actions receive a JSON format rejection distinct from a missing summary. Start fresh for unfinished studies. Completed records remain readable with status. For Qwen3 with thinking disabled, prompt handling and the fingerprint changed. Recreate affected checkpoints and runs instead of transplanting old overlays or editing fingerprints. Use the original release and lock to replay a historical setup.
 
 The new trace fields `failure_detail` and `output_at_cap` distinguish malformed JSON, missing summaries, noninteger calculator operands and history fields echoed into actions. The cap marker records length, without assuming a cause. Status reports separate counts of raw invalid generations, rejected tool calls and invalid tool executions. Never use the frozen test to select new settings. [Development follow-up](action-study.md)

@@ -9,6 +9,10 @@
 
 GitHub CI checks the promotion source and tests Python 3.11 through 3.14. Protected targets require the `Branch promotion` check and all four `core` jobs. The CI source check reads the pull request's head and base identity. During bootstrap, a candidate inherits that check from the changes that introduce the workflow.
 
+## Release support review
+
+Before tagging a stable release, check the [support policy](../SECURITY.md#supported-releases) against the previous and proposed stable minor lines. Confirm which lines receive fixes, including 1.0.x. Record any change and migration steps in the release notes. Verify the [upgrade checklist](../README.md#upgrade-an-existing-installation) with an isolated install. Review backport applicability privately for security fixes.
+
 ## Edge-case acceptance checks
 
 - Reject invalid configuration and incompatible snapshots before loading weights.
