@@ -79,6 +79,7 @@ Start `thlab` in a writable directory. No files are created until you choose an 
 /init cases.json
 /validate
 /compare comparison
+/check
 /report
 /quit
 ```
@@ -95,6 +96,8 @@ thlab pack validate cases.json
 thlab pack run cases.json --out comparison
 thlab pack report comparison --format markdown
 ```
+
+Use `thlab pack check comparison --format text` to [check for gains and regressions](docs/packs.md#check-for-improvement). The starter deliberately lacks validation and test cases, so the check exits with 1.
 
 Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.5.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
 

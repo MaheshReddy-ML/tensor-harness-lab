@@ -16,6 +16,7 @@ _COMMANDS = {
     "/validate": ("[file]", "Check cases and budgets", "Check pack"),
     "/compare": ("[folder]", "Compare policies on the fixture", "Run pack"),
     "/resume": ("[folder]", "Continue a fixture comparison", "Resume pack"),
+    "/check": ("[folder]", "Check held-out improvement", "Check gains"),
     "/report": ("[folder]", "Review a saved result", "Read result"),
     "/help": ("", "Show commands", "Commands"),
     "/quit": ("", "Close this session", "Exit"),
@@ -229,13 +230,24 @@ def session(version: str, disabled: bool) -> None:
                 comparison = out
                 if not _compare(pack_file, out, command == "/resume", disabled):
                     continue
-                print(f"\n  Saved  {out}    /report to review")
+                print(f"\n  Saved  {out}    /report to review    /check for gains")
                 last = out
+            elif command == "/check":
+                from .pack import pack_check
+                from .pack_cli import render_check
+
+                target = path or comparison
+                if not (target / "pack.json").is_file():
+                    raise ValueError("Use /check PACK_FOLDER or start with /compare.")
+                print(render_check(pack_check(target)))
+                comparison = last = target
             elif command == "/report":
                 directory = path or last
                 if directory is None:
                     raise ValueError("Use /report FOLDER or start with /demo.")
                 _report(directory)
+                if (directory / "pack.json").is_file():
+                    comparison = directory
                 last = directory
             print()
         except EOFError:
