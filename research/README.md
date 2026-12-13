@@ -18,3 +18,5 @@ The SDK tests validate software behavior. They do not supply new empirical evide
 ## Follow-up comparisons
 
 The [passage window](window-results.md), [citation renderer](citation-results.md) and [short answer instruction](shape-results.md) studies have their own locks and outcomes. The instruction study rejected a candidate that lost protected answers despite higher confirmation accuracy. These follow-ups leave the original paper aggregates intact.
+
+The [independent evidence replication](independent-results.md) compares the same three prompts on SQuAD, HotpotQA and GSM8K subsets using two model snapshots. The [protocol](independent-protocol.md) links source revisions, selection code, paired checks and private capture requirements. Both prompt changes lost protected answers. The existing behavior stays in place.

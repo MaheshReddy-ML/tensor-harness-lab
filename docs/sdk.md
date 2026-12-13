@@ -38,6 +38,8 @@ assert check_citations(raw, visible) == "visible_ids"
 assert usage["calls"] == 1
 ```
 
+To run the same adapter across labeled cases, see [in-memory evaluation](evidence.md#collect-a-new-study-in-memory).
+
 The returned tuple contains raw text, visible document IDs, context decisions and telemetry. The caller owns the adapter and its resources. Serialize calls to mutable adapters. `Harness` validates budgets at construction. `answer` raises `ValueError` when the prompt cannot fit or the adapter reports a generation beyond the cap. An invalid return type raises `TypeError`. ReAct, `LocalTeacher` and the optional doctor probe enforce the same `Generation` contract. Return text, an integer output count within the requested cap, finite nonnegative elapsed seconds, and, when measured, finite nonnegative peak GiB and an integer count of processed tokens. An invalid generation stops the call before the model can be graded. Keep raw text and private inputs out of shared logs. [Citation validation](diagnostics.md) checks IDs only.
 
 ## Choose the next layer
