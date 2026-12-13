@@ -40,6 +40,7 @@ The small fixture exercises scoring and intentionally falls short of the default
 | Command | Purpose |
 | --- | --- |
 | `thlab demo --mode joint --weak-edit --out DIR` | Run deterministic software validation with an intentionally weak edit |
+| `thlab pack check DIR --format text` | [Check verified gains and regressions](packs.md#check-for-improvement) on completed packs. Omit the format for JSON and CI. |
 | `thlab run CONFIG --out DIR` | Evaluate one intervention |
 | `thlab run CONFIG --dry-run` | Check split isolation, context budgets, local snapshot files and file-based proposal structure before loading models |
 | `thlab run CONFIG --out DIR --resume` | Resume a recorded run with identical inputs |
@@ -141,7 +142,7 @@ An export carries one overlay and a pointer. It requires the original base weigh
 
 ## Measurement and troubleshooting
 
-The gate uses paired exact-match wins/losses and unrelated regression loss counts. Resource summaries report logical tokens, calls, elapsed generation time, context utilization, and peak allocator memory where available. The observed validation frontier is descriptive. Bootstrap or clustered designs should be implemented by the researcher when the cases are dependent. The SDK's normal interval is descriptive and can be degenerate at a ceiling or with no discordant pairs.
+The gate uses paired exact-match wins and losses and unrelated regression loss counts. When annotations are present, [the same thresholds must hold after unsupported matches lose credit](architecture.md#promotion-and-statistics). Completed reports retain their original decisions. Finish interrupted optimization runs with the original version or use a fresh directory to apply the new rules. Resource summaries report logical tokens, calls, elapsed generation time, context utilization, and peak allocator memory where available. The observed validation frontier is descriptive. Bootstrap or clustered designs should be implemented by the researcher when the cases are dependent. The SDK's normal interval is descriptive and can be degenerate at a ceiling or with no discordant pairs.
 
 - If a candidate fails the gate, inspect `report.json` and the recorded check results.
 - If a snapshot fails to load, check that it uses a built-in text-only Qwen architecture and has its tokenizer and weights present locally.

@@ -160,3 +160,27 @@ def test_interruption_before_completion_stamp_reuses_ready_work(tmp_path, monkey
     assert run(out, teacher, resume=True) == report
     assert store.active() == report["active"]
     assert json.loads((out / "run.json").read_text())["stage"] == "complete"
+
+
+def test_previous_promotion_rule_only_allows_completed_replay(tmp_path, monkeypatch):
+    import importlib
+
+    module = importlib.import_module("tensor_harness_lab.optimize")
+    digest = module.digest_json
+
+    def previous_rules(data):
+        if isinstance(data, dict) and data.get("schema") == 3 and "gate" in data:
+            return digest(data | {"schema": 2})
+        return digest(data)
+
+    out = tmp_path / "run"
+    teacher = DemoTeacher("harness-only")
+    with monkeypatch.context() as legacy:
+        legacy.setattr(module, "digest_json", previous_rules)
+        original = run(out, teacher)
+    assert run(out, teacher, resume=True) == original
+    path = out / "run.json"
+    state = json.loads(path.read_text())
+    path.write_text(json.dumps(state | {"stage": "baseline"}))
+    with pytest.raises(ValueError, match="fingerprint"):
+        run(out, teacher, resume=True)

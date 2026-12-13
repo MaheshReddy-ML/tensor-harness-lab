@@ -101,3 +101,21 @@ assert label.check(rendered, context) == "matched_evidence"
 Pass the retained context from [answer_with_context](sdk.md#local-evidence-labels). The renderer accepts a single complete JSON object with just `answer` and `citations`, optionally in a plain or JSON Markdown fence. Use either a list of unique visible ID strings or a list of objects with an explicit `source_id` string. An optional `source` or `source_text` must be a literal excerpt of that ID's retained text. The renderer preserves the answer and citation order and drops verified quote fields from the separate rendering. It leaves already valid replies and ambiguous, truncated or unsupported forms untouched. It cannot infer IDs, choose the right sources or correct wrong answers.
 
 See the [locked comparison](../research/citation-results.md) for raw and rendered scores. Keep private outputs local.
+
+## Report the diagnosis without response text
+
+Use `--diagnostics-only` with `--check-citations` or `--evidence`. With the local files above, try
+
+```sh
+thlab answer 'What is the locker code?' --model "$MODEL" \
+  --checkpoints "$RUN/checkpoints" --documents documents.json \
+  --evidence label.json --render-citations --diagnostics-only
+```
+
+The JSON output contains the same pass flag and `reason`, token and timing measurements, and a `diagnosis`. It omits the original and rendered responses, source IDs and context decisions. A rejected answer still exits 1. Input errors still exit 2. Keep inputs, shell history and stderr private. A status code or timing can still reveal information about a workload.
+
+- `fenced_object` means a complete JSON object in a recognized Markdown fence failed the strict response check. It may also have invalid or missing citations. When using the renderer, `raw_reason` preserves the earlier grade and `citation_rendered` says whether serialization changed.
+- `unparsed_at_cap` and `unparsed_below_cap` distinguish responses that failed strict object parsing at and below the generation limit. A limit hit **does not prove truncation**. The MLX adapter re-encodes text to estimate output tokens.
+- `response_too_long` means the existing parser size bound was exceeded. Other diagnoses use the existing reason, including `missing_citations`, `unknown_citation` and, with a label, `wrong_answer`.
+
+The cap check compares `final_output_tokens` with `generation_cap`. Earlier context calls count toward the total in `telemetry.output`, so that total alone cannot establish a cap hit. Python callers can use `answer_with_context(..., include_final_tokens=True)` to request the last count as `usage["final_output_tokens"]`. No extra generation is needed.

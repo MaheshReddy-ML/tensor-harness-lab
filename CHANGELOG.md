@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 
+- Keep default prompts, weights and generation caps after the [short answer study](research/shape-results.md) found losses on protected cases. Review the [audit and performance measurements](docs/performance.md#16-development-audit).
+- Add [`thlab answer --diagnostics-only`](docs/diagnostics.md#report-the-diagnosis-without-response-text) to omit response text and IDs while distinguishing rejected fences and parse failures at or below the final generation cap.
+- Add an isolated [Linux x86-64 CPU conformance workflow](docs/compatibility.md#linux-cpu-conformance) for one pinned dense Qwen snapshot. Core installations keep the same dependencies.
+- Check saved local comparisons with [`thlab pack check`, `/check` or the Python SDK](docs/packs.md#check-for-improvement). Report held-out gains, lost cases and cost overruns without new inference. Exclude the built-in fixture from approval and treat its timings as descriptive (#71).
+- Require optimizer gains to survive [support checks](docs/architecture.md#promotion-and-statistics), and require verified gains for [new repair studies](docs/repair.md#promotion-in-16) (#63). Earlier completed decisions stay readable. Finish interrupted runs with the original version.
+- Apply generation cap and telemetry checks consistently to text inference, ReAct, the local teacher and the doctor probe (#62).
+- Align calculator milestone scoring with trimmed final answers (#61). Read completed packs with `thlab pack report`. Use the original installation for interrupted studies or start a fresh run.
 - Add optional [citation rendering](docs/diagnostics.md#replay-explicit-source-ids) to replay fenced JSON and explicit source objects without a retry. Keep the original reply and grade. The [locked comparison](research/citation-results.md) leaves the default prompt and strict grader unchanged (#49).
 
 ## 1.5.0

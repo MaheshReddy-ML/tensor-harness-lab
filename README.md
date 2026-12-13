@@ -34,7 +34,7 @@ Use Python 3.11–3.14 on macOS or Linux. Download the wheel from the [GitHub re
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install ./tensor_harness_lab-1.5.0-py3-none-any.whl
+python -m pip install ./tensor_harness_lab-1.6.0-py3-none-any.whl
 thlab doctor
 run_dir="$(mktemp -d)/trial"
 thlab demo --mode joint --weak-edit --out "$run_dir" --format text
@@ -58,10 +58,13 @@ This checks the frozen aggregates without downloading model weights or regenerat
 
 Check [supported releases and backports](SECURITY.md#supported-releases) and the target release notes first. Keep your existing environment, original runs and checkpoints intact. Use a new working directory and virtual environment for the quick start above. Test with fresh output paths before switching. For older research runs, check the [repair migration notes](docs/repair.md#upgrade-from-120) before resuming.
 
+Version 1.6 preserves completed reports and checkpoints. Finish interrupted optimizer and repair studies on their original version. New runs apply [stricter evidence checks](docs/architecture.md#promotion-and-statistics) and [repair protocol 3](docs/repair.md#promotion-in-16). For editable packs, use `thlab pack report RUN` to read older results. Resume with the original runtime or start a fresh comparison.
+
 If an option such as `--format text` is missing, check which installation your shell selected.
 
 ```sh
 command -v thlab
+thlab --version
 python -c 'from importlib.metadata import version; print(version("tensor-harness-lab"))'
 thlab demo --help
 ```
@@ -79,6 +82,7 @@ Start `thlab` in a writable directory. No files are created until you choose an 
 /init cases.json
 /validate
 /compare comparison
+/check
 /report
 /quit
 ```
@@ -96,7 +100,9 @@ thlab pack run cases.json --out comparison
 thlab pack report comparison --format markdown
 ```
 
-Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.5.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
+Use `thlab pack check comparison --format text` to [check for gains and regressions](docs/packs.md#check-for-improvement). The starter deliberately lacks validation and test cases, so the check exits with 1.
+
+Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.6.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
 
 | Goal | Guide |
 | --- | --- |

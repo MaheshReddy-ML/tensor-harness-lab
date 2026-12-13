@@ -146,3 +146,71 @@ def test_calculator_milestones(action):
     }
     row["step_accuracy"] = step_accuracy(task, row)
     assert verified(row) == (action == "valid")
+
+
+@pytest.mark.parametrize(("supported", "accepted"), [(0, False), (1, False), (6, True)])
+def test_promotion_requires_effect_and_significance_with_support(supported, accepted):
+    baseline, wins = cases()
+    candidate = [
+        b if i <= supported else replace(b, hits=0, grounded=False, submitted=0)
+        for i, b in enumerate(wins)
+    ]
+    result = decide(baseline, candidate, baseline, baseline, [], Gate())
+    assert result["effect"]["wins"] == 31
+    assert result["accepted"] is accepted
+    assert result["supported_effect"]["wins"] == supported
+    assert result["checks"]["supported_gain"] is bool(supported)
+    assert result["checks"]["supported_test"] is accepted
+
+
+def test_control_must_be_beaten_on_supported_answers_too():
+    baseline, wins = cases()
+    candidate = wins[:7] + [replace(r, grounded=False, hits=0) for r in wins[7:]]
+    control = wins[:7] + baseline[7:]
+    result = decide(baseline, candidate, baseline, baseline, [control], Gate())
+    assert result["checks"]["random_controls"]
+    assert not result["checks"]["supported_controls"]
+    assert not result["accepted"]
+
+
+def test_unannotated_answers_still_use_exact_match():
+    baseline, wins = cases()
+    for arm in baseline, wins:
+        arm[:] = [
+            replace(r, expected=0, grounded=None, hits=0, submitted=0) for r in arm
+        ]
+    result = decide(baseline, wins, baseline, baseline, [], Gate())
+    assert result["accepted"] and "supported_effect" not in result
+
+
+def test_unsupported_gains_do_not_activate_a_checkpoint(tmp_path):
+    from tensor_harness_lab import optimize
+    from tensor_harness_lab.checkpoint import Checkpoints
+    from tensor_harness_lab.demo import DemoTeacher, ToyStudent, cases
+    from tensor_harness_lab.harness import Harness
+    from tensor_harness_lab.reporting import render_markdown, summarize_run
+
+    class NoCitations(ToyStudent):
+        def generate(self, tokens, cap):
+            response = super().generate(tokens, cap)
+            text = response.text.replace('["source"]', "[]")
+            return replace(response, text=text, output_tokens=len(text))
+
+    path = tmp_path / "run"
+    result = optimize(
+        NoCitations(),
+        DemoTeacher("harness-only"),
+        Harness(budget=560),
+        cases("dev", 8, "mixed"),
+        cases("validation", 48, "mixed"),
+        cases("regression", 12, "regression"),
+        path,
+        mode="harness-only",
+    )
+    assert Checkpoints(path / "checkpoints").active() == result["original"]
+    summary = summarize_run(path)
+    decision = summary["decisions"]["harness"]
+    assert decision["effect"]["wins"] == 24
+    assert decision["supported_effect"]["wins"] == 0
+    assert not decision["accepted"]
+    assert "Support-adjusted validation | 0 |" in render_markdown(summary)

@@ -6,7 +6,16 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from tensor_harness_lab import Checkpoints, Generation, Harness, MLXStudent, answer
+from tensor_harness_lab import (
+    Checkpoints,
+    Generation,
+    Harness,
+    LocalTeacher,
+    MLXStudent,
+    answer,
+    doctor,
+    react,
+)
 from tensor_harness_lab.demo import ToyStudent
 
 
@@ -97,3 +106,47 @@ def test_reject_native_overflow_and_packed_edits_without_writing():
         with np.errstate(over="ignore"), pytest.raises(ValueError, match=message):
             student.store_tensor("weight", np.full((2, 2), 1e9, dtype=np.float32))
         assert student.model.weight is original
+
+
+@pytest.mark.parametrize(
+    ("response", "field"),
+    [
+        (None, "Generation"),
+        (Generation(b"wrong", 1, 0.0), "text"),
+        (Generation("{}", 129, 0.0), "cap"),
+        (Generation("{}", 1, float("nan")), "seconds"),
+        (Generation("{}", 1, 0.0, peak_gib=-1), "peak_gib"),
+        (Generation("{}", 1, 0.0, processed_tokens=True), "processed_tokens"),
+    ],
+)
+def test_reject_malformed_generations_before_consumption(response, field):
+    student = ToyStudent()
+    student.generate = lambda *_: response
+    with pytest.raises((TypeError, ValueError), match=field):
+        LocalTeacher(student, max_tokens=64).propose({})
+    with pytest.raises((TypeError, ValueError), match=field):
+        react.run_task(
+            student, react.Task("x", "test", "What?", "1", {}), react.Policy()
+        )
+
+
+def test_local_teacher_uses_its_own_bound():
+    student = ToyStudent()
+    student.generate = lambda tokens, cap: Generation("{}", cap, 0.5)
+    teacher = LocalTeacher(student, max_tokens=64)
+    proposal = teacher.propose({})
+    assert (proposal.text, proposal.output_tokens, proposal.seconds) == ("{}", 64, 0.5)
+    student.generate = lambda tokens, cap: Generation("{}", cap + 1, 0.0)
+    with pytest.raises(ValueError, match="cap"):
+        teacher.propose({})
+
+
+def test_doctor_rejects_overrun_before_passing_probe(tmp_path, monkeypatch):
+    student = ToyStudent()
+    student.architecture = "test"
+    student.generate = lambda tokens, cap: Generation("private", cap + 1, 0.0)
+    monkeypatch.setattr(doctor, "_mlx_status", lambda: "installed")
+    monkeypatch.setattr(doctor, "MLXStudent", lambda *a, **kw: student)
+    report = doctor.check("test", tmp_path)
+    assert report["core"] == "passed" and not report["ok"]
+    assert "cap" in report["error"] and "private" not in str(report)
