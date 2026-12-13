@@ -27,6 +27,12 @@ The check verifies that the selected packed projection exists and cannot be edit
 
 The [SDK contract](sdk.md) explains cache ownership. CPU-only tests cover custom adapter overruns, cancellation, deadline errors, cache invalidation, packed edit refusal, overflow and changed tokenizer, template or weights.
 
+## Linux CPU conformance
+
+The [dedicated workflow](../.github/workflows/torch-cpu.yml) tests an installed wheel with Python 3.12, CPU-only PyTorch and the dense Qwen2.5-0.5B-Instruct snapshot on Linux x86-64. It runs on relevant changes in same-repository development pull requests, when those files reach QA and on manual dispatch. The job downloads about 1 GB of public model files at a pinned revision and checks [all seven hashes](../.github/qwen2.5-0.5b.sha256) before offline inference. Ordinary core installs and tests do not download any model.
+
+The smoke test checks token accounting including the stop token, context limits, cancellation, deadline handling, activations, an edit, overlay loading, exact restoration and rollback. Checkpoint fingerprints include architecture and numerical runtime settings. Start a new checkpoint store when moving between CPU architectures. A successful smoke run establishes adapter conformance on that runner. It makes no accuracy or speed claim.
+
 ## Experimental CPU adapter
 
 Use the SDK in a separate environment from MLX. The standard install still needs only NumPy. The CLI model path continues to select MLX. This adapter targets a trusted local Qwen2.5-0.5B-Instruct directory with one BF16 `model.safetensors` file and the complete original tokenizer. It disables remote code and downloads. Use an immutable snapshot and review its provenance before loading it.
