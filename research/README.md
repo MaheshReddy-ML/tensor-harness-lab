@@ -14,3 +14,7 @@
 `python research/audit_locked_results.py research` validates the aggregate counts, efficiency ratios and paired intervals used in the paper. With Matplotlib installed, `python research/plot_publication.py` redraws the three publication figures from the same aggregates. The separate research archive is required for regenerating item-level results. No raw datasets, item traces, unpublished manuscript, or model snapshots are distributed here.
 
 The SDK tests validate software behavior. They do not supply new empirical evidence of WSP or harness efficacy.
+
+## Follow-up comparisons
+
+The [passage window](window-results.md), [citation renderer](citation-results.md) and [short answer instruction](shape-results.md) studies have their own locks and outcomes. The instruction study rejected a candidate that lost protected answers despite higher confirmation accuracy. These follow-ups leave the original paper aggregates intact.

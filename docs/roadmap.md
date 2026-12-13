@@ -23,6 +23,6 @@ The 1.4.0 terminal added interactive commands, history and compact help. The nex
 
 ## Next experiment
 
-1. **Separate remaining failures.** [Issue #49](https://github.com/MaheshReddy-ML/tensor-harness-lab/issues/49) isolated a serialization failure with [an offline example](diagnostics.md#replay-explicit-source-ids). Keep rendering opt-in. On fresh development cases, distinguish truncated JSON from missing IDs and wrong answers before changing generation caps.
+1. **Keep the original instruction.** A [locked comparison of short answers](../research/shape-results.md) improved verified confirmation answers from 18 to 43 of 48 after opt-in rendering. Three regression successes and one local guide success were lost. Only one of 216 replies reached the generation limit. Retain existing caps and distinguish format failures from wrong answers in new workloads.
 2. **Test independent data.** Obtain a consented local pack with new task families and unrelated regression cases. Check source labels and split overlap before locking the pack, code, strongest controls, thresholds and analysis. Keep private rows local. Do not reuse published confirmation tasks for tuning.
 3. **Decide on evidence.** Run independent teacher-free comparisons. Require verified gains over each strong control, no lost exact or verified successes, no extra invalid attempts and bounded token and latency costs. Publish aggregate outcomes and rollback decisions, including failures. Treat tool-use transfer and weight changes as separate hypotheses.
