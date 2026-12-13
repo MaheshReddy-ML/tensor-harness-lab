@@ -6,12 +6,19 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
-from .harness import EvidenceLabel, validate_context_input
+from .citation_format import diagnose_citations, render_citations
+from .harness import (
+    EvidenceLabel,
+    check_citations,
+    parse_object,
+    validate_context_input,
+)
 from .storage import read_regular_bytes, strict_json
 
 _SPLITS = ("dev", "validation", "test", "regression")
@@ -65,7 +72,8 @@ def _read(path: Path, limit: int) -> tuple[dict, str]:
     try:
         obj = strict_json(payload.decode("utf-8"))
         # Escaped unpaired surrogates pass the JSON decoder but cannot be prompted.
-        json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        if b"\\u" in payload:
+            json.dumps(obj, ensure_ascii=False).encode("utf-8")
     except (ValueError, RecursionError):
         raise ValueError("Expected valid UTF-8 JSON without duplicate keys") from None
     if (
@@ -186,3 +194,120 @@ def load_evidence(path: Path, *, against: Path | None = None) -> EvidenceDataset
     data = _parse(raw, sha)
     _separation(data, previous)
     return data
+
+
+def _observation(case: EvidenceCase, item: dict) -> tuple[str, dict[str, str], bool]:
+    if not isinstance(item, dict) or set(item) != {
+        "raw",
+        "context",
+        "final_output_tokens",
+        "generation_cap",
+    }:
+        raise ValueError(
+            "Expected raw, context, final_output_tokens and generation_cap"
+        )
+    raw, context = item["raw"], item["context"]
+    tokens, cap = item["final_output_tokens"], item["generation_cap"]
+    if not isinstance(raw, str) or len(raw) > 65536:
+        raise ValueError("Expected response text up to 65,536 characters")
+    try:
+        raw.encode("utf-8")
+    except UnicodeError:
+        raise ValueError("Invalid response text encoding") from None
+    if (
+        type(tokens) is not int
+        or type(cap) is not int
+        or not 16 <= cap < 131072
+        or not 0 <= tokens <= cap
+    ):
+        raise ValueError("Invalid final output count or generation cap")
+    if not isinstance(context, dict) or any(
+        key not in case.documents
+        or not isinstance(text, str)
+        or not text.strip()
+        or text not in case.documents[key]
+        for key, text in context.items()
+    ):
+        raise ValueError("Use only retained passages from the original documents")
+    return raw, context, tokens == cap
+
+
+def _counts() -> dict:
+    return {"exact": 0, "verified": 0, "invalid": 0, "diagnoses": Counter()}
+
+
+def _tally(
+    views: tuple[dict, ...],
+    label: EvidenceLabel,
+    reply: str,
+    context: dict[str, str],
+    at_cap: bool,
+) -> bool:
+    reason = label.check(reply, context)
+    passed = reason == "matched_evidence"
+    if passed:
+        # The evidence grader already checked both conditions.
+        exact, invalid = True, False
+    else:
+        value = (parse_object(reply) or {}).get("answer")
+        exact = type(value) in (str, int) and str(value).strip() == label.answer.strip()
+        invalid = check_citations(reply, tuple(context)) != "visible_ids"
+    diagnosis = diagnose_citations(reply, reason, at_cap=at_cap)
+    for counts in views:
+        counts["exact"] += exact
+        counts["verified"] += passed
+        counts["invalid"] += invalid
+        counts["diagnoses"][diagnosis] += 1
+    return passed
+
+
+def replay_evidence(study: EvidenceDataset, saved: Path | dict) -> dict:
+    """Aggregate raw and separately rendered grades from one complete local capture.
+
+    No inference, case identifiers in the output, or writes. The supplied context
+    describes what the student retained, not everything in the original file.
+    """
+    data = _read(saved, 16 << 20)[0] if isinstance(saved, Path) else saved
+    if (
+        not isinstance(data, dict)
+        or set(data) != {"version", "sha256", "replies"}
+        or type(data["version"]) is not int
+        or data["version"] != 1
+        or data["sha256"] != study.sha256
+    ):
+        raise ValueError("Expected version 1 replies bound to this dataset digest")
+    rows = data["replies"]
+    if not isinstance(rows, dict) or rows.keys() != {case.id for case in study.cases}:
+        raise ValueError("Provide exactly one reply for each dataset case")
+    splits: dict[str, dict] = {
+        name: {
+            "n": 0,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": _counts(),
+            "rendered": _counts(),
+            "verified": {"retained": 0, "gained": 0, "lost": 0},
+        }
+        for name in _SPLITS
+    }
+    for case in study.cases:
+        split = splits[case.split]
+        split["n"] += 1
+        try:
+            raw, context, at_cap = _observation(case, rows[case.id])
+        except ValueError as exc:
+            raise ValueError(f"{case.split} row {split['n']} - {exc}") from None
+        rendered = render_citations(raw, context)
+        split["changed"] += raw != rendered
+        split["at_cap"] += at_cap
+        if raw == rendered:
+            before = after = _tally(
+                (split["raw"], split["rendered"]), case.label, raw, context, at_cap
+            )
+        else:
+            before = _tally((split["raw"],), case.label, raw, context, at_cap)
+            after = _tally((split["rendered"],), case.label, rendered, context, at_cap)
+        if before or after:
+            change = "retained" if before and after else "gained" if after else "lost"
+            split["verified"][change] += 1
+    return {"sha256": study.sha256, "cases": len(study.cases), "splits": splits}

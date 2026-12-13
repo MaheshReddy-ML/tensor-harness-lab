@@ -89,7 +89,7 @@ Start `thlab` in a writable directory. No files are created until you choose an 
 
 Edit the JSON file before validating to use your own cases. The session remembers the last pack and result until you quit. Quote paths containing spaces. The default paths are `trial`, `cases.json` and `comparison`. Choose fresh paths for new work. Use `/resume FOLDER` to continue a matching fixture comparison after `/validate FILE`. The session uses the offline fixture. For local models, use the explicit commands below.
 
-Use `/help` to see shortcuts. Where Python readline is available, Tab completes commands and Up recalls previous input. Ctrl-C cancels the current action and Ctrl-D at an empty prompt exits. Set `NO_COLOR=1` to omit colors or use `thlab --no-animation` for static output. Piping the bare command prints help and exits.
+Type `/evidence` to replay a synthetic citation study without a model, or `/evidence study` for a [local capture](docs/evidence.md#replay-saved-replies). Use `/help` to see shortcuts. Where Python readline is available, Tab completes commands and Up recalls previous input. Ctrl-C cancels the current action and Ctrl-D at an empty prompt exits. Set `NO_COLOR=1` to omit colors or use `thlab --no-animation` for static output. Piping the bare command prints help and exits.
 
 ## Try your own cases
 
