@@ -93,6 +93,8 @@ def render_check(result: dict) -> str:
                 issue = f"{unit} {left[key]:.4g} to {right[key]:.4g} exceeds {result['max_cost_ratio']}x"
             detail("! " + issue.replace("_", " "))
     lines.append("")
+    if result["fixture"]:
+        detail("Fixture only. Use --model or an SDK student for evidence.")
     if result["missing"]:
         detail("Missing splits    " + ", ".join(result["missing"]))
     if result["no_gain"]:

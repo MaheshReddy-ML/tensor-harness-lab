@@ -68,7 +68,9 @@ def smoke(artifact: Path) -> None:
         paired = cli(*run)
         check = cli("pack", "check", output, expected=1)
         if (
-            check["missing"] != ["validation", "test"]
+            not check["fixture"]
+            or check["status"] != "hold"
+            or check["missing"] != ["validation", "test"]
             or check["splits"] != paired["splits"]
         ):
             raise RuntimeError("Starter comparison lacks held-out evidence")

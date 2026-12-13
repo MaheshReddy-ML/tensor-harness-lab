@@ -41,14 +41,16 @@ Validation checks split families, normalized questions and cross-split duplicate
 
 Use `thlab pack check trial --format text` or `/check trial` in a terminal session. The check reads the sealed comparison and displays verified counts before and after, individual gains and losses, and reasons to keep the baseline. It never loads a model, regenerates episodes or deploys a policy. Keep using `pack report` for descriptive comparisons.
 
-For CI, run `thlab pack check trial > check.json` and use the process exit code. The JSON includes `status`, `missing`, `no_gain`, `failures`, `max_cost_ratio` and the aggregate paired `splits`. The same data is available through `pack_check(Path("trial"))`. No case IDs are included.
+For CI, run `thlab pack check trial > check.json` and use the process exit code. The JSON includes `status`, `fixture`, `missing`, `no_gain`, `failures`, `max_cost_ratio` and the aggregate paired `splits`. The same data is available through `pack_check(Path("trial"))`. No case IDs are included.
 
 | Status | Exit | Interpretation |
 | --- | ---: | --- |
 | `pass` | 0 | More verified successes on **both** validation and test, and every preservation check passed. |
-| `hold` | 1 | A held-out split is absent or has no verified gain. The two-split starter cannot pass. |
+| `hold` | 1 | A held-out split is absent, has no verified gain, or the run used the built-in fixture. |
 | `fail` | 1 | A regression or a resource limit violation takes priority over a hold. |
 | Input error | 2 | The comparison is missing, incomplete, inconsistent or unreadable. Check stderr and resume an interrupted run with its original inputs. |
+
+The built-in offline fixture never qualifies for a pass. It runs deterministic Python code without model inference, so the check shows its times but ignores the wall-time threshold for that fixture only. It still checks quality and token costs. Use `pack run --model` or an SDK student to measure actual model behavior.
 
 Every split must retain each exact, grounded, verified and completed case. Invalid action counts, pooled invalid rate and retries must not increase. An executed invalid action or missing attempts blocks a pass. Each split allows up to 1.25 times baseline total tokens and summed episode time. Review timings on representative workloads because a small change in scheduling can dominate a tiny fixture. Improvements in exact answers alone never suffice, even on packs with `"scoring": "exact"`.
 

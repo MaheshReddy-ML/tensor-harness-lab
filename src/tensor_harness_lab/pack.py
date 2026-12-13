@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from .backend import Student
 
 _SPLITS = ("dev", "validation", "regression", "test")
+_FIXTURE_CHECKPOINT = digest_json("pack-fixture-v1")
 
 
 @dataclass(frozen=True)
@@ -200,7 +201,7 @@ def _fixture():
 
     class Example(ToyStudent):
         def fingerprint(self):
-            return digest_json("pack-fixture-v1")
+            return _FIXTURE_CHECKPOINT
 
         def generate(self, tokens, cap):
             prompt = json.loads(self.decode(tokens).split("\n")[-1])
@@ -246,6 +247,11 @@ def _episodes(
     complete = finished.exists()
     reports = {}
     failures = {}
+    # Match the original sealed identity without instantiating a student.
+    fixture = (
+        protocol.get("checkpoint") == _FIXTURE_CHECKPOINT
+        and protocol.get("adapter") == f"{__name__}._fixture.<locals>.Example"
+    )
     checksums: list[str] = []
     if (
         protocol["primary"] not in ("exact", "verified")
@@ -308,6 +314,9 @@ def _episodes(
             # Apply preservation and cost limits to every split. Require
             # verified gains separately on validation and test only.
             issues = repair_stats.failures(candidate, baseline, regression=True)
+            # The fixture measures Python dispatch and scheduling, with no inference.
+            if fixture and "seconds limit" in issues:
+                issues.remove("seconds limit")
             if "missing attempts" not in issues and any(
                 not row["attempted_actions"] for row in (*baseline, *candidate)
             ):
@@ -332,8 +341,10 @@ def _episodes(
             and reports[s]["candidate"]["verified"]
             <= reports[s]["baseline"]["verified"]
         ]
+        status = "hold" if fixture or missing or no_gain else "pass"
         return {
-            "status": "fail" if failures else "hold" if missing or no_gain else "pass",
+            "status": "fail" if failures else status,
+            "fixture": fixture,
             "max_cost_ratio": repair_stats.MAX_COST_RATIO,
             "missing": missing,
             "no_gain": no_gain,

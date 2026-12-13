@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+from contextlib import nullcontext
 
 import pytest
 
@@ -11,7 +12,7 @@ from tensor_harness_lab.backend import Generation
 from tensor_harness_lab.demo import ToyStudent
 
 
-def trial(tmp_path, monkeypatch, *, missing=(), change="gain"):
+def trial(tmp_path, monkeypatch, *, missing=(), change="gain", fixture=False):
     path = tmp_path / "task file.json"
     pack.init_pack(path)
     data = json.loads(path.read_text())
@@ -85,7 +86,12 @@ def trial(tmp_path, monkeypatch, *, missing=(), change="gain"):
 
     monkeypatch.setattr(pack, "run_task", measured)
     directory = tmp_path / "saved trials"
-    report = pack.run_pack(path, directory, student=Student())
+    student = Student()
+    if fixture:
+        simulated = pack._fixture()
+        simulated.generate = student.generate
+        student = simulated
+    report = pack.run_pack(path, directory, student=student)
     assert pack.pack_report(directory) == report
     return directory
 
@@ -172,3 +178,50 @@ def test_check_text_and_incomplete_pack(tmp_path, monkeypatch):
     complete.write_text("{}")
     with pytest.raises(ValueError):
         pack.pack_check(directory)
+
+
+@pytest.mark.parametrize(
+    ("change", "status"),
+    [("gain", "hold"), ("latency", "hold"), ("loss", "fail"), ("tokens", "fail")],
+)
+def test_fixture_is_ineligible_and_clock_is_descriptive(
+    tmp_path, monkeypatch, change, status
+):
+    directory = trial(tmp_path, monkeypatch, change=change, fixture=True)
+    saved = pack.pack_report(directory)
+    result = pack.pack_check(directory)
+    assert result["status"] == status and result["fixture"]
+    assert not result["missing"] and not result["no_gain"]
+    assert result["splits"] == saved["splits"] and "fixture" not in saved
+    if change == "latency":
+        assert result["splits"]["regression"]["candidate"]["seconds"] > 3.75
+        assert not result["failures"]
+
+
+@pytest.mark.parametrize(
+    ("change", "status"), [("gain", 0), ("latency", 1), ("tie", 1)]
+)
+def test_check_entrypoint_keeps_adapter_limits(
+    tmp_path, monkeypatch, capsys, change, status
+):
+    from tensor_harness_lab import cli
+
+    directory = trial(tmp_path, monkeypatch, change=change)
+    args = ["thlab", "pack", "check", str(directory)]
+    monkeypatch.setattr(sys, "argv", args)
+    with pytest.raises(SystemExit) if status else nullcontext() as error:
+        cli.main()
+    assert not status or error.value.code == status
+    result = json.loads(capsys.readouterr().out)
+    assert result == pack.pack_check(directory) and not result["fixture"]
+    args.extend(["--format", "text"])
+    with pytest.raises(SystemExit) if status else nullcontext() as error:
+        cli.main()
+    text = capsys.readouterr().out
+    assert result["status"].upper() in text
+    if change == "latency":
+        assert "exceeds 1.25x" in text
+    elif change == "tie":
+        assert "No verified gain" in text
+    else:
+        assert "Both held-out splits improved" in text
