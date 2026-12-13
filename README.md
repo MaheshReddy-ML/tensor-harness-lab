@@ -107,6 +107,7 @@ Edit the generated cases and run again in a fresh directory. The default student
 | Goal | Guide |
 | --- | --- |
 | Check installation, snapshots or citations | [Diagnostics](docs/diagnostics.md) · [Compatibility](docs/compatibility.md) |
+| Check labels and keep evaluation splits independent | [Evidence datasets](docs/evidence.md) |
 | Build a task set and understand regressions | [Packs](docs/packs.md) · [Paired reports](docs/paired.md) |
 | Use context management from Python | [Text SDK](docs/sdk.md) · [Dependency-free imports](docs/performance.md#context-only-use) |
 | Study adaptive ReAct | [Campaigns](docs/astra.md) · [Action replay](docs/repair.md) |

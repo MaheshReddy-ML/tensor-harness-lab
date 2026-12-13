@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Validate [local evidence datasets](docs/evidence.md) offline, including label integrity and overlap across splits or against a prior study (#76).
+
 ## 1.6.0
 
 - Keep default prompts, weights and generation caps after the [short answer study](research/shape-results.md) found losses on protected cases. Review the [audit and performance measurements](docs/performance.md#16-development-audit).
