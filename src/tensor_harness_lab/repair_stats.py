@@ -220,6 +220,6 @@ def failures(
     for key in ("seconds", "total_tokens"):
         if new[key] > MAX_COST_RATIO * old[key]:
             failed.append(f"{key} limit")
-    if not regression and weight and new["verified"] <= old["verified"]:
+    if not regression and new["verified"] <= old["verified"]:
         failed.append("no verified gain over control")
     return failed

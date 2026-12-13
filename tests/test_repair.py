@@ -276,3 +276,56 @@ def test_comparison_protects_frozen_rows(tmp_path, monkeypatch, capsys):
     with pytest.raises(SystemExit) as error:
         cli.main()
     assert error.value.code == 2 and not capsys.readouterr().out
+
+
+@pytest.mark.parametrize("tie", ["validation", "test"])
+def test_tied_repair_keeps_adaptive_baseline(tmp_path, monkeypatch, tie):
+    from tensor_harness_lab import repair as r
+    from tensor_harness_lab.backend import Generation
+
+    student = _study(tmp_path)
+    original = student.generate
+    same = False
+
+    def generate(tokens, cap):
+        if same or "Return only one JSON object" in student.decode(tokens):
+            return Generation(
+                '{"summary":"ready","action":"finish","answer":"yes"}', 8, 0.0
+            )
+        return original(tokens, cap)
+
+    student.generate = generate
+    arm = r._arm
+
+    def paired(student, directory, protocol, split, *args, **kwargs):
+        nonlocal same
+        same = split == tie
+        return arm(student, directory, protocol, split, *args, **kwargs)
+
+    monkeypatch.setattr(r, "_arm", paired)
+    assert r.evaluate(student, tmp_path)["selected"] == (
+        "B" if tie == "validation" else "C"
+    )
+    assert r.freeze(student, tmp_path)["deployed"] == "B"
+    assert (
+        "no verified gain over control"
+        in r._load(tmp_path / f"{'final' if tie == 'test' else tie}.json")["failures"][
+            "C"
+        ]
+    )
+
+
+@pytest.mark.parametrize("legacy", [1, 2])
+def test_old_repair_locks_are_read_only_after_completion(tmp_path, legacy):
+    from tensor_harness_lab import repair as r
+
+    student = ToyStudent()
+    protocol = r.lock(student, tmp_path, {})
+    assert protocol["version"] == 3
+    protocol["version"] = legacy
+    del protocol["design"]["gain"]
+    r._save(tmp_path / "protocol.json", protocol)
+    with pytest.raises(ValueError, match="protocol"):
+        r.observe(student, tmp_path)
+    r._save(tmp_path / "final.json", {})
+    assert r._check(student, tmp_path) == protocol

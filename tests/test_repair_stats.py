@@ -156,3 +156,10 @@ def test_real_trace_accounting_and_nonleaking_pairs():
     assert scores["rejected_calls"] == scores["executed_invalid"] == 0
     assert failures([result], [result], regression=True) == []
     assert task.question not in str(compare([result], [result]))
+
+
+def test_clean_tie_and_cheaper_mistakes_cannot_promote():
+    clean = [row("x")]
+    assert "no verified gain over control" in failures(clean, clean)
+    assert failures(clean, clean, regression=True) == []
+    assert failures([row("x", False)], [row("x", False, errors=1)])
