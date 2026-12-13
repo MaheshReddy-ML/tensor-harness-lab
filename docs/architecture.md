@@ -31,9 +31,10 @@ The benchmark JSON is an array of records with `id`, `question`, `documents` (an
 | `benchmark` | Exact match, support visibility, citation counts, grounded accuracy, resources and paired exact comparisons. |
 | `optimize` | Staged proposals, validation against the strongest accepted stage, unrelated regression gate and audit records. |
 | `checkpoint` | Base-bound immutable overlay, integrity checking and atomic active-version pointer. |
+| `evidence` | [Offline study validation](evidence.md), literal excerpt labels and split separation for document answers. |
 | `cli` | Configuration, teacher-free inference, paired held-out benchmarks, inspection and rollback. |
 
-A new adapter implements `Student`. Inference-only use requires tokenization, prompt construction, generation and a stable model-and-numeric-configuration fingerprint. Weight runs additionally require native snapshot/restore, a dense read view, a checked native write, and a module activation hook when contrast probes are used. A model adapter may be backed by PyTorch or Hugging Face in the future. There are no implementations for those backends in this release. Adapters are trusted host code and must match the text-only research scope. MLX activation capture targets named projection submodules accepting one array. It records the input and output at the last token. Stateful adapters are used from one thread at a time.
+A new adapter implements `Student`. Inference-only use requires tokenization, prompt construction, generation and a stable model-and-numeric-configuration fingerprint. Weight runs additionally require native snapshot/restore, a dense read view, a checked native write, and a module activation hook when contrast probes are used. The [experimental CPU adapter](compatibility.md#experimental-cpu-adapter) uses PyTorch and Transformers through the SDK. Adapters are trusted host code and must match the text-only research scope. MLX activation capture targets named projection submodules accepting one array. It records the input and output at the last token. Stateful adapters are used from one thread at a time.
 
 ## Teacher program schema and trust boundary
 

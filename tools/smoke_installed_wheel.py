@@ -59,6 +59,13 @@ def smoke(artifact: Path) -> None:
 
         if not cli("doctor", "--json")["ok"]:
             raise RuntimeError("Installed environment failed the local check")
+        evidence = root / "private study"
+        summary = cli("evidence", "init", evidence)
+        if (
+            sum(summary["cases"].values()) != 4
+            or cli("evidence", "validate", evidence / "cases.json") != summary
+        ):
+            raise RuntimeError("Installed evidence dataset failed preflight")
         pack = root / "editable cases.json"
         output = root / "local pack"
         cli("pack", "init", pack)
