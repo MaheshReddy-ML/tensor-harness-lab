@@ -387,6 +387,11 @@ def main():
         action="store_true",
         help="grade a separate rendering of explicit source IDs with --evidence or --check-citations",
     )
+    commands["answer"].add_argument(
+        "--diagnostics-only",
+        action="store_true",
+        help="omit reply, IDs and decisions and explain the citation check using final-call usage",
+    )
     commands["answer"].add_argument("--documents", type=Path, required=True)
     for name in ("rollback", "inspect", "export"):
         commands[name].add_argument("--version")
@@ -400,12 +405,13 @@ def main():
             parser.print_help()
         return
     args = parser.parse_args()
-    if (
-        args.command == "answer"
-        and args.render_citations
-        and not (args.check_citations or args.evidence is not None)
+    if args.command == "answer" and not (
+        args.check_citations or args.evidence is not None
     ):
-        parser.error("--render-citations requires --evidence or --check-citations")
+        if args.render_citations:
+            parser.error("--render-citations requires --evidence or --check-citations")
+        if args.diagnostics_only:
+            parser.error("--diagnostics-only requires --evidence or --check-citations")
     if args.command == "doctor":
         from .doctor import check, render
 
@@ -542,13 +548,17 @@ def main():
                             harness,
                             args.question,
                             documents,
+                            include_final_tokens=args.diagnostics_only,
                         )
-                result = {
-                    "raw": redact(raw),
-                    "visible": tuple(context),
-                    "decisions": decisions,
-                    "telemetry": telemetry,
-                }
+                if args.diagnostics_only:
+                    result = {"telemetry": telemetry}
+                else:
+                    result = {
+                        "raw": redact(raw),
+                        "visible": tuple(context),
+                        "decisions": decisions,
+                        "telemetry": telemetry,
+                    }
                 if args.check_citations or label is not None:
                     from .harness import check_citations
 
@@ -557,13 +567,30 @@ def main():
                             return label.check(reply, context)
                         return check_citations(reply, tuple(context))
 
-                    reason = grade(raw)
+                    reply = raw
                     if args.render_citations:
                         from .citation_format import render_citations
 
-                        rendered = render_citations(raw, context)
-                        result.update(raw_reason=reason, rendered=redact(rendered))
-                        reason = grade(rendered)
+                        reply = render_citations(raw, context)
+                        result["raw_reason"] = grade(raw)
+                        if args.diagnostics_only:
+                            result["citation_rendered"] = reply != raw
+                        else:
+                            result["rendered"] = redact(reply)
+                    reason = grade(reply)
+                    if args.diagnostics_only:
+                        from .citation_format import diagnose_citations
+
+                        final = telemetry.pop("final_output_tokens")
+                        cap = harness.generation_cap
+                        result.update(
+                            diagnosis=diagnose_citations(
+                                reply, reason, at_cap=final == cap
+                            ),
+                            final_output_tokens=final,
+                            generation_cap=cap,
+                            output_at_cap=final == cap,
+                        )
                     if label is not None:
                         passed = reason == "matched_evidence"
                         result.update(evidence_matched=passed, reason=reason)
