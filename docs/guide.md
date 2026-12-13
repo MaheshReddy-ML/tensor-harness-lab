@@ -40,6 +40,7 @@ The small fixture exercises scoring and intentionally falls short of the default
 | Command | Purpose |
 | --- | --- |
 | `thlab demo --mode joint --weak-edit --out DIR` | Run deterministic software validation with an intentionally weak edit |
+| `thlab pack check DIR --format text` | [Check verified gains and regressions](packs.md#check-for-improvement) on completed packs. Omit the format for JSON and CI. |
 | `thlab run CONFIG --out DIR` | Evaluate one intervention |
 | `thlab run CONFIG --dry-run` | Check split isolation, context budgets, local snapshot files and file-based proposal structure before loading models |
 | `thlab run CONFIG --out DIR --resume` | Resume a recorded run with identical inputs |

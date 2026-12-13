@@ -231,10 +231,12 @@ def _episodes(
     protocol: dict,
     *,
     show_dev: bool = False,
+    check: bool = False,
     pack: Pack | None = None,
     student: Student | None = None,
     progress: Callable[[str], None] | None = None,
 ) -> dict:
+    from . import repair_stats
     from .astra import _load, _save, verified
     from .episode_report import paired_report
     from .episodes import step_accuracy
@@ -243,6 +245,7 @@ def _episodes(
     finished = directory / "complete.json"
     complete = finished.exists()
     reports = {}
+    failures = {}
     checksums: list[str] = []
     if (
         protocol["primary"] not in ("exact", "verified")
@@ -301,7 +304,16 @@ def _episodes(
         reports[split] = paired_report(
             baseline, candidate, development=show_dev and split == "dev"
         )
-    report = {"primary": protocol["primary"], "splits": reports}
+        if check:
+            # Apply preservation and cost limits to every split. Require
+            # verified gains separately on validation and test only.
+            issues = repair_stats.failures(candidate, baseline, regression=True)
+            if "missing attempts" not in issues and any(
+                not row["attempted_actions"] for row in (*baseline, *candidate)
+            ):
+                issues.append("missing attempts")
+            if issues:
+                failures[split] = issues
     seal = {"lock": lock, "episodes": digest_json(checksums)}
     if complete:
         if _load(finished) != seal:
@@ -310,7 +322,25 @@ def _episodes(
         _save(finished, seal)
     else:
         raise ValueError("Incomplete pack. Resume the run first.")
-    return report
+    if check:
+        required = ("validation", "test")
+        missing = [s for s in required if s not in reports]
+        no_gain = [
+            s
+            for s in required
+            if s in reports
+            and reports[s]["candidate"]["verified"]
+            <= reports[s]["baseline"]["verified"]
+        ]
+        return {
+            "status": "fail" if failures else "hold" if missing or no_gain else "pass",
+            "max_cost_ratio": repair_stats.MAX_COST_RATIO,
+            "missing": missing,
+            "no_gain": no_gain,
+            "failures": failures,
+            "splits": reports,
+        }
+    return {"primary": protocol["primary"], "splits": reports}
 
 
 def run_pack(
@@ -416,3 +446,10 @@ def pack_report(directory: Path, *, show_dev: bool = False) -> dict:
     if type(show_dev) is not bool:
         raise ValueError("Expected a boolean development flag")
     return _episodes(directory, _load(directory / "pack.json"), show_dev=show_dev)
+
+
+def pack_check(directory: Path) -> dict:
+    """Screen a sealed comparison for held-out improvement. Never deploy or rerun."""
+    from .astra import _load
+
+    return _episodes(directory, _load(directory / "pack.json"), check=True)

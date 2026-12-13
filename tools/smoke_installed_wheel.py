@@ -42,15 +42,19 @@ def smoke(artifact: Path) -> None:
             )
         store = root / "joint" / "checkpoints"
 
-        def cli(*args: str | Path) -> dict:
+        def cli(*args: str | Path, expected: int = 0) -> dict:
             completed = subprocess.run(
                 [entrypoint, "--no-animation", *args],
                 cwd=root,
                 env=env,
-                check=True,
+                check=False,
                 capture_output=True,
                 text=True,
             )
+            if completed.returncode != expected:
+                raise RuntimeError(
+                    f"Unexpected CLI status {completed.returncode} for {args[0]} {completed.stderr}"
+                )
             return json.loads(completed.stdout)
 
         if not cli("doctor", "--json")["ok"]:
@@ -62,6 +66,12 @@ def smoke(artifact: Path) -> None:
             raise RuntimeError("Installed starter pack failed preflight")
         run = ("pack", "run", pack, "--out", output)
         paired = cli(*run)
+        check = cli("pack", "check", output, expected=1)
+        if (
+            check["missing"] != ["validation", "test"]
+            or check["splits"] != paired["splits"]
+        ):
+            raise RuntimeError("Starter comparison lacks held-out evidence")
         if (
             cli(*run, "--resume") != paired
             or cli("pack", "report", output) != paired
