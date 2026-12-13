@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add an isolated [Linux x86-64 CPU conformance workflow](docs/compatibility.md#linux-cpu-conformance) for one pinned dense Qwen snapshot. Core installations keep the same dependencies.
 - Check saved local comparisons with [`thlab pack check`, `/check` or the Python SDK](docs/packs.md#check-for-improvement). Report held-out gains, lost cases and cost overruns without new inference.
 - Require optimizer gains to survive [support checks](docs/architecture.md#promotion-and-statistics), and require verified gains for [new repair studies](docs/repair.md#promotion-in-16) (#63). Earlier completed decisions stay readable. Finish interrupted runs with the original version.
 - Apply generation cap and telemetry checks consistently to text inference, ReAct, the local teacher and the doctor probe (#62).

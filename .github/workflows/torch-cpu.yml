@@ -1,0 +1,62 @@
+name: CPU conformance
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [dev]
+    paths:
+      - .github/workflows/torch-cpu.yml
+      - .github/qwen2.5-0.5b.sha256
+      - examples/torch_cpu_smoke.py
+      - examples/mlx_smoke.py
+      - src/tensor_harness_lab/torch_cpu.py
+  push:
+    branches: [QA]
+    paths:
+      - .github/workflows/torch-cpu.yml
+      - .github/qwen2.5-0.5b.sha256
+      - examples/torch_cpu_smoke.py
+      - examples/mlx_smoke.py
+      - src/tensor_harness_lab/torch_cpu.py
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    name: Linux x86-64 CPU
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install the wheel with CPU-only PyTorch
+        run: |
+          test "$(uname -m)" = x86_64
+          uv venv --python 3.12
+          uv build --wheel
+          uv pip install --only-binary :all: --torch-backend cpu dist/*.whl \
+            'torch==2.14.0+cpu' 'transformers==5.26.0' 'numpy==2.5.5'
+          uv pip check
+          .venv/bin/python -c 'import torch; assert torch.version.cuda is None'
+      - name: Verify the pinned public checkpoint
+        env:
+          REVISION: 7ae557604adf67be50417f59c2c2f167def9a775
+        run: |
+          mkdir "$RUNNER_TEMP/qwen"
+          cd "$RUNNER_TEMP/qwen"
+          while read -r digest file; do
+            curl --fail --silent --show-error --location --proto '=https' --retry 2 \
+              --max-time 360 --output "$file" \
+              "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/$REVISION/$file"
+          done < "$GITHUB_WORKSPACE/.github/qwen2.5-0.5b.sha256"
+          sha256sum --strict --check "$GITHUB_WORKSPACE/.github/qwen2.5-0.5b.sha256"
+      - name: Check inference, activation, cancellation, edit and rollback offline
+        run: .venv/bin/python examples/torch_cpu_smoke.py "$RUNNER_TEMP/qwen"
