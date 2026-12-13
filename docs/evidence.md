@@ -7,7 +7,7 @@ thlab evidence init study --format text
 thlab evidence validate study/cases.json --format text
 ```
 
-The starter creates a fresh directory with four synthetic examples. Replace them with data you are allowed to use. The command refuses to overwrite an existing directory. Keep the directory outside the checkout. A validation run reads only local files. It uses no model, teacher, network, checkpoint or optional dependencies.
+The starter creates a fresh directory with four synthetic cases and a matching [replay file](#replay-saved-replies). Replace them with data you are allowed to use. The command refuses to overwrite an existing directory. Keep the directory outside the checkout. A validation run reads only local files. It uses no model, teacher, network, checkpoint or optional dependencies.
 
 Use `thlab evidence validate study/cases.json --against prior/cases.json` to check a second dataset, including same-named splits across studies. JSON is the default. A successful check exits 0 and reports only counts and a full SHA-256 digest of the file bytes. Text shows a digest prefix. Invalid inputs exit 2. A successful preflight establishes structural consistency. It cannot verify consent, semantic entailment or the absence of training contamination.
 
@@ -56,3 +56,35 @@ for case in study.cases:
 ```
 
 Record the full digest before collecting responses. Freeze the model revision, harness, controls, code, split counts and rejection thresholds separately. A digest detects changes relative to a trusted copy. It does not authenticate authorship. Avoid publishing private hashes if they could identify sensitive data.
+
+## Replay saved replies
+
+Check a complete set of answers offline without running a model or changing a checkpoint. `init` includes synthetic replies with a formatting failure and a wrong answer. You can also enter `/evidence` in the interactive terminal for a temporary example, or `/evidence study` to read the two files in that directory.
+
+```sh
+thlab evidence replay study/cases.json study/replies.json --format text
+```
+
+The text view shows verified counts before and after [citation rendering](diagnostics.md#replay-explicit-source-ids), including gains and losses on the same replies. Omit `--format text` for aggregate JSON with exact, invalid and verified counts, [diagnoses](diagnostics.md#report-the-diagnosis-without-response-text), changed serializations and cap hits by split. Neither view includes answers, source IDs, case IDs, family names or passages. Exit 0 means the replay succeeded, even if an answer failed. Invalid evidence exits 2. This report makes no promotion decision.
+
+For new cases replace the example capture completely. The version 1 replies file contains `sha256` from the dataset preflight and a `replies` object keyed by case ID. Include each case exactly once. Editing even whitespace in the dataset invalidates the binding. Maximum file size is 16 MiB. Each entry has four fields.
+
+| Field | Meaning |
+|---|---|
+| `raw` | Original reply string, up to 65,536 characters. The original grader's 32,768-character limit still applies. |
+| `context` | Map of actually retained IDs to the literal text seen by the student. An empty map is valid after full eviction. Each supplied passage must be an unchanged document or a contiguous substring. Rewritten or reordered excerpts require a separate evaluation. |
+| `final_output_tokens` | Last call's nonnegative integer count, at most the cap. Do not substitute the total across calls. |
+| `generation_cap` | Configured final limit, from 16 to 131,071 tokens. |
+
+Keep raw replies and context private. The SDK can take an in-memory capture without writing it to disk.
+
+```python
+from tensor_harness_lab.evidence import replay_evidence
+
+# Use the study loaded above and observations from your own student.
+capture = {"version": 1, "sha256": study.sha256, "replies": observations}
+summary = replay_evidence(study, capture)
+print(summary["splits"]["test"]["verified"])
+```
+
+For each observation use `answer_with_context(..., include_final_tokens=True)`. Pass the returned raw reply, final context, `usage["final_output_tokens"]` and `policy.generation_cap`. Keep any labels and provenance out of the model prompt. Binding the replies to the dataset digest detects a mismatched dataset. It cannot prove a collector supplied the actual context or that a model was independent. Retain a separate trusted experiment lock.

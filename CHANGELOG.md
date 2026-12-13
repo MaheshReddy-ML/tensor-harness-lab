@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Compare raw and rendered grades in [one read-only replay](docs/evidence.md#replay-saved-replies) with `thlab evidence replay`, `/evidence` or Python. Keep replies and source IDs out of aggregate output.
 - Validate [local evidence datasets](docs/evidence.md) offline, including label integrity and overlap across splits or against a prior study (#76).
 
 ## 1.6.0

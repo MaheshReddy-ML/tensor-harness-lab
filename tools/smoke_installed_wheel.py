@@ -66,6 +66,15 @@ def smoke(artifact: Path) -> None:
             or cli("evidence", "validate", evidence / "cases.json") != summary
         ):
             raise RuntimeError("Installed evidence dataset failed preflight")
+        playback = cli(
+            "evidence", "replay", evidence / "cases.json", evidence / "replies.json"
+        )
+        if (
+            playback["sha256"] != summary["sha256"]
+            or playback["splits"]["validation"]["verified"]["gained"] != 1
+            or playback["splits"]["regression"]["rendered"]["verified"] != 0
+        ):
+            raise RuntimeError("Installed evidence replay disagrees with the fixture")
         pack = root / "editable cases.json"
         output = root / "local pack"
         cli("pack", "init", pack)

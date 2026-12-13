@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from .evidence import load_evidence
+from .evidence import load_evidence, replay_evidence
 from .storage import write_json
 from .terminal import TEAL, interactive, paint
 
@@ -21,7 +21,12 @@ def configure(parser: argparse.ArgumentParser) -> None:
     validate.add_argument(
         "--against", type=Path, help="also exclude overlap with a prior dataset"
     )
-    for sub in (start, validate):
+    replay = stages.add_parser(
+        "replay", help="grade saved replies without generating again"
+    )
+    replay.add_argument("dataset", type=Path)
+    replay.add_argument("replies", type=Path)
+    for sub in (start, validate, replay):
         sub.add_argument("--format", choices=("json", "text"), default="json")
 
 
@@ -68,6 +73,26 @@ def _example(directory: Path) -> Path:
             "splits": splits,
         },
     )
+    study = load_evidence(path)
+    responses = {
+        "colour": '{"answer":"green","citations":["a"]}',
+        "place": '```json\n{"answer":"Cedar","citations":["a"]}\n```',
+        "time": '{"answer":"noon","citations":[{"source_id":"a"}]}',
+        "addition": '{"answer":6,"citations":["a"]}',
+    }
+    replies = {
+        row.id: {
+            "raw": responses[row.id],
+            "context": dict(row.documents),
+            "generation_cap": 80,
+            "final_output_tokens": 16,
+        }
+        for row in study.cases
+    }
+    write_json(
+        directory / "replies.json",
+        {"version": 1, "sha256": study.sha256, "replies": replies},
+    )
     return path
 
 
@@ -89,13 +114,34 @@ def _summary(result: dict) -> str:
     return "\n".join(lines)
 
 
+def render_replay(result: dict) -> str:
+    title = "Evidence replay"
+    if interactive(sys.stdout):
+        title = paint(title, TEAL)
+    lines = [
+        f"  {title}",
+        f"  {result['cases']} cases   0 new calls",
+        "",
+        f"  {'Verified':<10} {'Raw':>4} {'After':>5} {'+':>4} {'-':>4}",
+    ]
+    for key, part in result["splits"].items():
+        pair = part["verified"]
+        lines.append(
+            f"  {key:<10} {part['raw']['verified']:>4} {part['rendered']['verified']:>5}"
+            f" {pair['gained']:>4} {pair['lost']:>4}"
+        )
+    lines.extend(["", "  After = rendered citations", "  + gained    - lost"])
+    return "\n".join(lines)
+
+
 def execute(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
     try:
         if args.stage == "init":
-            study = load_evidence(_example(args.directory))
+            result = load_evidence(_example(args.directory)).summary()
+        elif args.stage == "replay":
+            result = replay_evidence(load_evidence(args.dataset), args.replies)
         else:
-            study = load_evidence(args.dataset, against=args.against)
-        result = study.summary()
+            result = load_evidence(args.dataset, against=args.against).summary()
     except FileExistsError:
         parser.error("Directory already exists. Choose a new directory.")
     except OSError:
@@ -103,8 +149,9 @@ def execute(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
     except ValueError as exc:
         parser.error(str(exc))
     if args.format == "text":
-        print(_summary(result))
+        print(render_replay(result) if args.stage == "replay" else _summary(result))
         if args.stage == "init":
-            print("  Edit cases.json to begin.")
+            print("  Created two example files")
+            print("  cases.json and replies.json")
     else:
         print(json.dumps(result, indent=2))
