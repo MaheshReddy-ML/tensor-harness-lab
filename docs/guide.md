@@ -141,7 +141,7 @@ An export carries one overlay and a pointer. It requires the original base weigh
 
 ## Measurement and troubleshooting
 
-The gate uses paired exact-match wins/losses and unrelated regression loss counts. Resource summaries report logical tokens, calls, elapsed generation time, context utilization, and peak allocator memory where available. The observed validation frontier is descriptive. Bootstrap or clustered designs should be implemented by the researcher when the cases are dependent. The SDK's normal interval is descriptive and can be degenerate at a ceiling or with no discordant pairs.
+The gate uses paired exact-match wins and losses and unrelated regression loss counts. When annotations are present, [the same thresholds must hold after unsupported matches lose credit](architecture.md#promotion-and-statistics). Completed reports retain their original decisions. Finish interrupted optimization runs with the original version or use a fresh directory to apply the new rules. Resource summaries report logical tokens, calls, elapsed generation time, context utilization, and peak allocator memory where available. The observed validation frontier is descriptive. Bootstrap or clustered designs should be implemented by the researcher when the cases are dependent. The SDK's normal interval is descriptive and can be degenerate at a ceiling or with no discordant pairs.
 
 - If a candidate fails the gate, inspect `report.json` and the recorded check results.
 - If a snapshot fails to load, check that it uses a built-in text-only Qwen architecture and has its tokenizer and weights present locally.

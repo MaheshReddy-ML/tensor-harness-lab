@@ -32,7 +32,7 @@ def _protocol(student: Student, allowed: dict) -> Record:
     if len(allowed) > 4:
         raise ValueError("At most four probe matrices")
     return {
-        "version": 2,
+        "version": 3,
         "checkpoint": student.fingerprint(),
         "adapter": type(student).__name__,
         "runtime": {
@@ -56,6 +56,7 @@ def _protocol(student: Student, allowed: dict) -> Record:
             "test": "two-sided exact McNemar, descriptive",
             "max_cost_ratio": 1.25,
             "primary": "verified successes vs B, retain exact, grounded and completed cases; reduce invalid rate and retries",
+            "gain": "strict verified gain over B on development, validation and test",
             "weight": "strict verified gain over same-policy unchanged and both random controls",
             "final": "A/B/C plus surviving weight families, one locked pass; no reselection",
         },
@@ -80,8 +81,9 @@ def lock(student: Student, directory: Path, allowed: dict) -> Record:
 def _check(student, directory):
     data = _load(directory / "protocol.json")
     expected = _protocol(student, data["allowed"])
-    if data["version"] == 1 and (directory / "final.json").is_file():
-        expected["version"] = 1
+    if data["version"] in (1, 2) and (directory / "final.json").is_file():
+        expected["version"] = data["version"]
+        del expected["design"]["gain"]
     if data != expected:
         raise ValueError(
             "Checkpoint, runtime, dataset or protocol differs from lock. Use a new study directory."

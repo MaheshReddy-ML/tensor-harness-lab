@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Require optimizer gains to survive [support checks](docs/architecture.md#promotion-and-statistics), and require verified gains for [new repair studies](docs/repair.md#promotion-in-16) (#63). Earlier completed decisions stay readable. Finish interrupted runs with the original version.
 - Apply generation cap and telemetry checks consistently to text inference, ReAct, the local teacher and the doctor probe (#62).
 - Align calculator milestone scoring with trimmed final answers (#61). Read completed packs with `thlab pack report`. Use the original installation for interrupted studies or start a fresh run.
 - Add optional [citation rendering](docs/diagnostics.md#replay-explicit-source-ids) to replay fenced JSON and explicit source objects without a retry. Keep the original reply and grade. The [locked comparison](research/citation-results.md) leaves the default prompt and strict grader unchanged (#49).
