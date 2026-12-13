@@ -11,7 +11,7 @@ Use GitHub's **Report a vulnerability** form in the repository's Security tab. I
 | Other older lines | Assess backports case by case based on impact, compatibility and the availability of an upgrade. No routine backports. |
 | Prereleases and development branches | Test builds only. Report suspected issues privately. |
 
-For example, when 1.5.0 is the latest stable release, 1.5.x is the primary line. A 1.5.1 patch keeps that line current. A stable 1.6.0 moves the primary line to 1.6.x. The 1.0.x commitment continues. A release candidate does not change support. Check the relevant advisory for affected and fixed versions.
+For example, when 1.6.0 is the latest stable release, 1.6.x is the primary line. A 1.6.1 patch keeps that line current. A stable 1.7.0 moves the primary line to 1.7.x. The 1.0.x commitment continues. A release candidate does not change support. Check the relevant advisory for affected and fixed versions.
 
 Use the [upgrade checklist](README.md#upgrade-an-existing-installation) to test a new version separately. If a compatible backport is impractical, document the impact, mitigation and upgrade path in the advisory.
 
