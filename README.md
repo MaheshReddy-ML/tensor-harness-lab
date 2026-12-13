@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://github.com/MaheshReddy-ML/tensor-harness-lab/releases/latest">Download</a> ·
+  <a href="https://huggingface.co/spaces/Mahesh1718/tensor-harness-playground">Interactive demo</a> ·
+  <a href="https://zenodo.org/records/24867717">Paper</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/guide.md">SDK & CLI</a> ·
   <a href="#measured-results">Research results</a> ·
@@ -11,6 +13,9 @@
 <p align="center">
   <a href="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/ci.yml"><img src="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-517b9c" alt="Apache 2.0 license"></a>
+  <a href="https://huggingface.co/spaces/Mahesh1718/tensor-harness-playground"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg" alt="Open the interactive playground on Hugging Face Spaces"></a>
+  <a href="https://huggingface.co/datasets/Mahesh1718/tensor-harness-benchmarks"><img src="https://img.shields.io/badge/Hugging%20Face-Benchmarks-ffce45" alt="Browse benchmark data on Hugging Face"></a>
+  <a href="https://huggingface.co/Mahesh1718/tensor-harness-qwen2.5-1.5b-wsp-delta"><img src="https://img.shields.io/badge/Hugging%20Face-Experimental%20WSP%20delta-ffce45" alt="Inspect the experimental Qwen2.5 1.5B weight delta"></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-276e5d" alt="Python 3.11 and newer">
 </p>
 
@@ -19,6 +24,8 @@
 [Still image](assets/workflow.png) · [Architecture](docs/architecture.md) · [Compatibility matrix](docs/compatibility.md)
 
 Tensor Harness Lab tests changes to small language models. Compare two context policies on local tasks, inspect where answers lost evidence, or evaluate an experimental weight edit against matched controls. A teacher can propose a change during development. The deployed student runs independently.
+
+**Try it in the browser.** [Change the context budget](https://huggingface.co/spaces/Mahesh1718/tensor-harness-playground) and check which supporting records survive. Then [inspect the recorded benchmarks](https://huggingface.co/datasets/Mahesh1718/tensor-harness-benchmarks). A shorter prompt can save tokens while losing correct answers.
 
 ## Quick start
 
@@ -36,6 +43,16 @@ thlab report "$run_dir" --format markdown
 ```
 
 The demo should accept the context policy and reject the weak weight edit. Run `thlab` in a terminal for an interactive session or `thlab --help` for the command list. Interactive progress uses stderr. Add `--no-animation` to disable motion or omit `--format text` for JSON.
+
+### Check the published results
+
+The starter uses an offline fixture. To verify the paper’s reported numbers, run the following from a source checkout with the virtual environment active.
+
+```sh
+python research/audit_locked_results.py research
+```
+
+This checks the frozen aggregates without downloading model weights or regenerating answers. Read the [study protocol](research/PROTOCOL.md) before comparing a new policy. For Python integration, [run the text adapter example](docs/sdk.md#text-inference) and replace its byte counter with your model’s tokenizer.
 
 ### Upgrade an existing installation
 
@@ -117,7 +134,7 @@ flowchart LR
 
 ## Measured results
 
-The latest [independent action study](research/finish-results.md) retained the existing adaptive policy. Optional finish guidance reduced invalid generations by one on 32 confirmation cases. Verified successes stayed at six and retries stayed at three. No model update was promoted. [Engineering benchmarks](docs/performance.md) · [Roadmap](docs/roadmap.md)
+The [independent action study](research/finish-results.md) retained the existing adaptive policy. Optional finish guidance reduced invalid generations by one on 32 confirmation cases. Verified successes stayed at six and retries stayed at three. No model update was promoted. [Engineering benchmarks](docs/performance.md) · [Roadmap](docs/roadmap.md)
 
 The locked harness study evaluated 192 held-out questions on two unchanged Qwen models across four context budgets. Results are pooled over 384 item–model observations per policy.
 
@@ -133,8 +150,12 @@ The optimized harness used **64.0% less input than model-driven execution**, **2
 
 [Evidence and reproduction](research/README.md) · [All eight arms and confidence intervals](docs/harness_generalization.md) · [Citation](CITATION.cff)
 
-[Social preview](assets/social-preview.png)
+[Preprint on Zenodo](https://zenodo.org/records/24867717) · [DOI 10.5281/zenodo.24867717](https://doi.org/10.5281/zenodo.24867717) · [Social preview](assets/social-preview.png)
+
+Cite the paper for the experiments and record the exact software tag or commit for your own runs. The [citation formatting study](research/citation-results.md) is a later experiment, separate from the preprint.
 
 ## Develop
 
 Run `python -m pip install -e '.[test]'` and `python -m pytest -q`. The core suite runs without MLX. See [contributing](CONTRIBUTING.md) for quality checks and a cached-model test. The repository uses [Apache-2.0](LICENSE).
+
+Useful contributions include new task packs with clear redistribution rights, tokenizer budget tests and paired regressions that expose missing evidence. If the tools help your research, consider [starring the project](https://github.com/MaheshReddy-ML/tensor-harness-lab).
