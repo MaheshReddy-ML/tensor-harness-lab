@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 
+- Keep default prompts, weights and generation caps after the [short answer study](research/shape-results.md) found losses on protected cases. Review the [audit and performance measurements](docs/performance.md#16-development-audit).
 - Add [`thlab answer --diagnostics-only`](docs/diagnostics.md#report-the-diagnosis-without-response-text) to omit response text and IDs while distinguishing rejected fences and parse failures at or below the final generation cap.
 - Add an isolated [Linux x86-64 CPU conformance workflow](docs/compatibility.md#linux-cpu-conformance) for one pinned dense Qwen snapshot. Core installations keep the same dependencies.
 - Check saved local comparisons with [`thlab pack check`, `/check` or the Python SDK](docs/packs.md#check-for-improvement). Report held-out gains, lost cases and cost overruns without new inference. Exclude the built-in fixture from approval and treat its timings as descriptive (#71).
