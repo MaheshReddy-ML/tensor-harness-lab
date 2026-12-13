@@ -1,0 +1,93 @@
+{
+  "data": {
+    "cases": {
+      "dev": 16,
+      "validation": 48,
+      "test": 48,
+      "regression": 24
+    },
+    "families": {
+      "dev": 8,
+      "validation": 24,
+      "test": 24,
+      "regression": 2
+    },
+    "sources": 3,
+    "sha256": "285324452e8c538c49424c879e6ee5542be88180cfef8b1057789d2a8ecca46e"
+  },
+  "source_sha256": {
+    "squad.json": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+    "hotpot.jsonl": "58e1e0497829d96e09250ad6e212c9bf490407300f7e188de6aa713014172aaf",
+    "gsm.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "hotpot.parquet": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+  },
+  "models": {
+    "dense": {
+      "name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "fingerprint": "005264191911bc1b5c06fdba29d5297f3a3cc9823aa5169b7b0c645980981868"
+    },
+    "packed": {
+      "name": "Qwen/Qwen3-1.7B-MLX-4bit",
+      "revision": "21457c6f51ed54a7c16e988c0844db973815c137",
+      "fingerprint": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81"
+    }
+  },
+  "controls": {
+    "default": "Return a JSON object with answer and citations. Cite supporting source IDs.",
+    "instruction": "Return a JSON object with answer and citations. Cite supporting source IDs. Output only raw JSON with citations as an array of ID strings, without Markdown.",
+    "shape": "Answer with only the shortest exact answer and source IDs. Return raw JSON only, like {\"answer\":\"blue\",\"citations\":[\"doc7\"]}. Replace both example values. No Markdown."
+  },
+  "policy": {
+    "retention": "lexical",
+    "budget": 1024,
+    "document_cap": 320,
+    "generation_cap": 80
+  },
+  "pilot": {
+    "sha256": "285324452e8c538c49424c879e6ee5542be88180cfef8b1057789d2a8ecca46e",
+    "policy": {
+      "retention": "lexical",
+      "budget": 1024,
+      "document_cap": 320,
+      "generation_cap": 80
+    },
+    "split": "dev",
+    "n": 16,
+    "candidate": "schema",
+    "compare": [
+      "default",
+      "instruction",
+      "shape"
+    ],
+    "prompt": "Return only {\"answer\":\"...\",\"citations\":[\"...\"]}. Give the shortest exact answer. For yes or no, use lowercase. Cite all and only the supporting source IDs without brackets inside the strings. No Markdown.",
+    "eligibility": "After the existing renderer, strictly more verified answers than default and at least as many as both alternatives. Preserve every exact and verified success against every control. No increase in invalid responses, one call per case, at most 1.25x tokens and elapsed seconds for the split. Otherwise do not run schema on other splits. Evaluate incumbent prompts on the independent splits as controls and assess paired rendering without any new default."
+  },
+  "python": "3.14.6",
+  "packages": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.31.3",
+    "numpy": "2.5.5",
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3"
+  },
+  "sha256": {
+    "research/prepare_independent.py": "b676bb6317670b9aded72e1d3310ae88ffe943a449658c8c92555f6671659509",
+    "research/compare_independent.py": "57b599bbfa959741cc889ed929b1274366f51b5a17a0a402fcf23945127b022b",
+    "research/independent-protocol.md": "39dc9349c523f634d63d0b215caff6c70cf0655e41204a45446b3ebef555b3c5",
+    "src/tensor_harness_lab/backend.py": "1f632ed91348f3d18b30c5ba9eb41ad80537cc42330d827a734a0fb6dbb85087",
+    "src/tensor_harness_lab/harness.py": "01d278c45e67eb3767b36c04d27bed7e81f56a3c59f96d921af6d2190ebd708f",
+    "src/tensor_harness_lab/storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c",
+    "src/tensor_harness_lab/citation_format.py": "a26b95136b940207732d59ba4d238e3cce211337849a22f8ea56912d4cd1fae8",
+    "src/tensor_harness_lab/evidence.py": "a2045eed2426a8430e1cc22669ffe626789947febf3f40dbdcb79e7b119f7e11"
+  },
+  "private_method": {
+    "collect.py": "143f733b445b28f1c05ccebf996fab80024ac4900e2c2b248acb8dde13c1af8b",
+    "pilot.py": "e04fe84ade0a662127a5c9662f906b2b5aef4cf9778735c814f4abbac4615b13",
+    "pilot-plan.json": "1a8af3eea65189df72013d2bbcb7df94608fb2f25103544c69ef15128539f15b",
+    "pilot_analyze.py": "62272d8132671ad22c44c41e7dccf07e5b5ef63c4f5cc5484710a5454bed4b8a",
+    "pilot/summary.json": "da14d4181db5319b1e5fcf48d5d50f242014f6f91353bf00c5bb216034799d5a",
+    "check_selection.py": "03e95b51a60d5696f76ee14cc06cf9c26b3d4c39a724eba792add8289a249198",
+    "preflight-packed.py": "835f84452af3856656a205b8eda7b752e0688a3cbde543be294a4428a7fc4f02"
+  }
+}
