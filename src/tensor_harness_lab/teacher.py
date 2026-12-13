@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from .backend import Student
+from .backend import Student, generate_checked
 from .storage import read_bytes
 
 
@@ -51,7 +51,7 @@ class LocalTeacher:
         )
         if len(tokens) + self.max_tokens > min(self.student.context_limit, 8192):
             raise ValueError("Teacher evidence exceeds its context budget")
-        response = self.student.generate(tokens, self.max_tokens)
+        response = generate_checked(self.student, tokens, self.max_tokens)
         return Proposal(
             response.text,
             len(tokens),

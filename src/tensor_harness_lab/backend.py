@@ -7,6 +7,7 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from sys import float_info
 from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
@@ -39,6 +40,33 @@ class TextStudent(Protocol):
     def decode(self, tokens: Sequence[int]) -> str: ...
     def prompt(self, system: str, user: str) -> list[int]: ...
     def generate(self, tokens: list[int], cap: int) -> Generation: ...
+
+
+def generate_checked(student: TextStudent, tokens: list[int], cap: int) -> Generation:
+    """Reject adapter contract violations before interpreting a response."""
+    generated = student.generate(tokens, cap)
+    if not isinstance(generated, Generation):
+        raise TypeError("Student adapter must return a Generation")
+    if not isinstance(generated.text, str):
+        raise TypeError("Invalid student generation text")
+    counts = [("output_tokens", generated.output_tokens)]
+    if generated.processed_tokens is not None:
+        counts.append(("processed_tokens", generated.processed_tokens))
+    for field, count in counts:
+        if type(count) is not int or count < 0:
+            raise ValueError(f"Invalid student generation telemetry for {field}")
+    if generated.output_tokens > cap:
+        raise ValueError("Student adapter exceeded generation cap")
+    measurements = [("seconds", generated.seconds)]
+    if generated.peak_gib is not None:
+        measurements.append(("peak_gib", generated.peak_gib))
+    for field, measurement in measurements:
+        if (
+            type(measurement) not in (int, float)
+            or not 0 <= measurement <= float_info.max
+        ):
+            raise ValueError(f"Invalid student generation telemetry for {field}")
+    return generated
 
 
 class Student(TextStudent, Protocol):

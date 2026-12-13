@@ -7,7 +7,7 @@ from sys import float_info
 from types import MappingProxyType
 from typing import TypedDict
 
-from .backend import Generation, TextStudent
+from .backend import TextStudent, generate_checked
 from .storage import strict_json
 
 _WORD = re.compile(r"\w+")
@@ -243,28 +243,7 @@ def answer_with_context(
                 decisions.append({"actor": "harness", "action": "evict", "id": victim})
 
     def call(tokens):
-        generated = student.generate(tokens, policy.generation_cap)
-        if not isinstance(generated, Generation):
-            raise TypeError("Student adapter must return a Generation")
-        if not isinstance(generated.text, str):
-            raise TypeError("Invalid student generation text")
-        counts = [("output_tokens", generated.output_tokens)]
-        if generated.processed_tokens is not None:
-            counts.append(("processed_tokens", generated.processed_tokens))
-        for field, count in counts:
-            if type(count) is not int or count < 0:
-                raise ValueError(f"Invalid student generation {field}")
-        if generated.output_tokens > policy.generation_cap:
-            raise ValueError("Student adapter exceeded generation cap")
-        measurements = [("seconds", generated.seconds)]
-        if generated.peak_gib is not None:
-            measurements.append(("peak_gib", generated.peak_gib))
-        for field, measurement in measurements:
-            if (
-                type(measurement) not in (int, float)
-                or not 0 <= measurement <= float_info.max
-            ):
-                raise ValueError(f"Invalid student generation {field}")
+        generated = generate_checked(student, tokens, policy.generation_cap)
         elapsed = accessed["seconds"] + generated.seconds
         if elapsed > float_info.max:
             raise ValueError(
