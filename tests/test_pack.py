@@ -266,3 +266,39 @@ def test_completed_mlx_resume_only_hashes_snapshot(starter, tmp_path, monkeypatc
     with pytest.raises(ValueError, match="checkpoint"):
         pack.run_pack(starter, root, model=model, resume=True)
     assert calls == [model]
+
+
+@pytest.mark.parametrize(("label", "expected"), [(" 7\n", 1), ("  -7 ", 0), ("7.0", 0)])
+def test_calculator_milestones_match_trimmed_final_grading(
+    starter, tmp_path, label, expected
+):
+    raw = json.loads(starter.read_text())
+    raw["splits"]["regression"][0]["answer"] = label
+    starter.write_text(json.dumps(raw))
+    root = tmp_path / "scoring"
+    report = pack.run_pack(starter, root)
+    for arm in ("baseline", "candidate"):
+        score = report["splits"]["regression"][arm]
+        assert score["verified"] == score["exact"] == expected
+    assert pack.pack_report(root) == report
+    assert pack.run_pack(starter, root, resume=True) == report
+
+
+def test_old_pack_scores_remain_readable_but_cannot_be_mixed(
+    starter, tmp_path, monkeypatch
+):
+    current = pack.version
+    root = tmp_path / "old"
+    monkeypatch.setattr(
+        pack,
+        "version",
+        lambda name: "old" if name == "tensor-harness-lab" else current(name),
+    )
+    report = pack.run_pack(starter, root)
+    monkeypatch.setattr(pack, "version", current)
+    assert pack.pack_report(root) == report
+    (root / "complete.json").unlink()
+    (root / "episode-0003.json").unlink()
+    with pytest.raises(ValueError, match="runtime"):
+        pack.run_pack(starter, root, resume=True)
+    assert not (root / "episode-0003.json").exists()

@@ -155,7 +155,8 @@ def step_accuracy(task: Task, row: dict) -> float | None:
     valid = [s for s in row["steps"] if not s["error"]]
     found = {s["arguments"]["key"] for s in valid if s["action"] == "lookup"}
     calculated = "calculate" in task.tools and any(
-        s["action"] == "calculate" and s["observation"] == task.answer for s in valid
+        s["action"] == "calculate" and s["observation"] == task.answer.strip()
+        for s in valid
     )
     return (len(found.intersection(task.required)) + calculated) / goals
 
