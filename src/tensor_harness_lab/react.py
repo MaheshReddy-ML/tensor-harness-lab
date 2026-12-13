@@ -4,11 +4,10 @@ import json
 import operator
 from copy import deepcopy
 from dataclasses import asdict, dataclass
-from sys import float_info
 from time import monotonic
 from typing import Any
 
-from .backend import Student
+from .backend import Student, generate_checked
 from .harness import parse_object, validate_context_input
 from .storage import digest_json
 
@@ -412,20 +411,7 @@ def run_task(
             status = "timeout"
             break
         retained = visible
-        result = student.generate(tokens, _CAP)
-        if (
-            type(result.output_tokens) is not int
-            or not 0 <= result.output_tokens <= _CAP
-        ):
-            raise ValueError("Adapter violated generation cap")
-        if any(
-            type(x) not in (int, float) or not 0 <= x <= float_info.max
-            for x in (
-                result.seconds,
-                result.peak_gib if result.peak_gib is not None else 0,
-            )
-        ):
-            raise ValueError("Invalid adapter telemetry")
+        result = generate_checked(student, tokens, _CAP)
         inputs += len(tokens)
         outputs += result.output_tokens
         if result.peak_gib is not None:
