@@ -1,0 +1,21 @@
+{
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "runtime": {
+    "numpy": "2.5.5",
+    "mlx": "0.32.5",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.26.0"
+  },
+  "sha256": {
+    "inputs.py": "8da8f2bd79e1be53e830023bec91ccd4b2101d4f5c1cee59450105d4512a63e4",
+    "inputs.json": "9eb9c801dbb5acc91c384d146b7aaaa74237f1bad3f21965bb740c9558d20d34",
+    "controls.json": "7dc240fbb7d3c4210caba27bd3d6ac11d507af82bb4f1cd098b3f7254e801b06",
+    "collect.py": "aeef45934918fac22d3c3a06f5fa927c9c3f60c011ad74057be6584790282af9",
+    "analyze.py": "95b325bb6a8ff468a17acb3309aae5b38f19264c8f800ee1a8bdeedf9db3dc2a",
+    "src/tensor_harness_lab/harness.py": "0839e5142fbd1287c397d927ba7f25ac70fb1f27c8671d6101e40ac5a5681fd8",
+    "src/tensor_harness_lab/backend.py": "1f632ed91348f3d18b30c5ba9eb41ad80537cc42330d827a734a0fb6dbb85087",
+    "src/tensor_harness_lab/citation_format.py": "ea350fc5ce39b1acb42537d32f508fbac42eba70200456ddf1c78da39aa3d2f3",
+    "src/tensor_harness_lab/storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c",
+    "research/shape-protocol.md": "60a29aedf7dc745e7d7cf6305271cfcbac6e922fac14267fe54f030dd594f0d2"
+  }
+}

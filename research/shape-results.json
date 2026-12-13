@@ -1,0 +1,299 @@
+{
+  "comparisons": {
+    "confirmation": {
+      "arms": {
+        "default": {
+          "n": 48,
+          "exact": 24,
+          "verified": 18,
+          "invalid": 17,
+          "raw_verified": 1,
+          "raw_invalid": 47,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 0,
+          "status": {
+            "invalid_citation": 3,
+            "malformed_response": 14,
+            "matched_evidence": 18,
+            "wrong_answer": 13
+          },
+          "input": 3466,
+          "output": 2188,
+          "total_tokens": 5654,
+          "seconds": 75.512243
+        },
+        "instruction": {
+          "n": 48,
+          "exact": 25,
+          "verified": 21,
+          "invalid": 11,
+          "raw_verified": 0,
+          "raw_invalid": 48,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 3,
+          "status": {
+            "malformed_response": 11,
+            "matched_evidence": 21,
+            "wrong_answer": 16
+          },
+          "input": 4234,
+          "output": 1300,
+          "total_tokens": 5534,
+          "seconds": 48.068785
+        },
+        "shape": {
+          "n": 48,
+          "exact": 45,
+          "verified": 43,
+          "invalid": 4,
+          "raw_verified": 5,
+          "raw_invalid": 43,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 0,
+          "status": {
+            "malformed_response": 1,
+            "matched_evidence": 43,
+            "unknown_citation": 3,
+            "wrong_answer": 1
+          },
+          "input": 4522,
+          "output": 846,
+          "total_tokens": 5368,
+          "seconds": 34.074877
+        }
+      },
+      "against": {
+        "default": {
+          "exact": {
+            "retained": 24,
+            "gained": 21,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 18,
+            "gained": 25,
+            "lost": 0
+          },
+          "family_sign": {
+            "wins": 11,
+            "ties": 1,
+            "losses": 0,
+            "p": 0.0009765625
+          }
+        },
+        "instruction": {
+          "exact": {
+            "retained": 25,
+            "gained": 20,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 21,
+            "gained": 22,
+            "lost": 0
+          },
+          "family_sign": {
+            "wins": 10,
+            "ties": 2,
+            "losses": 0,
+            "p": 0.001953125
+          }
+        }
+      }
+    },
+    "regression": {
+      "arms": {
+        "default": {
+          "n": 12,
+          "exact": 6,
+          "verified": 6,
+          "invalid": 4,
+          "raw_verified": 0,
+          "raw_invalid": 12,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 4,
+          "status": {
+            "malformed_response": 4,
+            "matched_evidence": 6,
+            "wrong_answer": 2
+          },
+          "input": 924,
+          "output": 444,
+          "total_tokens": 1368,
+          "seconds": 15.943392
+        },
+        "instruction": {
+          "n": 12,
+          "exact": 6,
+          "verified": 6,
+          "invalid": 1,
+          "raw_verified": 0,
+          "raw_invalid": 12,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 1,
+          "status": {
+            "malformed_response": 1,
+            "matched_evidence": 6,
+            "wrong_answer": 5
+          },
+          "input": 1116,
+          "output": 333,
+          "total_tokens": 1449,
+          "seconds": 12.255998
+        },
+        "shape": {
+          "n": 12,
+          "exact": 4,
+          "verified": 4,
+          "invalid": 0,
+          "raw_verified": 1,
+          "raw_invalid": 11,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 0,
+          "status": {
+            "matched_evidence": 4,
+            "wrong_answer": 8
+          },
+          "input": 1188,
+          "output": 203,
+          "total_tokens": 1391,
+          "seconds": 8.338526
+        }
+      },
+      "against": {
+        "default": {
+          "exact": {
+            "retained": 3,
+            "gained": 1,
+            "lost": 3
+          },
+          "verified": {
+            "retained": 3,
+            "gained": 1,
+            "lost": 3
+          }
+        },
+        "instruction": {
+          "exact": {
+            "retained": 3,
+            "gained": 1,
+            "lost": 3
+          },
+          "verified": {
+            "retained": 3,
+            "gained": 1,
+            "lost": 3
+          }
+        }
+      }
+    },
+    "local": {
+      "arms": {
+        "default": {
+          "n": 12,
+          "exact": 6,
+          "verified": 5,
+          "invalid": 3,
+          "raw_verified": 0,
+          "raw_invalid": 12,
+          "cap": 1,
+          "unparsed_at_cap": 1,
+          "unparsed_below_cap": 0,
+          "status": {
+            "malformed_response": 3,
+            "matched_evidence": 5,
+            "wrong_answer": 4
+          },
+          "input": 965,
+          "output": 510,
+          "total_tokens": 1475,
+          "seconds": 18.110241
+        },
+        "instruction": {
+          "n": 12,
+          "exact": 5,
+          "verified": 4,
+          "invalid": 3,
+          "raw_verified": 0,
+          "raw_invalid": 12,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 0,
+          "status": {
+            "malformed_response": 3,
+            "matched_evidence": 4,
+            "wrong_answer": 5
+          },
+          "input": 1157,
+          "output": 389,
+          "total_tokens": 1546,
+          "seconds": 14.213061
+        },
+        "shape": {
+          "n": 12,
+          "exact": 9,
+          "verified": 7,
+          "invalid": 2,
+          "raw_verified": 0,
+          "raw_invalid": 12,
+          "cap": 0,
+          "unparsed_at_cap": 0,
+          "unparsed_below_cap": 0,
+          "status": {
+            "malformed_response": 2,
+            "matched_evidence": 7,
+            "wrong_answer": 3
+          },
+          "input": 1229,
+          "output": 220,
+          "total_tokens": 1449,
+          "seconds": 8.790811
+        }
+      },
+      "against": {
+        "default": {
+          "exact": {
+            "retained": 5,
+            "gained": 4,
+            "lost": 1
+          },
+          "verified": {
+            "retained": 4,
+            "gained": 3,
+            "lost": 1
+          }
+        },
+        "instruction": {
+          "exact": {
+            "retained": 4,
+            "gained": 5,
+            "lost": 1
+          },
+          "verified": {
+            "retained": 3,
+            "gained": 4,
+            "lost": 1
+          }
+        }
+      }
+    }
+  },
+  "failures": [
+    "regression/default/exact loss",
+    "regression/default/verified loss",
+    "regression/instruction/exact loss",
+    "regression/instruction/verified loss",
+    "local/default/exact loss",
+    "local/default/verified loss",
+    "local/instruction/exact loss",
+    "local/instruction/verified loss"
+  ],
+  "eligible": false,
+  "snapshot_unchanged": true
+}
