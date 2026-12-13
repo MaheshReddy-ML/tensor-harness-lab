@@ -51,9 +51,19 @@ class Gate:
             raise ValueError("Invalid maximum input ratio")
 
 
+def _unsupported(row: Result) -> bool:
+    return row.exact and row.expected > 0 and row.grounded is not True
+
+
+def _supported(rows):
+    """Count an exact answer only when its annotated evidence was also credited."""
+    return [replace(row, exact=False) if _unsupported(row) else row for row in rows]
+
+
 def decide(baseline, candidate, regression_base, regression, controls, gate):
     delta = compare(baseline, candidate)
     r = compare(regression_base, regression) if regression else None
+    controls = tuple(controls)
     control_results = [compare(c, candidate) for c in controls]
     # Compare with the active checkpoint on both splits, case by case.
     paired = [
@@ -77,7 +87,22 @@ def decide(baseline, candidate, regression_base, regression, controls, gate):
             and delta["input_ratio"] <= gate.max_input_ratio
         ),
     }
+    # Preserve the original exact comparisons. Add a second paired test only
+    # when removing unsupported matches could change the decision.
+    evidence = {}
+    if any(
+        _unsupported(row) for rows in (baseline, candidate, *controls) for row in rows
+    ):
+        credited = _supported(candidate)
+        effect = compare(_supported(baseline), credited)
+        matched = [compare(_supported(c), credited) for c in controls]
+        checks["supported_gain"] = effect["delta_pp"] >= gate.min_gain_pp
+        checks["supported_test"] = effect["exact_p"] <= gate.alpha
+        if matched:
+            checks["supported_controls"] = all(x["wins"] > x["losses"] for x in matched)
+        evidence = {"supported_effect": effect, "supported_controls": matched}
     return {
+        **evidence,
         "accepted": all(checks.values()),
         "checks": checks,
         "effect": delta,
@@ -248,27 +273,29 @@ def _optimize(
             ("regression", regression),
         )
     }
-    identity = digest_json(
-        {
-            # Never combine cached scores from different normalization rules.
-            "schema": 2,
-            "base": fingerprint,
-            "teacher": teacher_key,
-            "mode": mode,
-            "baseline": asdict(baseline),
-            "allowed": allowed,
-            "probes": probes,
-            "limits": asdict(limits),
-            "gate": asdict(gate),
-            "splits": splits,
-        }
-    )
+    # Bind the scoring and promotion rules separately from the run file format.
+    protocol = {
+        "schema": 3,
+        "base": fingerprint,
+        "teacher": teacher_key,
+        "mode": mode,
+        "baseline": asdict(baseline),
+        "allowed": allowed,
+        "probes": probes,
+        "limits": asdict(limits),
+        "gate": asdict(gate),
+        "splits": splits,
+    }
+    identity = digest_json(protocol)
     state_path = out / "run.json"
     if resume:
         previous = read_json(state_path, 4096)
         if not isinstance(previous, dict) or previous.get("schema") not in (1, 2):
             raise ValueError("Invalid run state")
-        if previous.get("identity") != identity:
+        if previous.get("identity") != identity and not (
+            previous.get("stage") == "complete"
+            and previous.get("identity") == digest_json(protocol | {"schema": 2})
+        ):
             raise ValueError("Run fingerprint mismatch. Use a new output directory")
         if previous.get("stage") == "complete":
             report = read_json(out / "report.json", 2 * 1024 * 1024)

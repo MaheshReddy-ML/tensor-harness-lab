@@ -85,6 +85,7 @@ def test_pack_session_and_recovery(tmp_path):
         "/validate",
         "/compare",
         "/resume",
+        "/check",
         "/report",
         "/init 'data set.json'",
         "/help",
@@ -92,6 +93,7 @@ def test_pack_session_and_recovery(tmp_path):
     )
     assert "Pack ready" in output and "2 cases" in output
     assert output.count("Local comparison") == 3 and "retained" in output
+    assert "Missing splits" in output and "validation, test" in output
     assert "already exists" in output
     assert "[38;" not in output and "episode-" not in output
     assert (tmp_path / "comparison" / "complete.json").exists()
@@ -146,3 +148,38 @@ def test_repeated_demo_keeps_existing_folder(tmp_path):
     assert "Folder already exists" in output and "2 cases" in output
     assert "Use /report FOLDER" in output
     assert not list((tmp_path / "trial").iterdir())
+
+
+def test_check_uses_last_pack_report_at_narrow_width(tmp_path):
+    from tensor_harness_lab.pack import init_pack, run_pack
+
+    path = tmp_path / "fixture.json"
+    init_pack(path)
+    run_pack(path, tmp_path / "other pack")
+    output = session(
+        tmp_path,
+        '/report "other pack"',
+        "/check",
+        width=32,
+        color=False,
+        encoding="ascii",
+    )
+    _, sep, check = output.partition("Pack check")
+    assert sep and "Missing splits" in check and "validation, test" in check
+    assert all(len(line) < 32 for line in check.splitlines())
+
+
+def test_check_recovers_after_missing_pack(tmp_path, monkeypatch, capsys):
+    from tensor_harness_lab import pack, workbench
+
+    monkeypatch.chdir(tmp_path)
+    pack.init_pack(tmp_path / "saved.json")
+    pack.run_pack(tmp_path / "saved.json", tmp_path / "results")
+    monkeypatch.setattr(workbench, "_editing", lambda: False)
+    monkeypatch.setenv("NO_COLOR", "1")
+    commands = iter(["/check missing", "/check results", "/check", "/quit"])
+    monkeypatch.setattr("builtins.input", lambda *_: next(commands))
+    workbench.session("test", disabled=True)
+    output = capsys.readouterr().out
+    assert "Use /check PACK_FOLDER" in output
+    assert output.count("Fixture only") == 2 and output.count("HOLD") == 2

@@ -15,9 +15,12 @@ def configure(parser: argparse.ArgumentParser) -> None:
         ("validate", "check cases, splits and budgets offline"),
         ("run", "compare both policies on a fixture or local model"),
         ("report", "read a completed comparison without loading weights"),
+        ("check", "check improvements and regressions in a completed pack"),
     ):
         p = stages.add_parser(name, help=description, description=description)
-        p.add_argument("directory" if name == "report" else "file", type=Path)
+        p.add_argument(
+            "directory" if name in ("report", "check") else "file", type=Path
+        )
         if name == "run":
             p.add_argument("--out", type=Path, required=True)
             p.add_argument(
@@ -32,6 +35,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
             p.add_argument(
                 "--no-animation", action="store_true", default=argparse.SUPPRESS
             )
+        if name == "check":
+            p.add_argument("--format", choices=("json", "text"), default="json")
         if name == "report":
             p.add_argument(
                 "--show-dev",
@@ -39,6 +44,68 @@ def configure(parser: argparse.ArgumentParser) -> None:
                 help="include changed development IDs",
             )
             p.add_argument("--format", choices=("json", "markdown"), default="json")
+
+
+def render_check(result: dict) -> str:
+    """Render a compact verdict without prompts, generated text or case names."""
+    import shutil
+    import textwrap
+
+    from .terminal import AMBER, LAVENDER, TEAL, interactive, paint
+
+    tty = interactive(sys.stdout)
+    width = max(24, shutil.get_terminal_size().columns - 1) if tty else 80
+    compact = width < 48
+    passed = result["status"] == "pass"
+    verdict = result["status"].upper()
+    if tty:
+        verdict = paint(verdict, TEAL if passed else AMBER)
+    title = "Pack check" if compact else "Local improvement check"
+    header = (
+        "  Verified       + / -"
+        if compact
+        else "  Verified       Before    After   Gained  Lost"
+    )
+    lines = [f"  {verdict}  {title}", "", paint(header, LAVENDER) if tty else header]
+
+    def detail(message):
+        lines.extend(
+            textwrap.wrap(
+                message, width, initial_indent="    ", subsequent_indent="      "
+            )
+        )
+
+    for name, pair in result["splits"].items():
+        left, right = pair["baseline"], pair["candidate"]
+        delta = pair["verified"]
+        n = left["n"]
+        before, after = f"{left['verified']}/{n}", f"{right['verified']}/{n}"
+        gained, lost = delta["gained"], delta["lost"]
+        if compact:
+            lines.append(f"  {name:<11} +{gained} / -{lost}")
+            detail(f"{before} to {after}")
+        else:
+            lines.append(f"  {name:<12}{before:>9}{after:>9}{gained:>9}{lost:>6}")
+        for issue in result["failures"].get(name, []):
+            if issue in ("total_tokens limit", "seconds limit"):
+                key = issue.split()[0]
+                unit = "tokens" if key == "total_tokens" else "seconds"
+                issue = f"{unit} {left[key]:.4g} to {right[key]:.4g} exceeds {result['max_cost_ratio']}x"
+            detail("! " + issue.replace("_", " "))
+    lines.append("")
+    if result["fixture"]:
+        detail("Fixture only. Use --model or an SDK student for evidence.")
+    if result["missing"]:
+        detail("Missing splits    " + ", ".join(result["missing"]))
+    if result["no_gain"]:
+        detail("No verified gain  " + ", ".join(result["no_gain"]))
+    if result["failures"] or result["no_gain"]:
+        detail("Keep the baseline. Review the paired report.")
+    if result["missing"]:
+        detail("Add fresh held-out cases and use a new run folder.")
+    if passed:
+        detail("Both held-out splits improved. No deployment changes.")
+    return "\n".join(lines)
 
 
 def execute(
@@ -59,6 +126,16 @@ def execute(
             result = {"created": str(args.file)}
         elif args.stage == "validate":
             result = {"valid": True, **pack.load_pack(args.file).summary()}
+        elif args.stage == "check":
+            result = pack.pack_check(args.directory)
+            print(
+                render_check(result)
+                if args.format == "text"
+                else json.dumps(result, indent=2)
+            )
+            if result["status"] != "pass":
+                raise SystemExit(1)
+            return
         elif args.stage == "report":
             result = pack.pack_report(args.directory, show_dev=args.show_dev)
             if args.format == "markdown":

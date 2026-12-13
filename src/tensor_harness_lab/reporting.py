@@ -30,10 +30,13 @@ _CHECKS = {
     "random_controls": "Matched random controls",
     "input_cost": "Input token limit",
 }
-_RETENTION = {
+_OPTIONAL_CHECKS = {
     "validation_retained": "Previously correct validation answers retained",
     "grounding_retained": "Grounded answers retained",
     "schema_retained": "Valid responses retained",
+    "supported_gain": "Minimum gain with annotated support",
+    "supported_test": "Paired significance with annotated support",
+    "supported_controls": "Matched controls with annotated support",
 }
 
 
@@ -131,11 +134,21 @@ def _decision(value: object) -> dict:
     controls = data.get("controls")
     if not isinstance(controls, list) or len(controls) > 2:
         raise ValueError("Invalid matched-control comparisons")
+    evidence = {}
+    if "supported_effect" in data:
+        matched = data.get("supported_controls")
+        if not isinstance(matched, list) or len(matched) != len(controls):
+            raise ValueError("Invalid support-adjusted control comparisons")
+        evidence = {
+            "supported_effect": _contrast(data["supported_effect"]),
+            "supported_controls": [_contrast(item) for item in matched],
+        }
     return {
+        **evidence,
         "accepted": accepted,
         "checks": {
             name: _boolean(checks.get(name), "gate check")
-            for name in (*_CHECKS, *_RETENTION)
+            for name in (*_CHECKS, *_OPTIONAL_CHECKS)
             if name in _CHECKS or name in checks
         },
         "effect": _contrast(data.get("effect")),
@@ -255,7 +268,7 @@ def render_markdown(summary: dict) -> str:
             continue
         for check, passed in decision["checks"].items():
             lines.append(
-                f"- {(_CHECKS | _RETENTION)[check]} {'passed' if passed else 'failed'}"
+                f"- {(_CHECKS | _OPTIONAL_CHECKS)[check]} {'passed' if passed else 'failed'}"
             )
         lines.extend(
             (
@@ -266,6 +279,13 @@ def render_markdown(summary: dict) -> str:
         )
         comparisons = [
             ("Validation", decision["effect"]),
+            ("Support-adjusted validation", decision.get("supported_effect")),
+            *(
+                (f"Support-adjusted control {index}", control)
+                for index, control in enumerate(
+                    decision.get("supported_controls", []), 1
+                )
+            ),
             ("Regression", decision["regression"]),
             *(
                 (f"Random control {index}", control)
@@ -310,7 +330,7 @@ def render_decisions(report: dict, directory: Path, *, terminal: bool = False) -
 
     title = "Tensor Harness Lab  /  Validation"
     lines = [paint(title, LAVENDER) if terminal else title, ""]
-    labels = _CHECKS | _RETENTION
+    labels = _CHECKS | _OPTIONAL_CHECKS
     for key, title in _DECISIONS.items():
         if key not in report["decisions"]:
             continue

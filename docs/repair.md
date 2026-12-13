@@ -4,11 +4,17 @@ Use `thlab repair` for a bounded research study. Use [campaign](astra.md) for th
 
 Read a [paired comparison of saved arms](paired.md) to check lost answers, missing evidence and cost per verified success.
 
+## Promotion in 1.6
+
+New studies lock repair protocol 3. A candidate must strictly increase verified successes over adaptive B on development, validation and the independent final test. A tie keeps B, even if the candidate is faster. All earlier preservation, reliability, matched-control and cost checks still apply. Unrelated regression cases require preservation without a gain. Check the `failures` field for each arm.
+
+The [Phase II preregistration](repair-protocol.md) and completed decisions remain historical records. Read them with `thlab repair status`. Finish interrupted earlier studies with the original version, or start a new study in a fresh directory. Never change a lock to upgrade it.
+
 ## Upgrade from 1.2.0
 
 Review the [support policy](../SECURITY.md#supported-releases) and [upgrade checklist](../README.md#upgrade-an-existing-installation) before switching environments.
 
-The current repair protocol is version 2. The earlier campaign protocol is now version 3. Malformed actions receive a JSON format rejection distinct from a missing summary. Start fresh for unfinished studies. Completed records remain readable with status. For Qwen3 with thinking disabled, prompt handling and the fingerprint changed. Recreate affected checkpoints and runs instead of transplanting old overlays or editing fingerprints. Use the original release and lock to replay a historical setup.
+The 1.2.1 release introduced repair protocol 2 and campaign protocol 3. Malformed actions receive a JSON format rejection distinct from a missing summary. Start fresh for unfinished studies. Completed records remain readable with status. For Qwen3 with thinking disabled, prompt handling and the fingerprint changed. Recreate affected checkpoints and runs instead of transplanting old overlays or editing fingerprints. Use the original release and lock to replay a historical setup.
 
 The new trace fields `failure_detail` and `output_at_cap` distinguish malformed JSON, missing summaries, noninteger calculator operands and history fields echoed into actions. The cap marker records length, without assuming a cause. Status reports separate counts of raw invalid generations, rejected tool calls and invalid tool executions. Never use the frozen test to select new settings. [Development follow-up](action-study.md)
 

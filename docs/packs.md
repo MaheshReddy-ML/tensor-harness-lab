@@ -33,21 +33,41 @@ A timeout exits with 124 and interruption with 130. Once `local-run/pack.json` e
 
 Each task needs a unique short `id` using ASCII letters, digits, underscores or hyphens, a family `category`, a `question`, a string `answer` and a `facts` object mapping local keys to strings. List required evidence keys in `required`. The task's `tools` list describes expected milestones, one lookup for each required key and at most one final calculation. These milestones are grading labels. Only top-level permissions authorize tools. The pack cannot execute external code or shell commands.
 
-Exact scoring compares trimmed strings. A verified answer must also retrieve all required keys and complete the specified calculation with the expected result. The student receives questions, keys and action history. The scorer alone gets the expected answer and required evidence. The report never deploys a candidate.
+Exact scoring and the calculator milestone both compare against the trimmed answer label. For example, an observation of `7` matches a label of `" 7\n"`. It does not match `"-7"` or `"7.0"`. A verified answer must also retrieve all required keys and complete the specified calculation with the expected result. The student receives questions, keys and action history. The scorer alone gets the expected answer and required evidence. The report never deploys a candidate.
 
 Validation checks split families, normalized questions and cross-split duplicates after masking numbers. It cannot detect every paraphrase or prove independence. Exact prompt fit is checked with the chosen tokenizer before the first generation. Keep runs private. A report excludes prompts, answers, tool arguments and IDs by default. `--show-dev` includes changed development IDs only. Review small-group aggregates before sharing. Digests detect accidental changes, and do not authenticate untrusted run directories.
+
+## Check for improvement
+
+Use `thlab pack check trial --format text` or `/check trial` in a terminal session. The check reads the sealed comparison and displays verified counts before and after, individual gains and losses, and reasons to keep the baseline. It never loads a model, regenerates episodes or deploys a policy. Keep using `pack report` for descriptive comparisons.
+
+For CI, run `thlab pack check trial > check.json` and use the process exit code. The JSON includes `status`, `fixture`, `missing`, `no_gain`, `failures`, `max_cost_ratio` and the aggregate paired `splits`. The same data is available through `pack_check(Path("trial"))`. No case IDs are included.
+
+| Status | Exit | Interpretation |
+| --- | ---: | --- |
+| `pass` | 0 | More verified successes on **both** validation and test, and every preservation check passed. |
+| `hold` | 1 | A held-out split is absent, has no verified gain, or the run used the built-in fixture. |
+| `fail` | 1 | A regression or a resource limit violation takes priority over a hold. |
+| Input error | 2 | The comparison is missing, incomplete, inconsistent or unreadable. Check stderr and resume an interrupted run with its original inputs. |
+
+The built-in offline fixture never qualifies for a pass. It runs deterministic Python code without model inference, so the check shows its times but ignores the wall-time threshold for that fixture only. It still checks quality and token costs. Use `pack run --model` or an SDK student to measure actual model behavior.
+
+Every split must retain each exact, grounded, verified and completed case. Invalid action counts, pooled invalid rate and retries must not increase. An executed invalid action or missing attempts blocks a pass. Each split allows up to 1.25 times baseline total tokens and summed episode time. Review timings on representative workloads because a small change in scheduling can dominate a tiny fixture. Improvements in exact answers alone never suffice, even on packs with `"scoring": "exact"`.
+
+For example, if two validation answers improve but one previously verified answer loses its required lookup, the check fails despite the net gain. Reserve fresh families for validation and test. A pass only describes this particular sample. It does not establish statistical significance, independent sampling or generalization to other models.
 
 ## Python
 
 ```python
 from pathlib import Path
-from tensor_harness_lab.pack import load_pack, pack_report, run_pack
+from tensor_harness_lab.pack import load_pack, pack_check, pack_report, run_pack
 
 path = Path("examples.json")
 print(load_pack(path).summary())
 output = Path("sdk-run")
 run_pack(path, output)
 print(pack_report(output)["splits"]["dev"]["verified"])
+print(pack_check(output)["status"])
 ```
 
 Pass `student=your_adapter` to use a trusted [student implementation](architecture.md), or `model=Path(...)` for local MLX. The adapter must fingerprint model, tokenizer and numeric settings consistently. The CLI supervises a subprocess for the whole-run deadline. SDK callers control their own process lifetime.

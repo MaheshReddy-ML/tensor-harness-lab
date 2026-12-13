@@ -71,3 +71,20 @@ Compared with the archived 1.4.0 QA profile on the same M5, macOS arm64, Python 
 | Completed report | 49.1 | 49.0 | 48.4–49.5 |
 
 The wheel grew from 109,987 to 114,396 bytes. The installed package grew from 333,146 to 347,266 bytes by RECORD. The three deterministic report digests and the resumed checkpoint identifier matched. The existing timeout and interruption checks passed. Starter pack preflight took a median 49.2 ms. The CPU experiment uses a separate environment. Its dependencies and model costs are excluded from these core measurements.
+
+## 1.6 development audit
+
+Compared [the starting revision](https://github.com/MaheshReddy-ML/tensor-harness-lab/commit/4278106) with [the final feature build](https://github.com/MaheshReddy-ML/tensor-harness-lab/commit/dc01648) before release metadata and documentation updates. Both wheels used 1.5.0 development metadata in separate virtual environments. The baseline includes the earlier opt-in citation renderer. Use `tools/profile_local.py` as described above. Each value is a five-process median in milliseconds with its range. The machine used Apple M5, macOS arm64, Python 3.14.6 and NumPy 2.5.5. Sessions were separate with warm file caches. Small differences are descriptive.
+
+| Workload | Before | After |
+|---|---:|---:|
+| SDK import | 37.6 (37.1–38.3) | 35.6 (35.4–36.1) |
+| Context policy | 36.2 (35.9–37.6) | 35.8 (35.4–36.3) |
+| CLI help | 55.6 (54.8–56.8) | 55.0 (54.6–55.3) |
+| Offline configuration preflight | 56.6 (55.8–57.4) | 55.3 (54.4–55.6) |
+| Joint demo | 159.6 (157.2–160.2) | 156.0 (155.2–156.6) |
+| Completed report | 58.1 (57.1–58.5) | 56.8 (56.4–57.5) |
+
+The wheel grew from 116,839 to 119,762 bytes and the source archive from 442,790 to 460,823 bytes. Installed package bytes by RECORD rose from 353,722 to 363,954. NumPy remained the sole mandatory dependency at approximately 20.7 MB. Neither NumPy nor a native model runtime loaded on core import. Median import peak RSS was 22.72 MiB before and 22.70 MiB after. Starter pack preflight medians were 58.65 and 56.40 ms. The three offline demo report digests and resumed checkpoint identifiers matched. Both builds passed interrupted-run recovery and the installed terminal checks.
+
+On an unchanged 256-case fixture with 512 saved episodes, five alternating command launches took a median 112.30 ms for the earlier report and 114.16 ms for the new check. The extra decision used identical paired aggregates without a model call or file change. On one real two-case starter pack, 10 generations occupied 8.983 of 8.988 seconds inside the four baseline episodes. This excludes loading, fingerprinting, writing and reporting. It does not establish a general overhead bound. Both policies share one student and a completed MLX resume verifies files without allocating weights.

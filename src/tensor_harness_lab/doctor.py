@@ -8,7 +8,12 @@ from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .backend import MLXStudent, inspect_mlx_snapshot, snapshot_fingerprint
+from .backend import (
+    MLXStudent,
+    generate_checked,
+    inspect_mlx_snapshot,
+    snapshot_fingerprint,
+)
 from .checkpoint import Checkpoints
 from .harness import Harness
 from .storage import read_json, redact
@@ -131,7 +136,7 @@ def check(
             prompt = student.prompt("Reply briefly.", "Say hello.")
             if len(prompt) + 8 > student.context_limit:
                 raise ValueError("Smoke prompt exceeds model context limit")
-            response = student.generate(prompt, 8)
+            response = generate_checked(student, prompt, 8)
             if not response.text.strip():
                 raise ValueError("Model returned no text for the smoke prompt")
             report["model"] = {

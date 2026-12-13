@@ -5,3 +5,4 @@ recursive-include examples *.py *.json
 recursive-include tests *.py
 recursive-include research *.json *.csv *.md *.py
 recursive-include tools *.py
+include .github/qwen2.5-0.5b.sha256 .github/workflows/torch-cpu.yml
