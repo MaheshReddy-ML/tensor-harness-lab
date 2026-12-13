@@ -59,3 +59,19 @@ def render_citations(raw: str, context: dict[str, str]) -> str:
         {"answer": obj["answer"], "citations": ids}, separators=(",", ":")
     )
     return result if check_citations(result, visible) == "visible_ids" else raw
+
+
+def diagnose_citations(reply: str, reason: str, *, at_cap: bool) -> str:
+    """Distinguish rejected fenced objects from unparsed replies. Never repair or regrade."""
+    if reason != "malformed_response":
+        return reason
+    if len(reply) > 32768:
+        return "response_too_long"
+    fence = _FENCE.fullmatch(reply.strip())
+    if fence:
+        try:
+            if isinstance(strict_json(fence[1]), dict):
+                return "fenced_object"
+        except ValueError:
+            pass
+    return "unparsed_at_cap" if at_cap else "unparsed_below_cap"

@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from sys import float_info
 from types import MappingProxyType
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 from .backend import TextStudent, generate_checked
 from .storage import strict_json
@@ -129,6 +129,7 @@ class Telemetry(TypedDict):
     calls: int
     context_utilization: float
     processed_tokens: int | None
+    final_output_tokens: NotRequired[int]
 
 
 def validate_context_input(question: str, documents: dict[str, str]) -> None:
@@ -159,9 +160,16 @@ def answer(
 
 
 def answer_with_context(
-    student: TextStudent, policy: Harness, question: str, documents: dict[str, str]
+    student: TextStudent,
+    policy: Harness,
+    question: str,
+    documents: dict[str, str],
+    *,
+    include_final_tokens: bool = False,
 ) -> tuple[str, dict[str, str], list[dict], Telemetry]:
-    """Like answer(), but return the private, final per-source text for local grading."""
+    """Return retained passages and optionally the last call's output token count."""
+    if type(include_final_tokens) is not bool:
+        raise ValueError("Expected a boolean final token flag")
     if policy.budget > student.context_limit:
         raise ValueError("Budget exceeds adapter context limit")
     validate_context_input(question, documents)
@@ -263,6 +271,8 @@ def answer_with_context(
         )
         accessed["input"] += len(tokens)
         accessed["output"] += generated.output_tokens
+        if include_final_tokens:
+            accessed["final_output_tokens"] = generated.output_tokens
         accessed["seconds"] = elapsed
         if generated.peak_gib is not None:
             accessed["peak"] = max(accessed["peak"] or 0.0, generated.peak_gib)
