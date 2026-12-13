@@ -167,3 +167,19 @@ def test_check_uses_last_pack_report_at_narrow_width(tmp_path):
     _, sep, check = output.partition("Pack check")
     assert sep and "Missing splits" in check and "validation, test" in check
     assert all(len(line) < 32 for line in check.splitlines())
+
+
+def test_check_recovers_after_missing_pack(tmp_path, monkeypatch, capsys):
+    from tensor_harness_lab import pack, workbench
+
+    monkeypatch.chdir(tmp_path)
+    pack.init_pack(tmp_path / "saved.json")
+    pack.run_pack(tmp_path / "saved.json", tmp_path / "results")
+    monkeypatch.setattr(workbench, "_editing", lambda: False)
+    monkeypatch.setenv("NO_COLOR", "1")
+    commands = iter(["/check missing", "/check results", "/check", "/quit"])
+    monkeypatch.setattr("builtins.input", lambda *_: next(commands))
+    workbench.session("test", disabled=True)
+    output = capsys.readouterr().out
+    assert "Use /check PACK_FOLDER" in output
+    assert output.count("Fixture only") == 2 and output.count("HOLD") == 2
