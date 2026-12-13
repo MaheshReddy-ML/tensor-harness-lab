@@ -34,7 +34,7 @@ Use Python 3.11–3.14 on macOS or Linux. Download the wheel from the [GitHub re
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install ./tensor_harness_lab-1.6.0-py3-none-any.whl
+python -m pip install ./tensor_harness_lab-1.7.0-py3-none-any.whl
 thlab doctor
 run_dir="$(mktemp -d)/trial"
 thlab demo --mode joint --weak-edit --out "$run_dir" --format text
@@ -58,7 +58,7 @@ This checks the frozen aggregates without downloading model weights or regenerat
 
 Check [supported releases and backports](SECURITY.md#supported-releases) and the target release notes first. Keep your existing environment, original runs and checkpoints intact. Use a new working directory and virtual environment for the quick start above. Test with fresh output paths before switching. For older research runs, check the [repair migration notes](docs/repair.md#upgrade-from-120) before resuming.
 
-Version 1.6 preserves completed reports and checkpoints. Finish interrupted optimizer and repair studies on their original version. New runs apply [stricter evidence checks](docs/architecture.md#promotion-and-statistics) and [repair protocol 3](docs/repair.md#promotion-in-16). For editable packs, use `thlab pack report RUN` to read older results. Resume with the original runtime or start a fresh comparison.
+Version 1.7 adds an optional offline [evidence dataset](docs/evidence.md) and keeps the 1.6 model, harness, checkpoint and grading behavior. No migration is needed for this workflow. Finish interrupted optimizer and repair studies on their original version. New runs apply [stricter evidence checks](docs/architecture.md#promotion-and-statistics) and [repair protocol 3](docs/repair.md#promotion-in-16). For editable packs, use `thlab pack report RUN` to read older results. Resume with the original runtime or start a fresh comparison.
 
 If an option such as `--format text` is missing, check which installation your shell selected.
 
@@ -77,6 +77,7 @@ Start `thlab` in a writable directory. No files are created until you choose an 
 
 ```text
 /doctor
+/evidence
 /demo trial-two
 /report
 /init cases.json
@@ -93,6 +94,17 @@ Type `/evidence` to replay a synthetic citation study without a model, or `/evid
 
 ## Try your own cases
 
+For **document answers**, check the four synthetic splits and compare saved replies before and after citation formatting. This example makes no model calls. Keep real data outside your checkout.
+
+```sh
+study="$(mktemp -d)/study"
+thlab evidence init "$study" --format text
+thlab evidence validate "$study/cases.json" --format text
+thlab evidence replay "$study/cases.json" "$study/replies.json" --format text
+```
+
+For **ReAct tool use**, start a local task pack.
+
 ```sh
 thlab pack init cases.json
 thlab pack validate cases.json
@@ -102,7 +114,7 @@ thlab pack report comparison --format markdown
 
 Use `thlab pack check comparison --format text` to [check for gains and regressions](docs/packs.md#check-for-improvement). The starter deliberately lacks validation and test cases, so the check exits with 1.
 
-Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.6.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
+Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.7.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
 
 | Goal | Guide |
 | --- | --- |
@@ -140,6 +152,8 @@ flowchart LR
 [Explore the ReAct loop, rollback and independent test](docs/architecture.md#repair-studies)
 
 ## Measured results
+
+In the [two-model evidence study](research/independent-results.md), adding a short example increased verified test answers from 1 to 14 of 48 on Qwen2.5 and from 3 to 12 on Qwen3 after citation rendering. On Qwen3 it lost five previously exact test answers and verified one fewer answer than the explicit JSON instruction. Both alternative prompts failed the preservation checks. **The default stays unchanged.**
 
 The [independent action study](research/finish-results.md) retained the existing adaptive policy. Optional finish guidance reduced invalid generations by one on 32 confirmation cases. Verified successes stayed at six and retries stayed at three. No model update was promoted. [Engineering benchmarks](docs/performance.md) · [Roadmap](docs/roadmap.md)
 

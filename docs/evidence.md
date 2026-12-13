@@ -76,15 +76,36 @@ For new cases replace the example capture completely. The version 1 replies file
 | `final_output_tokens` | Last call's nonnegative integer count, at most the cap. Do not substitute the total across calls. |
 | `generation_cap` | Configured final limit, from 16 to 131,071 tokens. |
 
-Keep raw replies and context private. The SDK can take an in-memory capture without writing it to disk.
+## Collect a new study in memory
+
+Keep raw replies and context private. Use the final call's output count and actual retained passages for every observation.
+
+For a **new** evaluation, decide on the policy and freeze your dataset first. The example below makes one generation per case using your local `student` adapter, then compares raw and rendered grades in memory. Start with the [fixed SDK example](sdk.md#text-inference) to exercise the interface without model weights. Its hard-coded citation will fail on the starter cases. Keep an existing capture for offline replay instead of generating again.
 
 ```python
-from tensor_harness_lab.evidence import replay_evidence
+from pathlib import Path
+from tensor_harness_lab import Harness
+from tensor_harness_lab.evidence import load_evidence, replay_evidence
+from tensor_harness_lab.harness import answer_with_context
 
-# Use the study loaded above and observations from your own student.
+study = load_evidence(Path("study/cases.json"))
+policy = Harness(retention="lexical", generation_cap=80)
+observations = {}
+for case in study.cases:
+    raw, context, _, usage = answer_with_context(
+        student, policy, case.question, dict(case.documents),
+        include_final_tokens=True,
+    )
+    observations[case.id] = {
+        "raw": raw,
+        "context": context,
+        "final_output_tokens": usage["final_output_tokens"],
+        "generation_cap": policy.generation_cap,
+    }
+
 capture = {"version": 1, "sha256": study.sha256, "replies": observations}
 summary = replay_evidence(study, capture)
 print(summary["splits"]["test"]["verified"])
 ```
 
-For each observation use `answer_with_context(..., include_final_tokens=True)`. Pass the returned raw reply, final context, `usage["final_output_tokens"]` and `policy.generation_cap`. Keep any labels and provenance out of the model prompt. Binding the replies to the dataset digest detects a mismatched dataset. It cannot prove a collector supplied the actual context or that a model was independent. Retain a separate trusted experiment lock.
+The adapter receives the question and documents. Keep labels and provenance out of the prompt. Binding a capture to a digest detects a mismatched dataset. It cannot prove that the supplied context is genuine or that the model was independent. Keep the model revision, harness, evaluation method and decision rules in a separate [experiment record](../research/independent-protocol.md).

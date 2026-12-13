@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
 
+- Publish a [locked two-model comparison](research/independent-results.md) on 136 independently sourced tasks. Both prompt changes lost protected answers. Retain existing model, harness and grading defaults. All 1,632 individual grades matched the 1.6.0 reference. See [installed measurements](docs/performance.md#17-development-audit).
 - Compare raw and rendered grades in [one read-only replay](docs/evidence.md#replay-saved-replies) with `thlab evidence replay`, `/evidence` or Python. Keep replies and source IDs out of aggregate output.
 - Validate [local evidence datasets](docs/evidence.md) offline, including label integrity and overlap across splits or against a prior study (#76).
 
