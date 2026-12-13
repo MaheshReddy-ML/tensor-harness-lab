@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Align calculator milestone scoring with trimmed final answers (#61). Read completed packs with `thlab pack report`. Use the original installation for interrupted studies or start a fresh run.
 - Add optional [citation rendering](docs/diagnostics.md#replay-explicit-source-ids) to replay fenced JSON and explicit source objects without a retry. Keep the original reply and grade. The [locked comparison](research/citation-results.md) leaves the default prompt and strict grader unchanged (#49).
 
 ## 1.5.0
