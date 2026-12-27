@@ -5,6 +5,11 @@ evidence when its next context policy depends on measurements from earlier
 generations? The unit of change is a named policy in a private research run.
 There is no training, code generation, external teacher or deployment step.
 
+[Read the three-seed pilot and generation log](../research/rsi-results.md).
+Guided and random trials each verified 3 of 72 validation answers, tying
+both fixed controls. The original lexical parent survived all three rounds
+in each run.
+
 ## Repository assessment
 
 The starting point is the 1.7 development tree at `190097a`. The text SDK and
@@ -122,3 +127,113 @@ A malicious adapter, modified interpreter, privileged file writer, or operator
 repeatedly testing the same data needs separate isolation and governance.
 Use an external evaluator account for secret benchmarks. Hashes detect damage
 relative to a trusted copy. Keep the final digest separately.
+
+## Run and inspect the experiment
+
+Use the source checkout containing this command. Planning, grading tests and
+report inspection use the core install. Local inference requires Apple Silicon,
+the MLX extra and a trusted local text checkpoint. There is no model download
+or external service in this command. For the measured run, use the revision
+and runtime in the [lock](../research/rsi-lock.json) at commit `0ceaee6`.
+
+```sh
+uv sync --locked --extra mlx --python 3.14
+. .venv/bin/activate
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+MODEL="$HOME/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B-MLX-4bit/snapshots/21457c6f51ed54a7c16e988c0844db973815c137"
+PRIVATE="$(mktemp -d)/experiment"
+python research/rsi_pilot.py "$PRIVATE"
+thlab rsi plan "$PRIVATE/cases-17.json" --seed 17 --format text
+for seed in 17 43 89; do
+  thlab --no-animation rsi run "$PRIVATE/cases-$seed.json" --seed "$seed" \
+    --model "$MODEL" --out "$PRIVATE/run-$seed" --format text || break
+done
+thlab rsi report "$PRIVATE/run-17" --format text
+thlab rsi report "$PRIVATE/run-17" > "$PRIVATE/report-17.json"
+```
+
+Use `uv sync --locked` without the MLX extra on other machines. Run
+`uv run --frozen pytest -q tests/test_rsi.py` for deterministic controls,
+interruption, rollback and failure paths. Run
+`uv run --frozen python research/audit_locked_results.py research` to verify
+the original evidence without additional inference.
+
+For a separate study, replace the generated file with a
+[version 1 evidence dataset](evidence.md) and check usage permissions.
+Use the same `--against PRIOR.json` on plan and run to exclude an earlier study.
+Use at least two distinct validation families per generation. Confirm the
+family assignments and unrelated tasks make scientific sense. Planning screens
+structural overlap, not paraphrases, training exposure or false annotations.
+Do not use any final study to choose another candidate or tune a threshold.
+The operator controls access to the private inputs. The local study command
+cannot prevent an operator from creating another run with the same data.
+
+| Setting | Default | Limits and meaning |
+|---|---:|---|
+| `--generations` | 3 | 1–6. One distinct proposal per search per generation. |
+| `--patience` | 3 | 1–6 consecutive rounds without either search advancing. |
+| `--seed` | 17 | Unsigned 32-bit integer. Controls random search, validation-family order and within-case scheduling. |
+| `--calls` | 512 | 1–16,384 physical calls including one unrelated warm-up. |
+| `--tokens` | 163,840 | 1–5,242,880 logical input plus re-encoded output tokens. |
+| `--seconds` | 900 | 1–7,200 wall seconds. CLI worker deadline includes loading. Direct SDK use can check only between calls. |
+
+Planning reserves worst-case physical calls and the full window for each call.
+The three-round example reserves 333 calls and 106,560 tokens per seed.
+One cached measurement can serve both search strategies. Each trial is charged
+the same logical candidate allowance over the same cases. Per-generation
+`used` counts are cumulative physical costs. Do not sum them. Inference times
+exclude prompt construction, unlike total wall time. MLX reports an allocator
+peak and may lack processed-token counts. Missing processed counts remain null.
+Missing required telemetry or an observed peak above 8 GiB aborts the run.
+
+### Read a decision and restore a checkpoint
+
+A policy name such as `lexical-32` means lexical retention and at most 32
+tokens per compacted document. Zero disables compaction. For a given search,
+read `generations[].strategies` for the parent, hypothesis, comparisons, all
+reasons and inherited policy. Validation columns show strict verified counts
+on a different block at each round. They are not a learning curve. Each
+observation includes single-source and multiple-source summaries. Generated
+text, private IDs, labels, questions and passages stay out of the run history.
+
+The CLI takes an exclusive writer lock. It writes numbered, read-only JSON
+events with a digest of the previous event and a digest of the current record.
+A rejected trial keeps the previous parent. Completed rounds survive an
+interruption. Inspect the saved prefix with `report`. No incomplete run can
+be approved or automatically retried. Never resume discovery from a sealed test.
+Keep the original directory and use a new study after a failed run. A hard kill
+during loading can leave no journal. Compare the reported digest with a saved
+external copy to detect removal of a valid suffix.
+
+A passing final report only makes a policy **eligible for review**. The pilot is
+too small to qualify. For a future eligible study, check every comparison,
+source annotation and budget. An operator can then explicitly run
+`thlab rsi approve RUN --digest REVIEWED_TEST_DIGEST`. To undo that local
+choice use `thlab rsi rollback RUN --digest REVIEWED_APPROVAL_DIGEST`.
+Both append records. The original policy and all trial evidence survive.
+Approval is single-use and bound to the reviewed report. It depends on control
+of the local account, not a remote identity or signature.
+
+```python
+from pathlib import Path
+from tensor_harness_lab.rsi.study import restore
+
+# student is the trusted MLXStudent for this experiment.
+policy = restore(Path("RUN"), student.fingerprint(refresh=True))
+```
+
+This returns the run's active research harness for that base. Before approval
+and after rollback it returns the initial lexical control. The ordinary
+`Harness()`, optimization checkpoint store and installed model remain untouched.
+
+### Code map
+
+- `rsi.policy.Module` defines the trusted integration surface. `Context` maps
+  opaque IDs to frozen `Harness` values. `Search` accepts immutable
+  `Development` summaries and advances on a host-owned validation decision.
+- `rsi.experiment.prepare` and `Runner` partition cases, allocate costs and
+  execute predictions. `rsi.evaluation` converts a prediction into a paired
+  observation and applies the immutable gate. Only the host can grade.
+- `rsi.study` connects the layers and seals the test. `rsi.journal` stores
+  the history. A new integration must be reviewed and wired by the host.
+  The only version eligible for approval here is `context-v1`.

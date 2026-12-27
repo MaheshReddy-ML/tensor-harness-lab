@@ -153,7 +153,7 @@ flowchart LR
 
 ## Optional frozen-weight experiments
 
-From a source checkout, use `thlab rsi --help` to compare development-guided context changes with random search. [Run the bounded experiment](docs/rsi.md) or [read the protocol](research/rsi-protocol.md). It uses a separate local history. Ordinary inference and the published studies are unchanged.
+From a source checkout, use `thlab rsi --help` to compare development-guided context changes with random search. [Run the bounded experiment](docs/rsi.md) or [inspect all 18 rejected proposals](research/rsi-results.md). It uses a separate local history. Ordinary inference and the published studies are unchanged.
 
 ## Measured results
 

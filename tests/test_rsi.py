@@ -420,3 +420,62 @@ def test_pilot_is_reproducible_and_family_disjoint(tmp_path, seed):
             assert (
                 len(cases) == 8 and sum(len(c.label.support) == 2 for c in cases) == 4
             )
+
+
+def test_prompt_diagnostic_never_requests_an_answer(tmp_path, student):
+    diagnostic = run_path(str(ROOT / "research/rsi_prompts.py"))["compare_prompts"]
+    path = dataset(tmp_path)
+    result = study.run(path, tmp_path / "run", tmp_path, limits=Limits(patience=1))
+    blocks, _ = prepare(path, Limits(), 17, Context())
+    arms = result["test"]["observations"]
+    calls = student.calls
+    different = diagnostic(student, blocks["test"], arms)
+    assert not any(different.values())
+    arms["lexical-0"]["input"] += 1
+    with pytest.raises(ValueError, match="reconstruction"):
+        diagnostic(student, blocks["test"], arms)
+    assert student.calls == calls
+
+
+def test_random_tie_blocks_an_otherwise_successful_study(
+    tmp_path, student, monkeypatch
+):
+    path = dataset(tmp_path, n=32)
+    monkeypatch.setattr(Context, "predict", improving)
+    # Seed 43 draws lexical-32 by round three. Each block needs 32 cases.
+    data = json.loads(path.read_bytes())
+    data["splits"]["validation"] = json.loads(dataset(tmp_path, n=96).read_bytes())[
+        "splits"
+    ]["validation"]
+    path.write_text(json.dumps(data))
+    result = study.run(
+        path,
+        tmp_path / "run",
+        tmp_path,
+        seed=43,
+        limits=Limits(calls=2048, tokens=655360),
+    )
+    assert result["seal"]["random"]["selected"] == "lexical-32"
+    assert "test/lexical-32: no verified gain" in result["test"]["reasons"]
+    assert not result["eligible"]
+
+
+def test_timeout_leaves_no_eligible_result(tmp_path, student, monkeypatch):
+    from tensor_harness_lab.rsi import experiment
+
+    current = [0.0]
+
+    def measured(*args):
+        current[0] += 5
+        return Generation("ok", 1, 1, 1)
+
+    monkeypatch.setattr(student, "generate", measured)
+    monkeypatch.setattr(experiment.time, "monotonic", lambda: current[0])
+    with pytest.raises(TimeoutError, match="deadline"):
+        study.run(
+            dataset(tmp_path), tmp_path / "run", tmp_path, limits=Limits(seconds=2)
+        )
+    assert student.calls == 0
+    interrupted = study.report(tmp_path / "run")
+    assert interrupted["failed"]["used"]["calls"] == 1
+    assert not interrupted["eligible"] and interrupted["test"] is None

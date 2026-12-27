@@ -62,3 +62,9 @@ No model-facing default changes on the strength of a pilot.
 A failed phase leaves the current student and ordinary research workflow available.
 Each new phase needs a separate lock, fresh evaluation and an explicit decision to
 enable its additional intervention types.
+
+**First Phase A decision.** [Three local runs](../research/rsi-results.md)
+completed with zero inherited changes from nine guided and nine random trials.
+The diagnostic compactions left test prompts unchanged. Before another
+evaluation, use new development material to check actual input changes,
+citation validity and unrelated baseline successes. Keep Phase A open.
