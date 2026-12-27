@@ -59,6 +59,40 @@ def smoke(artifact: Path) -> None:
 
         if not cli("doctor", "--json")["ok"]:
             raise RuntimeError("Installed environment failed the local check")
+        evidence = root / "private study"
+        summary = cli("evidence", "init", evidence)
+        if (
+            sum(summary["cases"].values()) != 4
+            or cli("evidence", "validate", evidence / "cases.json") != summary
+        ):
+            raise RuntimeError("Installed evidence dataset failed preflight")
+        playback = cli(
+            "evidence", "replay", evidence / "cases.json", evidence / "replies.json"
+        )
+        if (
+            playback["sha256"] != summary["sha256"]
+            or playback["splits"]["validation"]["verified"]["gained"] != 1
+            or playback["splits"]["regression"]["rendered"]["verified"] != 0
+        ):
+            raise RuntimeError("Installed evidence replay disagrees with the fixture")
+        # Exercise the optional planner without installing MLX or using a model.
+        study = json.loads((evidence / "cases.json").read_bytes())
+        study["splits"]["validation"].append(
+            {
+                "id": "fruit",
+                "source": "example",
+                "family": "fruit",
+                "question": "Which fruit was picked?",
+                "documents": {"b": "A pear was picked."},
+                "answer": "pear",
+                "support": {"b": "A pear was picked."},
+            }
+        )
+        search = root / "search.json"
+        search.write_text(json.dumps(study))
+        planned = cli("rsi", "plan", search, "--generations", "1")
+        if planned["blocks"]["validation-1"] != 2 or planned["module"] != "context-v1":
+            raise RuntimeError("Installed frozen-context planner failed")
         pack = root / "editable cases.json"
         output = root / "local pack"
         cli("pack", "init", pack)

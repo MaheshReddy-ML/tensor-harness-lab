@@ -30,14 +30,41 @@ The 1.4.0 terminal added interactive commands, history and compact help. The nex
 | [Private diagnostics](diagnostics.md#report-the-diagnosis-without-response-text) | Separated 39 generic format failures into 30 fenced objects, eight unparsed replies below the cap and one at it. All 432 raw and rendered grades matched. | A cap observation cannot identify the cause of malformed text. |
 | [CPU conformance](compatibility.md#linux-cpu-conformance) | Verified the same dense model revision on a second architecture with inference, cancellation and rollback. | One supported test snapshot. No CLI backend change. |
 
-## Next experiment
+## 1.7 independent evaluation
 
-1. **Keep the original instruction.** A [locked comparison of short answers](../research/shape-results.md) improved verified confirmation answers from 18 to 43 of 48 after opt-in rendering. Three regression successes and one local guide success were lost. Only one of 216 replies reached the generation limit. Retain existing caps and distinguish format failures from wrong answers in new workloads.
-2. **Test independent data.** Obtain a consented local pack outside this project’s guides, with new task families and unrelated regression cases. Check source labels and split overlap before locking the pack, code, strongest controls, thresholds and analysis. Keep private rows local. Do not reuse published confirmation tasks for tuning.
-3. **Decide on evidence.** Run independent teacher-free comparisons. Require verified gains over each strong control, no lost exact or verified successes, no extra invalid attempts and bounded token and latency costs. Publish aggregate outcomes and rollback decisions, including failures. Treat tool-use transfer and weight changes as separate hypotheses.
+| Work completed | Observed result | Decision |
+|---|---|---|
+| [Dataset preflight](evidence.md) | Rejected seven of seven isolated defects, up from one with the combined 1.6.0 checks. Both accepted the clean fixture. | Separate document studies from existing ReAct packs. Keep input permissions and semantic review with the operator. |
+| [Offline replay](evidence.md#replay-saved-replies) | All 1,632 raw and rendered grades matched the prior individual grader across six local captures. Zero additional calls. | Use `/evidence` for a temporary example. Saved replies and context stay local. [Profile](performance.md#17-development-audit) |
+| [External-data comparison](../research/independent-results.md) | Both prompt changes lost protected successes across two models. The short example verified 12 and 11 of 24 SQuAD cases, but only two and one of 24 HotpotQA cases. | Retain the original instruction. The existing renderer remains opt-in. Keep the 136 cases out of future tuning. |
 
-## Further development
+## Next experiments
 
-1. Add a local, offline batch view of evidence failures across independent tasks. Require parity with individual checks, no new inference, no stored raw replies by default and no new core dependency.
-2. Test one targeted intervention at a time on new families. Compare independent tool use and answer formatting separately. Keep adaptive B when verified gains disappear, any protected case is lost or resource limits fail.
-3. Extend CPU support only after checking another pinned checkpoint for output quality, time, memory and rollback across supported platforms. Keep architecture-specific stores separate.
+1. **Separate source selection from answering.** Use freshly licensed two-source tasks with human-checked evidence and unrelated regression cases. Lock the new families, controls, budgets and grading code first. Compare one source-selection intervention with the original instruction, explicit JSON request and short example. Score exact answers, complete support, extra citations and invalid output separately. Do not supply the correct source IDs at inference.
+2. **Check tool use separately.** On fresh ReAct families, count verified successes, invalid attempts, unnecessary retries and timeouts for a single proposed change. Compare against adaptive B and the strongest existing controls. Keep teacher assistance in development and evaluate the student independently.
+3. **Broaden CPU coverage.** Require another pinned checkpoint, output and latency checks, memory bounds, cancellation and rollback on each supported architecture before expanding the [experimental adapter](compatibility.md#experimental-cpu-adapter). Keep checkpoint stores separate.
+
+For each model-facing change require a verified gain over each strong control on validation and independent test, no lost exact or verified answer, no new invalid attempts, no extra retries and predefined token and latency bounds. Report losses by model and task family, even if the combined score rises. Keep the prior behavior when any check fails. For engineering changes record a measurable usability, integrity or efficiency improvement and recheck existing behavior.
+
+## Parallel track · bounded recursive improvement
+
+The three experiments above continue independently. The [architecture and repository
+assessment](rsi.md) describe how an opt-in outer loop can use their measurements.
+No model-facing default changes on the strength of a pilot.
+
+| Phase | Research question and integration | Evidence needed to proceed |
+|---|---|---|
+| A · Frozen harness | Can development failures guide better retention and compaction choices than equally budgeted random search? Use the existing text harness, local evidence studies, unchanged weights and a separate run directory. | [Pilot protocol](../research/rsi-protocol.md). Track each generation, unchanged FIFO and lexical controls, validation, unrelated losses and one sealed test. Require fresh, independently reviewed tasks before a capability claim. |
+| B · Cross-module | Do selection and adaptive reasoning interact? Use the planned source-selection study and separate fresh tool packs. Compare context alone, adaptive B alone, both and neither with equal student budgets. | Require gains over both components and strong controls, with no additional invalid actions, retries or lost successes. Test transfer on the independently qualified CPU backend. |
+| C · Weight studies | Only after explicit human authorization, allow a bounded existing WSP proposal against the frozen Phase B policy. Compare unchanged, policy-only, edit-only, joint and two norm-matched random edits. | Require native restoration, a pinned dense base, unrelated retention and gains over all corresponding controls on independent tasks. Preserve prior overlays and test rollback before any activation. Packed weights stay read-only. |
+| D · Meta-improvement | Does using earlier outcomes reduce the cost of finding a validated improvement on new studies? Freeze a selector, compare against the original selector, shuffled history and random search with matched budgets. | Hold out entire studies, count failed searches and report uncertainty across independent runs. Keep evaluation code, thresholds, budgets, permissions and approval outside the search space. This remains future work. |
+
+A failed phase leaves the current student and ordinary research workflow available.
+Each new phase needs a separate lock, fresh evaluation and an explicit decision to
+enable its additional intervention types.
+
+**First Phase A decision.** [Three local runs](../research/rsi-results.md)
+completed with zero inherited changes from nine guided and nine random trials.
+The diagnostic compactions left test prompts unchanged. Before another
+evaluation, use new development material to check actual input changes,
+citation validity and unrelated baseline successes. Keep Phase A open.

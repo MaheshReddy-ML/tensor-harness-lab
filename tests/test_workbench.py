@@ -183,3 +183,26 @@ def test_check_recovers_after_missing_pack(tmp_path, monkeypatch, capsys):
     output = capsys.readouterr().out
     assert "Use /check PACK_FOLDER" in output
     assert output.count("Fixture only") == 2 and output.count("HOLD") == 2
+
+
+def test_evidence_session_and_private_read_only_replay(tmp_path):
+    from tensor_harness_lab.evidence_cli import _example
+
+    home = tmp_path / "trial set"
+    _example(home)
+    before = {p: p.read_bytes() for p in home.iterdir()}
+    text = session(
+        tmp_path,
+        "/evidence",
+        "/evidence absent",
+        '/evidence "trial set"',
+        color=False,
+        width=36,
+    )
+    assert text.count("Evidence replay") == 2 and "Synthetic" in text
+    assert "cases.json" in text and "replies.json" in text
+    assert "green" not in text and "Cedar" not in text and "Traceback" not in text
+    assert "Verified" in text and "regression" in text
+    assert all(len(line) < 36 for line in text.splitlines())
+    assert list(tmp_path.iterdir()) == [home]
+    assert {p: p.read_bytes() for p in home.iterdir()} == before

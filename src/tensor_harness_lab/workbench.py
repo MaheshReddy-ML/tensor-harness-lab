@@ -17,6 +17,7 @@ _COMMANDS = {
     "/compare": ("[folder]", "Compare policies on the fixture", "Run pack"),
     "/resume": ("[folder]", "Continue a fixture comparison", "Resume pack"),
     "/check": ("[folder]", "Check held-out improvement", "Check gains"),
+    "/evidence": ("[folder]", "Replay saved citation checks", "Replay cites"),
     "/report": ("[folder]", "Review a saved result", "Read result"),
     "/help": ("", "Show commands", "Commands"),
     "/quit": ("", "Close this session", "Exit"),
@@ -241,6 +242,29 @@ def session(version: str, disabled: bool) -> None:
                     raise ValueError("Use /check PACK_FOLDER or start with /compare.")
                 print(render_check(pack_check(target)))
                 comparison = last = target
+            elif command == "/evidence":
+                from tempfile import TemporaryDirectory
+
+                from .evidence import load_evidence, replay_evidence
+                from .evidence_cli import _example, render_replay
+
+                if path is None:
+                    with TemporaryDirectory() as tmp:
+                        cases = _example(Path(tmp) / "example")
+                        result = replay_evidence(
+                            load_evidence(cases), cases.parent / "replies.json"
+                        )
+                    print("  Synthetic example")
+                else:
+                    if not all(
+                        (path / name).is_file()
+                        for name in ("cases.json", "replies.json")
+                    ):
+                        raise ValueError("Need cases.json + replies.json")
+                    result = replay_evidence(
+                        load_evidence(path / "cases.json"), path / "replies.json"
+                    )
+                print(render_replay(result))
             elif command == "/report":
                 directory = path or last
                 if directory is None:

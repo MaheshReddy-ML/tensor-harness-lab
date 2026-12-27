@@ -88,3 +88,24 @@ Compared [the starting revision](https://github.com/MaheshReddy-ML/tensor-harnes
 The wheel grew from 116,839 to 119,762 bytes and the source archive from 442,790 to 460,823 bytes. Installed package bytes by RECORD rose from 353,722 to 363,954. NumPy remained the sole mandatory dependency at approximately 20.7 MB. Neither NumPy nor a native model runtime loaded on core import. Median import peak RSS was 22.72 MiB before and 22.70 MiB after. Starter pack preflight medians were 58.65 and 56.40 ms. The three offline demo report digests and resumed checkpoint identifiers matched. Both builds passed interrupted-run recovery and the installed terminal checks.
 
 On an unchanged 256-case fixture with 512 saved episodes, five alternating command launches took a median 112.30 ms for the earlier report and 114.16 ms for the new check. The extra decision used identical paired aggregates without a model call or file change. On one real two-case starter pack, 10 generations occupied 8.983 of 8.988 seconds inside the four baseline episodes. This excludes loading, fingerprinting, writing and reporting. It does not establish a general overhead bound. Both policies share one student and a completed MLX resume verifies files without allocating weights.
+
+## 1.7 development audit
+
+Compare [1.6.0](https://github.com/MaheshReddy-ML/tensor-harness-lab/commit/bea4c14) with [the integrated features](https://github.com/MaheshReddy-ML/tensor-harness-lab/commit/73aedd2) before updating release metadata and documentation. Each used a separate installation with 1.6.0 package metadata, Python 3.14.6 and NumPy 2.5.5 on one Apple M5 Mac. The table shows five fresh process launches per command, with the median and range in milliseconds. Sessions ran separately with warm file caches. Small timing differences are descriptive.
+
+| Workload | 1.6.0 | With evidence tools |
+|---|---:|---:|
+| SDK import | 35.2 (34.7–35.6) | 33.5 (33.0–34.8) |
+| Context policy | 35.2 (34.7–35.7) | 33.3 (32.5–34.1) |
+| CLI help | 53.8 (53.0–54.2) | 51.4 (50.3–52.2) |
+| Configuration preflight | 54.7 (54.3–55.1) | 50.9 (50.8–57.1) |
+| Joint demo | 154.2 (152.6–154.5) | 146.6 (145.4–148.1) |
+| Completed report | 55.7 (55.5–57.0) | 52.4 (51.8–53.5) |
+
+The wheel grew from 119,909 to 126,389 bytes. Installed package bytes by RECORD grew from 364,372 to 382,835. Source archives include the new protocol, analysis and aggregate results and grew from 462,655 to 501,268 bytes. NumPy 2.5.5 remained the sole mandatory dependency at about 20.7 MB. Only the two environment-specific NumPy entry scripts differed in RECORD. The import set, three offline report digests and resumed checkpoint identifier matched.
+
+### Evidence checks
+
+- On one valid four-split fixture with seven isolated defects, the 1.6.0 combination of individual labels and benchmark split checks rejected one. The [new preflight](evidence.md) rejected all seven. Both accepted the clean control. The added checks covered a case-only ID variant, undeclared source, normalized family and question collisions, numeric templates and repeated passages under new IDs. Both detected a missing excerpt.
+- Across [six local captures](../research/independent-results.md), one dataset load and six offline replays took a median 20.83 ms in seven in-process runs. All 1,632 raw and rendered grades matched individual 1.6.0 checks. The CLI separately returned the same aggregate JSON. Input bytes and modification times stayed unchanged. This timing excludes model execution and process startup.
+- On a separate synthetic 1,024-case capture, the first implementation took a median 27.44 ms. Reusing identical grades reduced that to 20.81 ms over five runs. A manual 1.6.0 loop without dataset and binding checks took 19.85 ms. These timings describe the cost of the added checks. They do not imply better student accuracy.

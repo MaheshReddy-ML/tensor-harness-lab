@@ -40,6 +40,9 @@ The small fixture exercises scoring and intentionally falls short of the default
 | Command | Purpose |
 | --- | --- |
 | `thlab demo --mode joint --weak-edit --out DIR` | Run deterministic software validation with an intentionally weak edit |
+| `thlab evidence init DIR` | Create a [synthetic evidence study](evidence.md) and matching saved replies. |
+| `thlab evidence validate FILE [--against PRIOR]` | Check sources, excerpts and split or study overlap. |
+| `thlab evidence replay FILE REPLIES --format text` | [Compare raw and rendered answers](evidence.md#replay-saved-replies) with zero student calls. |
 | `thlab pack check DIR --format text` | [Check verified gains and regressions](packs.md#check-for-improvement) on completed packs. Omit the format for JSON and CI. |
 | `thlab run CONFIG --out DIR` | Evaluate one intervention |
 | `thlab run CONFIG --dry-run` | Check split isolation, context budgets, local snapshot files and file-based proposal structure before loading models |

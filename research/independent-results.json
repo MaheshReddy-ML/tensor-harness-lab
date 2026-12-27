@@ -1,0 +1,1763 @@
+{
+  "lock_commit": "5e985e625d46af79354d1d84259a4ff77957d96c",
+  "default_changed": false,
+  "reference": {"version": "1.6.0", "individual_grades": 1632, "differences": 0},
+  "collection": {
+    "dense": {
+      "snapshot": "005264191911bc1b5c06fdba29d5297f3a3cc9823aa5169b7b0c645980981868",
+      "fresh": 120,
+      "reused_dev": 16,
+      "resumed_cases": 0,
+      "outputs": {
+        "dense-default-replies.json": "781b9f2fd9c6843762dd73af9f1a868c7621576b610a1add0c321864d5728254",
+        "dense-default-costs.json": "2f43b09573ffa6fe5174f6dd3ee219045c764e6b65f116f846b74f4d3e861414",
+        "dense-instruction-replies.json": "25e72f40adf0812ad118f2431b1b810951460481bc73504d6a15c0cc458865fc",
+        "dense-instruction-costs.json": "404aa9381cbb46289fbee4830e570f30c4e292663f3c7767e1c1ef4071af074a",
+        "dense-shape-replies.json": "2d32c40d5c1394a515521db65728649c2e99d10c3af22706045eca587912ff9e",
+        "dense-shape-costs.json": "51fe18fe20b1414c9f76e1786da56c9b8f859fc36bdac4739155f9b207ec283a"
+      }
+    },
+    "packed": {
+      "snapshot": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81",
+      "fresh": 136,
+      "reused_dev": 0,
+      "resumed_cases": 0,
+      "outputs": {
+        "packed-default-replies.json": "7b69118242b5770e1df8f58f179f018865846c3cf3ed595e9f0421f0db48b7c7",
+        "packed-default-costs.json": "999841806f315fa77d53f96623dd7b62455772e367dd201db8df12706d974422",
+        "packed-instruction-replies.json": "864d021efbd8a770a4f9d54ee0eed7e7c53c0c11f17f97ce8cb95d95d7908597",
+        "packed-instruction-costs.json": "c969b8b1f6958655b71f401be750eff4f1803a549c1ad780c2ecb5c729216d32",
+        "packed-shape-replies.json": "45b25ffeb9975bafd94cbd8d61bb97a3977ec0db85a7de71c6595baf95f59f97",
+        "packed-shape-costs.json": "9b475b2af7f73aa0184ff5c42bec8a815ac1c5dbafdb1ce2ac4b20976f46cac7"
+      }
+    }
+  },
+  "pilot": {
+    "arms": {
+      "default": {"exact": 0, "verified": 0, "invalid": 11, "raw_verified": 0, "tokens": 6543, "seconds": 32.20027841697447, "n": 16},
+      "instruction": {"exact": 7, "verified": 3, "invalid": 1, "raw_verified": 0, "tokens": 6159, "seconds": 15.803616208009771, "n": 16},
+      "shape": {"exact": 9, "verified": 6, "invalid": 0, "raw_verified": 6, "tokens": 5993, "seconds": 9.393851375032682, "n": 16},
+      "schema": {"exact": 0, "verified": 0, "invalid": 11, "raw_verified": 0, "tokens": 6103, "seconds": 8.59765266701288, "n": 16}
+    },
+    "failures": [
+      "default gain",
+      "instruction verified loss",
+      "instruction exact loss",
+      "instruction gain",
+      "instruction invalid",
+      "shape verified loss",
+      "shape exact loss",
+      "shape gain",
+      "shape invalid"
+    ],
+    "eligible": false
+  },
+  "sha256": "285324452e8c538c49424c879e6ee5542be88180cfef8b1057789d2a8ecca46e",
+  "models": {
+    "dense": {
+      "samples": {
+        "dev": {
+          "n": 16,
+          "families": 8,
+          "arms": {
+            "default": {
+              "raw": {"exact": 0, "verified": 0, "invalid": 16},
+              "rendered": {"exact": 0, "verified": 0, "invalid": 11},
+              "input": 5405,
+              "output": 1138,
+              "calls": 16,
+              "peak": 3.189252957701683,
+              "seconds": 32.20027841697447,
+              "raw_seconds": null
+            },
+            "instruction": {
+              "raw": {"exact": 7, "verified": 0, "invalid": 16},
+              "rendered": {"exact": 7, "verified": 3, "invalid": 1},
+              "input": 5661,
+              "output": 498,
+              "calls": 16,
+              "peak": 3.189252957701683,
+              "seconds": 15.803616208009771,
+              "raw_seconds": null
+            },
+            "shape": {
+              "raw": {"exact": 9, "verified": 6, "invalid": 0},
+              "rendered": {"exact": 9, "verified": 6, "invalid": 0},
+              "input": 5757,
+              "output": 236,
+              "calls": 16,
+              "peak": 3.1929913610219955,
+              "seconds": 9.393851375032682,
+              "raw_seconds": null
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 6, "lost": 0, "positive": 5, "negative": 0, "tied": 3, "p": 0.0625},
+              "exact": {"retained": 0, "gained": 9, "lost": 0, "positive": 6, "negative": 0, "tied": 2, "p": 0.03125},
+              "invalid": {"retained": 0, "gained": 0, "lost": 11, "positive": 0, "negative": 7, "tied": 1, "p": 0.015625}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 3, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 5, "p": 0.25},
+              "exact": {"retained": 7, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 6, "p": 0.5},
+              "invalid": {"retained": 0, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 7, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 5, "p": 0.25},
+              "exact": {"retained": 0, "gained": 7, "lost": 0, "positive": 5, "negative": 0, "tied": 3, "p": 0.0625},
+              "invalid": {"retained": 0, "gained": 1, "lost": 11, "positive": 1, "negative": 7, "tied": 0, "p": 0.0703125}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "invalid": {"retained": 11, "gained": 0, "lost": 5, "positive": 0, "negative": 4, "tied": 4, "p": 0.125}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 5, "p": 0.25},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 15, "positive": 0, "negative": 8, "tied": 0, "p": 0.0078125}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "exact": {"retained": 9, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0}
+            }
+          }
+        },
+        "dev_squad": {
+          "n": 8,
+          "families": 4,
+          "arms": {
+            "default": {
+              "raw": {"exact": 0, "verified": 0, "invalid": 8},
+              "rendered": {"exact": 0, "verified": 0, "invalid": 8},
+              "input": 2402,
+              "output": 640,
+              "calls": 8,
+              "peak": 3.116909570991993,
+              "seconds": 17.791532041010214,
+              "raw_seconds": null
+            },
+            "instruction": {
+              "raw": {"exact": 6, "verified": 0, "invalid": 8},
+              "rendered": {"exact": 6, "verified": 3, "invalid": 0},
+              "input": 2530,
+              "output": 261,
+              "calls": 8,
+              "peak": 3.129909824579954,
+              "seconds": 8.174782749993028,
+              "raw_seconds": null
+            },
+            "shape": {
+              "raw": {"exact": 7, "verified": 5, "invalid": 0},
+              "rendered": {"exact": 7, "verified": 5, "invalid": 0},
+              "input": 2578,
+              "output": 112,
+              "calls": 8,
+              "peak": 3.1354792825877666,
+              "seconds": 4.484978666019742,
+              "raw_seconds": null
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 5, "lost": 0, "positive": 4, "negative": 0, "tied": 0, "p": 0.125},
+              "exact": {"retained": 0, "gained": 7, "lost": 0, "positive": 4, "negative": 0, "tied": 0, "p": 0.125},
+              "invalid": {"retained": 0, "gained": 0, "lost": 8, "positive": 0, "negative": 4, "tied": 0, "p": 0.125}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 3, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 2, "p": 0.5},
+              "exact": {"retained": 6, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 1, "p": 0.25},
+              "exact": {"retained": 0, "gained": 6, "lost": 0, "positive": 4, "negative": 0, "tied": 0, "p": 0.125},
+              "invalid": {"retained": 0, "gained": 0, "lost": 8, "positive": 0, "negative": 4, "tied": 0, "p": 0.125}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 8, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 1, "p": 0.25},
+              "exact": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 8, "positive": 0, "negative": 4, "tied": 0, "p": 0.125}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 5, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            }
+          }
+        },
+        "dev_hotpot": {
+          "n": 8,
+          "families": 4,
+          "arms": {
+            "default": {
+              "raw": {"exact": 0, "verified": 0, "invalid": 8},
+              "rendered": {"exact": 0, "verified": 0, "invalid": 3},
+              "input": 3003,
+              "output": 498,
+              "calls": 8,
+              "peak": 3.189252957701683,
+              "seconds": 14.408746375964256,
+              "raw_seconds": null
+            },
+            "instruction": {
+              "raw": {"exact": 1, "verified": 0, "invalid": 8},
+              "rendered": {"exact": 1, "verified": 0, "invalid": 1},
+              "input": 3131,
+              "output": 237,
+              "calls": 8,
+              "peak": 3.189252957701683,
+              "seconds": 7.628833458016743,
+              "raw_seconds": null
+            },
+            "shape": {
+              "raw": {"exact": 2, "verified": 1, "invalid": 0},
+              "rendered": {"exact": 2, "verified": 1, "invalid": 0},
+              "input": 3179,
+              "output": 124,
+              "calls": 8,
+              "peak": 3.1929913610219955,
+              "seconds": 4.90887270901294,
+              "raw_seconds": null
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "exact": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 2, "p": 0.5},
+              "invalid": {"retained": 0, "gained": 0, "lost": 3, "positive": 0, "negative": 3, "tied": 1, "p": 0.25}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "exact": {"retained": 1, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 3, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 1, "lost": 3, "positive": 1, "negative": 3, "tied": 0, "p": 0.625}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 3, "gained": 0, "lost": 5, "positive": 0, "negative": 4, "tied": 0, "p": 0.125}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 7, "positive": 0, "negative": 4, "tied": 0, "p": 0.125}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            }
+          }
+        },
+        "validation": {
+          "n": 48,
+          "families": 24,
+          "arms": {
+            "default": {
+              "raw": {"exact": 3, "verified": 0, "invalid": 48},
+              "rendered": {"exact": 3, "verified": 1, "invalid": 31},
+              "input": 15765,
+              "output": 3262,
+              "calls": 48,
+              "peak": 3.1891766637563705,
+              "seconds": 94.54730491305236,
+              "raw_seconds": 94.54529749497306
+            },
+            "instruction": {
+              "raw": {"exact": 14, "verified": 0, "invalid": 40},
+              "rendered": {"exact": 14, "verified": 8, "invalid": 4},
+              "input": 16533,
+              "output": 1681,
+              "calls": 48,
+              "peak": 3.2038251012563705,
+              "seconds": 53.51197921001585,
+              "raw_seconds": 53.509742457055836
+            },
+            "shape": {
+              "raw": {"exact": 20, "verified": 10, "invalid": 2},
+              "rendered": {"exact": 20, "verified": 11, "invalid": 0},
+              "input": 16821,
+              "output": 749,
+              "calls": 48,
+              "peak": 3.2070599645376205,
+              "seconds": 29.760316498024622,
+              "raw_seconds": 29.75921537609247
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 1, "gained": 10, "lost": 0, "positive": 9, "negative": 0, "tied": 15, "p": 0.00390625},
+              "exact": {"retained": 2, "gained": 18, "lost": 1, "positive": 13, "negative": 0, "tied": 11, "p": 0.000244140625},
+              "invalid": {"retained": 0, "gained": 0, "lost": 31, "positive": 0, "negative": 18, "tied": 6, "p": 7.62939453125e-06}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 7, "gained": 4, "lost": 1, "positive": 4, "negative": 1, "tied": 19, "p": 0.375},
+              "exact": {"retained": 12, "gained": 8, "lost": 2, "positive": 7, "negative": 2, "tied": 15, "p": 0.1796875},
+              "invalid": {"retained": 0, "gained": 0, "lost": 4, "positive": 0, "negative": 4, "tied": 20, "p": 0.125}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 1, "gained": 7, "lost": 0, "positive": 6, "negative": 0, "tied": 18, "p": 0.03125},
+              "exact": {"retained": 2, "gained": 12, "lost": 1, "positive": 9, "negative": 1, "tied": 14, "p": 0.021484375},
+              "invalid": {"retained": 3, "gained": 1, "lost": 28, "positive": 1, "negative": 17, "tied": 6, "p": 0.00014495849609375}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 23, "p": 1.0},
+              "exact": {"retained": 3, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 31, "gained": 0, "lost": 17, "positive": 0, "negative": 11, "tied": 13, "p": 0.0009765625}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 8, "lost": 0, "positive": 6, "negative": 0, "tied": 18, "p": 0.03125},
+              "exact": {"retained": 14, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 4, "gained": 0, "lost": 36, "positive": 0, "negative": 22, "tied": 2, "p": 4.76837158203125e-07}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 10, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 23, "p": 1.0},
+              "exact": {"retained": 20, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 2, "positive": 0, "negative": 2, "tied": 22, "p": 0.5}
+            }
+          }
+        },
+        "validation_squad": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 1, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 1, "verified": 1, "invalid": 23},
+              "input": 7091,
+              "output": 1802,
+              "calls": 24,
+              "peak": 3.1427580304443836,
+              "seconds": 50.69548337503511,
+              "raw_seconds": 50.694570412975736
+            },
+            "instruction": {
+              "raw": {"exact": 11, "verified": 0, "invalid": 20},
+              "rendered": {"exact": 11, "verified": 8, "invalid": 2},
+              "input": 7475,
+              "output": 922,
+              "calls": 24,
+              "peak": 3.143261268734932,
+              "seconds": 28.436899918000563,
+              "raw_seconds": 28.435749789030524
+            },
+            "shape": {
+              "raw": {"exact": 13, "verified": 8, "invalid": 1},
+              "rendered": {"exact": 13, "verified": 9, "invalid": 0},
+              "input": 7619,
+              "output": 371,
+              "calls": 24,
+              "peak": 3.1376920975744724,
+              "seconds": 14.482404580994626,
+              "raw_seconds": 14.481855417048791
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 1, "gained": 8, "lost": 0, "positive": 7, "negative": 0, "tied": 5, "p": 0.015625},
+              "exact": {"retained": 1, "gained": 12, "lost": 0, "positive": 9, "negative": 0, "tied": 3, "p": 0.00390625},
+              "invalid": {"retained": 0, "gained": 0, "lost": 23, "positive": 0, "negative": 12, "tied": 0, "p": 0.00048828125}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 7, "gained": 2, "lost": 1, "positive": 2, "negative": 1, "tied": 9, "p": 1.0},
+              "exact": {"retained": 10, "gained": 3, "lost": 1, "positive": 2, "negative": 1, "tied": 9, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 2, "positive": 0, "negative": 2, "tied": 10, "p": 0.5}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 1, "gained": 7, "lost": 0, "positive": 6, "negative": 0, "tied": 6, "p": 0.03125},
+              "exact": {"retained": 1, "gained": 10, "lost": 0, "positive": 7, "negative": 0, "tied": 5, "p": 0.015625},
+              "invalid": {"retained": 2, "gained": 0, "lost": 21, "positive": 0, "negative": 12, "tied": 0, "p": 0.00048828125}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 11, "p": 1.0},
+              "exact": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 23, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 11, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 8, "lost": 0, "positive": 6, "negative": 0, "tied": 6, "p": 0.03125},
+              "exact": {"retained": 11, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 2, "gained": 0, "lost": 18, "positive": 0, "negative": 11, "tied": 1, "p": 0.0009765625}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 8, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 11, "p": 1.0},
+              "exact": {"retained": 13, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 11, "p": 1.0}
+            }
+          }
+        },
+        "validation_hotpot": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 2, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 2, "verified": 0, "invalid": 8},
+              "input": 8674,
+              "output": 1460,
+              "calls": 24,
+              "peak": 3.1891766637563705,
+              "seconds": 43.85182153801725,
+              "raw_seconds": 43.85072708199732
+            },
+            "instruction": {
+              "raw": {"exact": 3, "verified": 0, "invalid": 20},
+              "rendered": {"exact": 3, "verified": 0, "invalid": 2},
+              "input": 9058,
+              "output": 759,
+              "calls": 24,
+              "peak": 3.2038251012563705,
+              "seconds": 25.07507929201529,
+              "raw_seconds": 25.073992668025312
+            },
+            "shape": {
+              "raw": {"exact": 7, "verified": 2, "invalid": 1},
+              "rendered": {"exact": 7, "verified": 2, "invalid": 0},
+              "input": 9202,
+              "output": 378,
+              "calls": 24,
+              "peak": 3.2070599645376205,
+              "seconds": 15.277911917029996,
+              "raw_seconds": 15.277359959043679
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 1, "gained": 6, "lost": 1, "positive": 4, "negative": 0, "tied": 8, "p": 0.125},
+              "invalid": {"retained": 0, "gained": 0, "lost": 8, "positive": 0, "negative": 6, "tied": 6, "p": 0.03125}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 2, "gained": 5, "lost": 1, "positive": 5, "negative": 1, "tied": 6, "p": 0.21875},
+              "invalid": {"retained": 0, "gained": 0, "lost": 2, "positive": 0, "negative": 2, "tied": 10, "p": 0.5}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 1, "gained": 2, "lost": 1, "positive": 2, "negative": 1, "tied": 9, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 1, "lost": 7, "positive": 1, "negative": 5, "tied": 6, "p": 0.21875}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 8, "gained": 0, "lost": 16, "positive": 0, "negative": 10, "tied": 2, "p": 0.001953125}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 3, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 2, "gained": 0, "lost": 18, "positive": 0, "negative": 11, "tied": 1, "p": 0.0009765625}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 11, "p": 1.0}
+            }
+          }
+        },
+        "test": {
+          "n": 48,
+          "families": 24,
+          "arms": {
+            "default": {
+              "raw": {"exact": 10, "verified": 0, "invalid": 48},
+              "rendered": {"exact": 10, "verified": 1, "invalid": 32},
+              "input": 15906,
+              "output": 3096,
+              "calls": 48,
+              "peak": 3.184278592467308,
+              "seconds": 89.64513395697577,
+              "raw_seconds": 89.6431264970015
+            },
+            "instruction": {
+              "raw": {"exact": 15, "verified": 1, "invalid": 42},
+              "rendered": {"exact": 15, "verified": 9, "invalid": 1},
+              "input": 16674,
+              "output": 1588,
+              "calls": 48,
+              "peak": 3.1913739293813705,
+              "seconds": 49.98708500502107,
+              "raw_seconds": 49.98265200194146
+            },
+            "shape": {
+              "raw": {"exact": 20, "verified": 14, "invalid": 5},
+              "rendered": {"exact": 20, "verified": 14, "invalid": 1},
+              "input": 16962,
+              "output": 766,
+              "calls": 48,
+              "peak": 3.1949750036001205,
+              "seconds": 30.1120581250143,
+              "raw_seconds": 30.110907205948024
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 1, "gained": 13, "lost": 0, "positive": 10, "negative": 0, "tied": 14, "p": 0.001953125},
+              "exact": {"retained": 9, "gained": 11, "lost": 1, "positive": 8, "negative": 1, "tied": 15, "p": 0.0390625},
+              "invalid": {"retained": 0, "gained": 1, "lost": 32, "positive": 0, "negative": 18, "tied": 6, "p": 7.62939453125e-06}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 9, "gained": 5, "lost": 0, "positive": 5, "negative": 0, "tied": 19, "p": 0.0625},
+              "exact": {"retained": 14, "gained": 6, "lost": 1, "positive": 5, "negative": 1, "tied": 18, "p": 0.21875},
+              "invalid": {"retained": 0, "gained": 1, "lost": 1, "positive": 1, "negative": 1, "tied": 22, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 1, "gained": 8, "lost": 0, "positive": 5, "negative": 0, "tied": 19, "p": 0.0625},
+              "exact": {"retained": 10, "gained": 5, "lost": 0, "positive": 5, "negative": 0, "tied": 19, "p": 0.0625},
+              "invalid": {"retained": 1, "gained": 0, "lost": 31, "positive": 0, "negative": 18, "tied": 6, "p": 7.62939453125e-06}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 23, "p": 1.0},
+              "exact": {"retained": 10, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 32, "gained": 0, "lost": 16, "positive": 0, "negative": 11, "tied": 13, "p": 0.0009765625}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 1, "gained": 8, "lost": 0, "positive": 5, "negative": 0, "tied": 19, "p": 0.0625},
+              "exact": {"retained": 15, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 41, "positive": 0, "negative": 23, "tied": 1, "p": 2.384185791015625e-07}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 14, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "exact": {"retained": 20, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 4, "positive": 0, "negative": 3, "tied": 21, "p": 0.25}
+            }
+          }
+        },
+        "test_squad": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 6, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 6, "verified": 1, "invalid": 21},
+              "input": 7369,
+              "output": 1737,
+              "calls": 24,
+              "peak": 3.1427580267190933,
+              "seconds": 49.663134998991154,
+              "raw_seconds": 49.66211404000933
+            },
+            "instruction": {
+              "raw": {"exact": 11, "verified": 1, "invalid": 21},
+              "rendered": {"exact": 11, "verified": 9, "invalid": 0},
+              "input": 7753,
+              "output": 810,
+              "calls": 24,
+              "peak": 3.1503888219594955,
+              "seconds": 25.193956836039433,
+              "raw_seconds": 25.192739876976702
+            },
+            "shape": {
+              "raw": {"exact": 14, "verified": 12, "invalid": 3},
+              "rendered": {"exact": 14, "verified": 12, "invalid": 0},
+              "input": 7897,
+              "output": 360,
+              "calls": 24,
+              "peak": 3.1540204137563705,
+              "seconds": 14.270765417008079,
+              "raw_seconds": 14.270164621979347
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 1, "gained": 11, "lost": 0, "positive": 8, "negative": 0, "tied": 4, "p": 0.0078125},
+              "exact": {"retained": 6, "gained": 8, "lost": 0, "positive": 6, "negative": 0, "tied": 6, "p": 0.03125},
+              "invalid": {"retained": 0, "gained": 0, "lost": 21, "positive": 0, "negative": 11, "tied": 1, "p": 0.0009765625}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 9, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 9, "p": 0.25},
+              "exact": {"retained": 11, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 9, "p": 0.25},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 1, "gained": 8, "lost": 0, "positive": 5, "negative": 0, "tied": 7, "p": 0.0625},
+              "exact": {"retained": 6, "gained": 5, "lost": 0, "positive": 5, "negative": 0, "tied": 7, "p": 0.0625},
+              "invalid": {"retained": 0, "gained": 0, "lost": 21, "positive": 0, "negative": 11, "tied": 1, "p": 0.0009765625}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 11, "p": 1.0},
+              "exact": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 21, "gained": 0, "lost": 3, "positive": 0, "negative": 2, "tied": 10, "p": 0.5}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 1, "gained": 8, "lost": 0, "positive": 5, "negative": 0, "tied": 7, "p": 0.0625},
+              "exact": {"retained": 11, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 21, "positive": 0, "negative": 11, "tied": 1, "p": 0.0009765625}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 14, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 3, "positive": 0, "negative": 2, "tied": 10, "p": 0.5}
+            }
+          }
+        },
+        "test_hotpot": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 4, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 4, "verified": 0, "invalid": 11},
+              "input": 8537,
+              "output": 1359,
+              "calls": 24,
+              "peak": 3.184278592467308,
+              "seconds": 39.981998957984615,
+              "raw_seconds": 39.981012456992175
+            },
+            "instruction": {
+              "raw": {"exact": 4, "verified": 0, "invalid": 21},
+              "rendered": {"exact": 4, "verified": 0, "invalid": 1},
+              "input": 8921,
+              "output": 778,
+              "calls": 24,
+              "peak": 3.1913739293813705,
+              "seconds": 24.79312816898164,
+              "raw_seconds": 24.789912124964758
+            },
+            "shape": {
+              "raw": {"exact": 6, "verified": 2, "invalid": 2},
+              "rendered": {"exact": 6, "verified": 2, "invalid": 1},
+              "input": 9065,
+              "output": 406,
+              "calls": 24,
+              "peak": 3.1949750036001205,
+              "seconds": 15.841292708006222,
+              "raw_seconds": 15.840742583968677
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 3, "gained": 3, "lost": 1, "positive": 2, "negative": 1, "tied": 9, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 1, "lost": 11, "positive": 0, "negative": 7, "tied": 5, "p": 0.015625}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 3, "gained": 3, "lost": 1, "positive": 2, "negative": 1, "tied": 9, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 1, "lost": 1, "positive": 1, "negative": 1, "tied": 10, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 4, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 10, "positive": 0, "negative": 7, "tied": 5, "p": 0.015625}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 4, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 11, "gained": 0, "lost": 13, "positive": 0, "negative": 9, "tied": 3, "p": 0.00390625}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 4, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 20, "positive": 0, "negative": 12, "tied": 0, "p": 0.00048828125}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 11, "p": 1.0}
+            }
+          }
+        },
+        "regression": {
+          "n": 24,
+          "families": 2,
+          "arms": {
+            "default": {
+              "raw": {"exact": 0, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 0, "verified": 0, "invalid": 23},
+              "input": 2435,
+              "output": 1810,
+              "calls": 24,
+              "peak": 3.003383442759514,
+              "seconds": 50.01286274600716,
+              "raw_seconds": 50.011983162970864
+            },
+            "instruction": {
+              "raw": {"exact": 1, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 1, "verified": 1, "invalid": 0},
+              "input": 2819,
+              "output": 724,
+              "calls": 24,
+              "peak": 3.0163381323218346,
+              "seconds": 22.396710624961997,
+              "raw_seconds": 22.395403334958246
+            },
+            "shape": {
+              "raw": {"exact": 1, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 1, "verified": 0, "invalid": 4},
+              "input": 2963,
+              "output": 482,
+              "calls": 24,
+              "peak": 3.0231130570173264,
+              "seconds": 16.02764346000913,
+              "raw_seconds": 16.026481833017897
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "exact": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 1, "p": 1.0},
+              "invalid": {"retained": 4, "gained": 0, "lost": 19, "positive": 0, "negative": 2, "tied": 0, "p": 0.5}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 1, "p": 1.0},
+              "exact": {"retained": 0, "gained": 1, "lost": 1, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 4, "lost": 0, "positive": 2, "negative": 0, "tied": 0, "p": 0.5}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 1, "p": 1.0},
+              "exact": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 1, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 23, "positive": 0, "negative": 2, "tied": 0, "p": 0.5}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 23, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 1, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 1, "p": 1.0},
+              "exact": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 24, "positive": 0, "negative": 2, "tied": 0, "p": 0.5}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "exact": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 4, "gained": 0, "lost": 20, "positive": 0, "negative": 2, "tied": 0, "p": 0.5}
+            }
+          }
+        }
+      },
+      "replay": {
+        "default": {
+          "dev": {
+            "n": 16,
+            "changed": 5,
+            "at_cap": 10,
+            "raw": {"exact": 0, "verified": 0, "invalid": 16, "diagnoses": {"unparsed_at_cap": 10, "fenced_object": 1, "invalid_citation": 4, "missing_citations": 1}},
+            "rendered": {"exact": 0, "verified": 0, "invalid": 11, "diagnoses": {"unparsed_at_cap": 10, "wrong_answer": 5, "missing_citations": 1}},
+            "verified": {"retained": 0, "gained": 0, "lost": 0}
+          },
+          "validation": {
+            "n": 48,
+            "changed": 17,
+            "at_cap": 26,
+            "raw": {"exact": 3, "verified": 0, "invalid": 48, "diagnoses": {"unparsed_at_cap": 26, "invalid_citation": 16, "missing_citations": 2, "fenced_object": 4}},
+            "rendered": {
+              "exact": 3,
+              "verified": 1,
+              "invalid": 31,
+              "diagnoses": {"unparsed_at_cap": 26, "matched_evidence": 1, "invalid_citation": 2, "missing_citations": 2, "wrong_answer": 14, "fenced_object": 1, "missing_support": 2}
+            },
+            "verified": {"retained": 0, "gained": 1, "lost": 0}
+          },
+          "test": {
+            "n": 48,
+            "changed": 16,
+            "at_cap": 23,
+            "raw": {
+              "exact": 10,
+              "verified": 0,
+              "invalid": 48,
+              "diagnoses": {"unparsed_at_cap": 23, "invalid_citation": 16, "missing_citations": 5, "fenced_object": 3, "missing_answer": 1}
+            },
+            "rendered": {
+              "exact": 10,
+              "verified": 1,
+              "invalid": 32,
+              "diagnoses": {
+                "unparsed_at_cap": 23,
+                "invalid_citation": 2,
+                "missing_citations": 5,
+                "matched_evidence": 1,
+                "wrong_answer": 13,
+                "fenced_object": 1,
+                "missing_answer": 1,
+                "missing_support": 2
+              }
+            },
+            "verified": {"retained": 0, "gained": 1, "lost": 0}
+          },
+          "regression": {
+            "n": 24,
+            "changed": 1,
+            "at_cap": 21,
+            "raw": {"exact": 0, "verified": 0, "invalid": 24, "diagnoses": {"unparsed_at_cap": 20, "fenced_object": 3, "invalid_citation": 1}},
+            "rendered": {"exact": 0, "verified": 0, "invalid": 23, "diagnoses": {"unparsed_at_cap": 20, "fenced_object": 2, "invalid_citation": 1, "wrong_answer": 1}},
+            "verified": {"retained": 0, "gained": 0, "lost": 0}
+          }
+        },
+        "instruction": {
+          "dev": {
+            "n": 16,
+            "changed": 15,
+            "at_cap": 0,
+            "raw": {"exact": 7, "verified": 0, "invalid": 16, "diagnoses": {"fenced_object": 16}},
+            "rendered": {"exact": 7, "verified": 3, "invalid": 1, "diagnoses": {"matched_evidence": 3, "missing_support": 4, "wrong_answer": 8, "fenced_object": 1}},
+            "verified": {"retained": 0, "gained": 3, "lost": 0}
+          },
+          "validation": {
+            "n": 48,
+            "changed": 36,
+            "at_cap": 2,
+            "raw": {"exact": 14, "verified": 0, "invalid": 40, "diagnoses": {"wrong_answer": 7, "unparsed_at_cap": 2, "fenced_object": 38, "missing_support": 1}},
+            "rendered": {
+              "exact": 14,
+              "verified": 8,
+              "invalid": 4,
+              "diagnoses": {"wrong_answer": 30, "unparsed_at_cap": 2, "matched_evidence": 8, "missing_support": 5, "extra_citation": 1, "fenced_object": 2}
+            },
+            "verified": {"retained": 0, "gained": 8, "lost": 0}
+          },
+          "test": {
+            "n": 48,
+            "changed": 41,
+            "at_cap": 0,
+            "raw": {"exact": 15, "verified": 1, "invalid": 42, "diagnoses": {"wrong_answer": 5, "fenced_object": 42, "matched_evidence": 1}},
+            "rendered": {"exact": 15, "verified": 9, "invalid": 1, "diagnoses": {"wrong_answer": 32, "missing_support": 6, "matched_evidence": 9, "fenced_object": 1}},
+            "verified": {"retained": 1, "gained": 8, "lost": 0}
+          },
+          "regression": {
+            "n": 24,
+            "changed": 24,
+            "at_cap": 0,
+            "raw": {"exact": 1, "verified": 0, "invalid": 24, "diagnoses": {"fenced_object": 24}},
+            "rendered": {"exact": 1, "verified": 1, "invalid": 0, "diagnoses": {"wrong_answer": 23, "matched_evidence": 1}},
+            "verified": {"retained": 0, "gained": 1, "lost": 0}
+          }
+        },
+        "shape": {
+          "dev": {
+            "n": 16,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 9, "verified": 6, "invalid": 0, "diagnoses": {"matched_evidence": 6, "extra_citation": 1, "missing_support": 2, "wrong_answer": 7}},
+            "rendered": {"exact": 9, "verified": 6, "invalid": 0, "diagnoses": {"matched_evidence": 6, "extra_citation": 1, "missing_support": 2, "wrong_answer": 7}},
+            "verified": {"retained": 6, "gained": 0, "lost": 0}
+          },
+          "validation": {
+            "n": 48,
+            "changed": 2,
+            "at_cap": 0,
+            "raw": {"exact": 20, "verified": 10, "invalid": 2, "diagnoses": {"matched_evidence": 10, "extra_citation": 5, "wrong_answer": 27, "fenced_object": 2, "missing_support": 4}},
+            "rendered": {"exact": 20, "verified": 11, "invalid": 0, "diagnoses": {"matched_evidence": 11, "extra_citation": 5, "wrong_answer": 28, "missing_support": 4}},
+            "verified": {"retained": 10, "gained": 1, "lost": 0}
+          },
+          "test": {
+            "n": 48,
+            "changed": 4,
+            "at_cap": 0,
+            "raw": {
+              "exact": 20,
+              "verified": 14,
+              "invalid": 5,
+              "diagnoses": {"wrong_answer": 23, "matched_evidence": 14, "extra_citation": 5, "fenced_object": 4, "unparsed_below_cap": 1, "missing_support": 1}
+            },
+            "rendered": {
+              "exact": 20,
+              "verified": 14,
+              "invalid": 1,
+              "diagnoses": {"wrong_answer": 27, "matched_evidence": 14, "extra_citation": 5, "unparsed_below_cap": 1, "missing_support": 1}
+            },
+            "verified": {"retained": 14, "gained": 0, "lost": 0}
+          },
+          "regression": {
+            "n": 24,
+            "changed": 20,
+            "at_cap": 1,
+            "raw": {"exact": 1, "verified": 0, "invalid": 24, "diagnoses": {"fenced_object": 23, "unparsed_at_cap": 1}},
+            "rendered": {"exact": 1, "verified": 0, "invalid": 4, "diagnoses": {"wrong_answer": 20, "fenced_object": 3, "unparsed_at_cap": 1}},
+            "verified": {"retained": 0, "gained": 0, "lost": 0}
+          }
+        }
+      },
+      "rejected_by": {
+        "shape": [
+          ["validation", "shape_vs_default", ["exact loss"]],
+          ["validation", "shape_vs_instruction", ["verified loss", "exact loss"]],
+          ["validation_squad", "shape_vs_instruction", ["verified loss", "exact loss"]],
+          ["validation_hotpot", "shape_vs_default", ["exact loss"]],
+          ["validation_hotpot", "shape_vs_instruction", ["exact loss"]],
+          ["test", "shape_vs_default", ["exact loss", "new invalid"]],
+          ["test", "shape_vs_instruction", ["exact loss", "new invalid"]],
+          ["test_hotpot", "shape_vs_default", ["exact loss", "new invalid"]],
+          ["test_hotpot", "shape_vs_instruction", ["exact loss", "new invalid"]],
+          ["regression", "shape_vs_instruction", ["verified loss", "exact loss", "new invalid"]]
+        ],
+        "instruction": [["validation", "instruction_vs_default", ["exact loss", "new invalid"]], ["validation_hotpot", "instruction_vs_default", ["exact loss", "new invalid"]]],
+        "render": [["test", "shape_vs_shape_raw", ["verified gain"]]]
+      }
+    },
+    "packed": {
+      "samples": {
+        "dev": {
+          "n": 16,
+          "families": 8,
+          "arms": {
+            "default": {
+              "raw": {"exact": 3, "verified": 0, "invalid": 13},
+              "rendered": {"exact": 3, "verified": 1, "invalid": 12},
+              "input": 5469,
+              "output": 936,
+              "calls": 16,
+              "peak": 1.4356119744479656,
+              "seconds": 11.629041334002977,
+              "raw_seconds": 11.628588916006265
+            },
+            "instruction": {
+              "raw": {"exact": 8, "verified": 6, "invalid": 4},
+              "rendered": {"exact": 8, "verified": 6, "invalid": 4},
+              "input": 5725,
+              "output": 322,
+              "calls": 16,
+              "peak": 1.4356119744479656,
+              "seconds": 5.776755001017591,
+              "raw_seconds": 5.776448707998497
+            },
+            "shape": {
+              "raw": {"exact": 8, "verified": 8, "invalid": 0},
+              "rendered": {"exact": 8, "verified": 8, "invalid": 0},
+              "input": 5821,
+              "output": 209,
+              "calls": 16,
+              "peak": 1.4436075799167156,
+              "seconds": 4.7281547500315355,
+              "raw_seconds": 4.727835457000765
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 1, "gained": 7, "lost": 0, "positive": 5, "negative": 0, "tied": 3, "p": 0.0625},
+              "exact": {"retained": 3, "gained": 5, "lost": 0, "positive": 4, "negative": 0, "tied": 4, "p": 0.125},
+              "invalid": {"retained": 0, "gained": 0, "lost": 12, "positive": 0, "negative": 7, "tied": 1, "p": 0.015625}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 6, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 6, "p": 0.5},
+              "exact": {"retained": 7, "gained": 1, "lost": 1, "positive": 1, "negative": 1, "tied": 6, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 4, "positive": 0, "negative": 2, "tied": 6, "p": 0.5}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 1, "gained": 5, "lost": 0, "positive": 3, "negative": 0, "tied": 5, "p": 0.25},
+              "exact": {"retained": 3, "gained": 5, "lost": 0, "positive": 4, "negative": 0, "tied": 4, "p": 0.125},
+              "invalid": {"retained": 4, "gained": 0, "lost": 8, "positive": 0, "negative": 5, "tied": 3, "p": 0.0625}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 7, "p": 1.0},
+              "exact": {"retained": 3, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "invalid": {"retained": 12, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 7, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "exact": {"retained": 8, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "invalid": {"retained": 4, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 8, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "exact": {"retained": 8, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 8, "p": 1.0}
+            }
+          }
+        },
+        "dev_squad": {
+          "n": 8,
+          "families": 4,
+          "arms": {
+            "default": {
+              "raw": {"exact": 3, "verified": 0, "invalid": 6},
+              "rendered": {"exact": 3, "verified": 1, "invalid": 5},
+              "input": 2434,
+              "output": 464,
+              "calls": 8,
+              "peak": 1.3238413445651531,
+              "seconds": 5.516744250009651,
+              "raw_seconds": 5.51650758300093
+            },
+            "instruction": {
+              "raw": {"exact": 7, "verified": 6, "invalid": 0},
+              "rendered": {"exact": 7, "verified": 6, "invalid": 0},
+              "input": 2562,
+              "output": 164,
+              "calls": 8,
+              "peak": 1.3430674187839031,
+              "seconds": 2.7739524169883225,
+              "raw_seconds": 2.7738126249751076
+            },
+            "shape": {
+              "raw": {"exact": 7, "verified": 7, "invalid": 0},
+              "rendered": {"exact": 7, "verified": 7, "invalid": 0},
+              "input": 2610,
+              "output": 106,
+              "calls": 8,
+              "peak": 1.3513376824557781,
+              "seconds": 2.237696500000311,
+              "raw_seconds": 2.237540497997543
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 1, "gained": 6, "lost": 0, "positive": 4, "negative": 0, "tied": 0, "p": 0.125},
+              "exact": {"retained": 3, "gained": 4, "lost": 0, "positive": 3, "negative": 0, "tied": 1, "p": 0.25},
+              "invalid": {"retained": 0, "gained": 0, "lost": 5, "positive": 0, "negative": 3, "tied": 1, "p": 0.25}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 6, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 1, "gained": 5, "lost": 0, "positive": 3, "negative": 0, "tied": 1, "p": 0.25},
+              "exact": {"retained": 3, "gained": 4, "lost": 0, "positive": 3, "negative": 0, "tied": 1, "p": 0.25},
+              "invalid": {"retained": 0, "gained": 0, "lost": 5, "positive": 0, "negative": 3, "tied": 1, "p": 0.25}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "exact": {"retained": 3, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 5, "gained": 0, "lost": 1, "positive": 0, "negative": 1, "tied": 3, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            }
+          }
+        },
+        "dev_hotpot": {
+          "n": 8,
+          "families": 4,
+          "arms": {
+            "default": {
+              "raw": {"exact": 0, "verified": 0, "invalid": 7},
+              "rendered": {"exact": 0, "verified": 0, "invalid": 7},
+              "input": 3035,
+              "output": 472,
+              "calls": 8,
+              "peak": 1.4356119744479656,
+              "seconds": 6.112297083993326,
+              "raw_seconds": 6.112081333005335
+            },
+            "instruction": {
+              "raw": {"exact": 1, "verified": 0, "invalid": 4},
+              "rendered": {"exact": 1, "verified": 0, "invalid": 4},
+              "input": 3163,
+              "output": 158,
+              "calls": 8,
+              "peak": 1.4356119744479656,
+              "seconds": 3.0028025840292685,
+              "raw_seconds": 3.00263608302339
+            },
+            "shape": {
+              "raw": {"exact": 1, "verified": 1, "invalid": 0},
+              "rendered": {"exact": 1, "verified": 1, "invalid": 0},
+              "input": 3211,
+              "output": 103,
+              "calls": 8,
+              "peak": 1.4436075799167156,
+              "seconds": 2.4904582500312245,
+              "raw_seconds": 2.490294959003222
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "exact": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 7, "positive": 0, "negative": 4, "tied": 0, "p": 0.125}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "exact": {"retained": 0, "gained": 1, "lost": 1, "positive": 1, "negative": 1, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 4, "positive": 0, "negative": 2, "tied": 2, "p": 0.5}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 3, "p": 1.0},
+              "invalid": {"retained": 4, "gained": 0, "lost": 3, "positive": 0, "negative": 2, "tied": 2, "p": 0.5}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 4, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "exact": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 4, "p": 1.0}
+            }
+          }
+        },
+        "validation": {
+          "n": 48,
+          "families": 24,
+          "arms": {
+            "default": {
+              "raw": {"exact": 7, "verified": 2, "invalid": 34},
+              "rendered": {"exact": 7, "verified": 4, "invalid": 31},
+              "input": 15957,
+              "output": 2750,
+              "calls": 48,
+              "peak": 1.4508860278874636,
+              "seconds": 33.47753491603362,
+              "raw_seconds": 33.47618216606497
+            },
+            "instruction": {
+              "raw": {"exact": 11, "verified": 6, "invalid": 11},
+              "rendered": {"exact": 11, "verified": 6, "invalid": 11},
+              "input": 16725,
+              "output": 1181,
+              "calls": 48,
+              "peak": 1.4752409234642982,
+              "seconds": 18.969659960988793,
+              "raw_seconds": 18.96864887601987
+            },
+            "shape": {
+              "raw": {"exact": 15, "verified": 12, "invalid": 4},
+              "rendered": {"exact": 15, "verified": 12, "invalid": 4},
+              "input": 17013,
+              "output": 604,
+              "calls": 48,
+              "peak": 1.4809477105736732,
+              "seconds": 13.401651166946976,
+              "raw_seconds": 13.400716332995216
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 2, "gained": 10, "lost": 2, "positive": 9, "negative": 1, "tied": 14, "p": 0.021484375},
+              "exact": {"retained": 5, "gained": 10, "lost": 2, "positive": 10, "negative": 2, "tied": 12, "p": 0.03857421875},
+              "invalid": {"retained": 3, "gained": 1, "lost": 28, "positive": 0, "negative": 18, "tied": 6, "p": 7.62939453125e-06}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 3, "gained": 9, "lost": 3, "positive": 8, "negative": 2, "tied": 14, "p": 0.109375},
+              "exact": {"retained": 6, "gained": 9, "lost": 5, "positive": 8, "negative": 4, "tied": 12, "p": 0.3876953125},
+              "invalid": {"retained": 0, "gained": 4, "lost": 11, "positive": 4, "negative": 6, "tied": 14, "p": 0.75390625}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 4, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 22, "p": 0.5},
+              "exact": {"retained": 7, "gained": 4, "lost": 0, "positive": 4, "negative": 0, "tied": 20, "p": 0.125},
+              "invalid": {"retained": 11, "gained": 0, "lost": 20, "positive": 0, "negative": 15, "tied": 9, "p": 6.103515625e-05}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 2, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 22, "p": 0.5},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 31, "gained": 0, "lost": 3, "positive": 0, "negative": 2, "tied": 22, "p": 0.5}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "exact": {"retained": 11, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 11, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "exact": {"retained": 15, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 4, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0}
+            }
+          }
+        },
+        "validation_squad": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 5, "verified": 2, "invalid": 15},
+              "rendered": {"exact": 5, "verified": 4, "invalid": 12},
+              "input": 7187,
+              "output": 1339,
+              "calls": 24,
+              "peak": 1.3327829949557781,
+              "seconds": 16.432786833000137,
+              "raw_seconds": 16.432068748021265
+            },
+            "instruction": {
+              "raw": {"exact": 6, "verified": 6, "invalid": 0},
+              "rendered": {"exact": 6, "verified": 6, "invalid": 0},
+              "input": 7571,
+              "output": 679,
+              "calls": 24,
+              "peak": 1.3520090691745281,
+              "seconds": 10.259436378008104,
+              "raw_seconds": 10.258935042031226
+            },
+            "shape": {
+              "raw": {"exact": 10, "verified": 10, "invalid": 2},
+              "rendered": {"exact": 10, "verified": 10, "invalid": 2},
+              "input": 7715,
+              "output": 301,
+              "calls": 24,
+              "peak": 1.3569834344089031,
+              "seconds": 6.573173875018256,
+              "raw_seconds": 6.5727154170308495
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 2, "gained": 8, "lost": 2, "positive": 7, "negative": 1, "tied": 4, "p": 0.0703125},
+              "exact": {"retained": 3, "gained": 7, "lost": 2, "positive": 7, "negative": 2, "tied": 3, "p": 0.1796875},
+              "invalid": {"retained": 1, "gained": 1, "lost": 11, "positive": 0, "negative": 7, "tied": 5, "p": 0.015625}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 3, "gained": 7, "lost": 3, "positive": 6, "negative": 2, "tied": 4, "p": 0.2890625},
+              "exact": {"retained": 3, "gained": 7, "lost": 3, "positive": 6, "negative": 2, "tied": 4, "p": 0.2890625},
+              "invalid": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 4, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 5, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 11, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 12, "positive": 0, "negative": 9, "tied": 3, "p": 0.00390625}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 2, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 5, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 12, "gained": 0, "lost": 3, "positive": 0, "negative": 2, "tied": 10, "p": 0.5}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 10, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 10, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            }
+          }
+        },
+        "validation_hotpot": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 2, "verified": 0, "invalid": 19},
+              "rendered": {"exact": 2, "verified": 0, "invalid": 19},
+              "input": 8770,
+              "output": 1411,
+              "calls": 24,
+              "peak": 1.4508860278874636,
+              "seconds": 17.044748083033483,
+              "raw_seconds": 17.044113418043707
+            },
+            "instruction": {
+              "raw": {"exact": 5, "verified": 0, "invalid": 11},
+              "rendered": {"exact": 5, "verified": 0, "invalid": 11},
+              "input": 9154,
+              "output": 502,
+              "calls": 24,
+              "peak": 1.4752409234642982,
+              "seconds": 8.710223582980689,
+              "raw_seconds": 8.709713833988644
+            },
+            "shape": {
+              "raw": {"exact": 5, "verified": 2, "invalid": 2},
+              "rendered": {"exact": 5, "verified": 2, "invalid": 2},
+              "input": 9298,
+              "output": 303,
+              "calls": 24,
+              "peak": 1.4809477105736732,
+              "seconds": 6.828477291928721,
+              "raw_seconds": 6.828000915964367
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 2, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 9, "p": 0.25},
+              "invalid": {"retained": 2, "gained": 0, "lost": 17, "positive": 0, "negative": 11, "tied": 1, "p": 0.0009765625}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 3, "gained": 2, "lost": 2, "positive": 2, "negative": 2, "tied": 8, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 2, "lost": 11, "positive": 2, "negative": 6, "tied": 4, "p": 0.2890625}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 2, "gained": 3, "lost": 0, "positive": 3, "negative": 0, "tied": 9, "p": 0.25},
+              "invalid": {"retained": 11, "gained": 0, "lost": 8, "positive": 0, "negative": 6, "tied": 6, "p": 0.03125}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 19, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 5, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 11, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 5, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            }
+          }
+        },
+        "test": {
+          "n": 48,
+          "families": 24,
+          "arms": {
+            "default": {
+              "raw": {"exact": 9, "verified": 1, "invalid": 42},
+              "rendered": {"exact": 9, "verified": 3, "invalid": 40},
+              "input": 16098,
+              "output": 3069,
+              "calls": 48,
+              "peak": 1.4401743523776531,
+              "seconds": 36.164334995046374,
+              "raw_seconds": 36.16290041405591
+            },
+            "instruction": {
+              "raw": {"exact": 18, "verified": 13, "invalid": 12},
+              "rendered": {"exact": 18, "verified": 13, "invalid": 12},
+              "input": 16866,
+              "output": 1111,
+              "calls": 48,
+              "peak": 1.4489328861236572,
+              "seconds": 17.995751334063243,
+              "raw_seconds": 17.994781166984467
+            },
+            "shape": {
+              "raw": {"exact": 19, "verified": 12, "invalid": 3},
+              "rendered": {"exact": 19, "verified": 12, "invalid": 3},
+              "input": 17154,
+              "output": 594,
+              "calls": 48,
+              "peak": 1.4404489994049072,
+              "seconds": 13.183867836007266,
+              "raw_seconds": 13.182926833964302
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 2, "gained": 10, "lost": 1, "positive": 8, "negative": 1, "tied": 15, "p": 0.0390625},
+              "exact": {"retained": 4, "gained": 15, "lost": 5, "positive": 11, "negative": 3, "tied": 10, "p": 0.057373046875},
+              "invalid": {"retained": 3, "gained": 0, "lost": 37, "positive": 0, "negative": 21, "tied": 3, "p": 9.5367431640625e-07}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 6, "gained": 6, "lost": 7, "positive": 5, "negative": 5, "tied": 14, "p": 1.0},
+              "exact": {"retained": 8, "gained": 11, "lost": 10, "positive": 9, "negative": 7, "tied": 8, "p": 0.803619384765625},
+              "invalid": {"retained": 0, "gained": 3, "lost": 12, "positive": 2, "negative": 6, "tied": 16, "p": 0.2890625}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 3, "gained": 10, "lost": 0, "positive": 8, "negative": 0, "tied": 16, "p": 0.0078125},
+              "exact": {"retained": 9, "gained": 9, "lost": 0, "positive": 8, "negative": 0, "tied": 16, "p": 0.0078125},
+              "invalid": {"retained": 12, "gained": 0, "lost": 28, "positive": 0, "negative": 16, "tied": 8, "p": 3.0517578125e-05}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 1, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 22, "p": 0.5},
+              "exact": {"retained": 9, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 40, "gained": 0, "lost": 2, "positive": 0, "negative": 2, "tied": 22, "p": 0.5}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 13, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "exact": {"retained": 18, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "exact": {"retained": 19, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0},
+              "invalid": {"retained": 3, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 24, "p": 1.0}
+            }
+          }
+        },
+        "test_squad": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 7, "verified": 1, "invalid": 19},
+              "rendered": {"exact": 7, "verified": 3, "invalid": 17},
+              "input": 7465,
+              "output": 1465,
+              "calls": 24,
+              "peak": 1.3659250847995281,
+              "seconds": 17.24968237199937,
+              "raw_seconds": 17.24893412203528
+            },
+            "instruction": {
+              "raw": {"exact": 12, "verified": 12, "invalid": 0},
+              "rendered": {"exact": 12, "verified": 12, "invalid": 0},
+              "input": 7849,
+              "output": 631,
+              "calls": 24,
+              "peak": 1.3851511590182781,
+              "seconds": 9.524017959018238,
+              "raw_seconds": 9.523565875002532
+            },
+            "shape": {
+              "raw": {"exact": 12, "verified": 11, "invalid": 1},
+              "rendered": {"exact": 12, "verified": 11, "invalid": 1},
+              "input": 7993,
+              "output": 307,
+              "calls": 24,
+              "peak": 1.3903544060885906,
+              "seconds": 6.536614294018364,
+              "raw_seconds": 6.536130751963356
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 2, "gained": 9, "lost": 1, "positive": 7, "negative": 1, "tied": 4, "p": 0.0703125},
+              "exact": {"retained": 4, "gained": 8, "lost": 3, "positive": 5, "negative": 1, "tied": 6, "p": 0.21875},
+              "invalid": {"retained": 1, "gained": 0, "lost": 16, "positive": 0, "negative": 10, "tied": 2, "p": 0.001953125}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 6, "gained": 5, "lost": 6, "positive": 4, "negative": 4, "tied": 4, "p": 1.0},
+              "exact": {"retained": 7, "gained": 5, "lost": 5, "positive": 4, "negative": 3, "tied": 5, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 11, "p": 1.0}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 3, "gained": 9, "lost": 0, "positive": 7, "negative": 0, "tied": 5, "p": 0.015625},
+              "exact": {"retained": 7, "gained": 5, "lost": 0, "positive": 4, "negative": 0, "tied": 8, "p": 0.125},
+              "invalid": {"retained": 0, "gained": 0, "lost": 17, "positive": 0, "negative": 10, "tied": 2, "p": 0.001953125}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 1, "gained": 2, "lost": 0, "positive": 2, "negative": 0, "tied": 10, "p": 0.5},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 17, "gained": 0, "lost": 2, "positive": 0, "negative": 2, "tied": 10, "p": 0.5}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 11, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            }
+          }
+        },
+        "test_hotpot": {
+          "n": 24,
+          "families": 12,
+          "arms": {
+            "default": {
+              "raw": {"exact": 2, "verified": 0, "invalid": 23},
+              "rendered": {"exact": 2, "verified": 0, "invalid": 23},
+              "input": 8633,
+              "output": 1604,
+              "calls": 24,
+              "peak": 1.4401743523776531,
+              "seconds": 18.914652623047004,
+              "raw_seconds": 18.913966292020632
+            },
+            "instruction": {
+              "raw": {"exact": 6, "verified": 1, "invalid": 12},
+              "rendered": {"exact": 6, "verified": 1, "invalid": 12},
+              "input": 9017,
+              "output": 480,
+              "calls": 24,
+              "peak": 1.4489328861236572,
+              "seconds": 8.471733375045005,
+              "raw_seconds": 8.471215291981935
+            },
+            "shape": {
+              "raw": {"exact": 7, "verified": 1, "invalid": 2},
+              "rendered": {"exact": 7, "verified": 1, "invalid": 2},
+              "input": 9161,
+              "output": 287,
+              "calls": 24,
+              "peak": 1.4404489994049072,
+              "seconds": 6.647253541988903,
+              "raw_seconds": 6.646796082000947
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 11, "p": 1.0},
+              "exact": {"retained": 0, "gained": 7, "lost": 2, "positive": 6, "negative": 2, "tied": 4, "p": 0.2890625},
+              "invalid": {"retained": 2, "gained": 0, "lost": 21, "positive": 0, "negative": 11, "tied": 1, "p": 0.0009765625}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 1, "lost": 1, "positive": 1, "negative": 1, "tied": 10, "p": 1.0},
+              "exact": {"retained": 1, "gained": 6, "lost": 5, "positive": 5, "negative": 4, "tied": 3, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 2, "lost": 12, "positive": 1, "negative": 6, "tied": 5, "p": 0.125}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 1, "lost": 0, "positive": 1, "negative": 0, "tied": 11, "p": 1.0},
+              "exact": {"retained": 2, "gained": 4, "lost": 0, "positive": 4, "negative": 0, "tied": 8, "p": 0.125},
+              "invalid": {"retained": 12, "gained": 0, "lost": 11, "positive": 0, "negative": 6, "tied": 6, "p": 0.03125}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 23, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 6, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 12, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 1, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "exact": {"retained": 7, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0},
+              "invalid": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 12, "p": 1.0}
+            }
+          }
+        },
+        "regression": {
+          "n": 24,
+          "families": 2,
+          "arms": {
+            "default": {
+              "raw": {"exact": 2, "verified": 0, "invalid": 24},
+              "rendered": {"exact": 2, "verified": 0, "invalid": 24},
+              "input": 2531,
+              "output": 1671,
+              "calls": 24,
+              "peak": 1.0635707415640354,
+              "seconds": 18.383741830984945,
+              "raw_seconds": 18.38312078898889
+            },
+            "instruction": {
+              "raw": {"exact": 2, "verified": 2, "invalid": 0},
+              "rendered": {"exact": 2, "verified": 2, "invalid": 0},
+              "input": 2915,
+              "output": 463,
+              "calls": 24,
+              "peak": 1.0758850686252117,
+              "seconds": 6.852032748021884,
+              "raw_seconds": 6.851532125045196
+            },
+            "shape": {
+              "raw": {"exact": 0, "verified": 0, "invalid": 21},
+              "rendered": {"exact": 0, "verified": 0, "invalid": 21},
+              "input": 3059,
+              "output": 316,
+              "calls": 24,
+              "peak": 1.0848267190158367,
+              "seconds": 5.582060749962693,
+              "raw_seconds": 5.581491289965925
+            }
+          },
+          "pairs": {
+            "shape_vs_default": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 2, "positive": 0, "negative": 2, "tied": 0, "p": 0.5},
+              "invalid": {"retained": 21, "gained": 0, "lost": 3, "positive": 0, "negative": 2, "tied": 0, "p": 0.5}
+            },
+            "shape_vs_instruction": {
+              "verified": {"retained": 0, "gained": 0, "lost": 2, "positive": 0, "negative": 1, "tied": 1, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 2, "positive": 0, "negative": 1, "tied": 1, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 21, "lost": 0, "positive": 2, "negative": 0, "tied": 0, "p": 0.5}
+            },
+            "instruction_vs_default": {
+              "verified": {"retained": 0, "gained": 2, "lost": 0, "positive": 1, "negative": 0, "tied": 1, "p": 1.0},
+              "exact": {"retained": 1, "gained": 1, "lost": 1, "positive": 1, "negative": 1, "tied": 0, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 24, "positive": 0, "negative": 2, "tied": 0, "p": 0.5}
+            },
+            "default_vs_default_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "exact": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 24, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0}
+            },
+            "instruction_vs_instruction_raw": {
+              "verified": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "exact": {"retained": 2, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0}
+            },
+            "shape_vs_shape_raw": {
+              "verified": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "exact": {"retained": 0, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0},
+              "invalid": {"retained": 21, "gained": 0, "lost": 0, "positive": 0, "negative": 0, "tied": 2, "p": 1.0}
+            }
+          }
+        }
+      },
+      "replay": {
+        "default": {
+          "dev": {
+            "n": 16,
+            "changed": 1,
+            "at_cap": 9,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 13,
+              "diagnoses": {"invalid_citation": 1, "unparsed_at_cap": 9, "missing_support": 1, "wrong_answer": 2, "fenced_object": 1, "missing_answer": 2}
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 1,
+              "invalid": 12,
+              "diagnoses": {"invalid_citation": 1, "unparsed_at_cap": 9, "missing_support": 1, "wrong_answer": 2, "matched_evidence": 1, "missing_answer": 2}
+            },
+            "verified": {"retained": 0, "gained": 1, "lost": 0}
+          },
+          "validation": {
+            "n": 48,
+            "changed": 3,
+            "at_cap": 19,
+            "raw": {
+              "exact": 7,
+              "verified": 2,
+              "invalid": 34,
+              "diagnoses": {
+                "wrong_answer": 10,
+                "unparsed_at_cap": 19,
+                "invalid_citation": 4,
+                "fenced_object": 4,
+                "matched_evidence": 2,
+                "unparsed_below_cap": 2,
+                "missing_answer": 4,
+                "unknown_citation": 1,
+                "missing_support": 2
+              }
+            },
+            "rendered": {
+              "exact": 7,
+              "verified": 4,
+              "invalid": 31,
+              "diagnoses": {
+                "wrong_answer": 11,
+                "unparsed_at_cap": 19,
+                "invalid_citation": 4,
+                "matched_evidence": 4,
+                "fenced_object": 1,
+                "unparsed_below_cap": 2,
+                "missing_answer": 4,
+                "unknown_citation": 1,
+                "missing_support": 2
+              }
+            },
+            "verified": {"retained": 2, "gained": 2, "lost": 0}
+          },
+          "test": {
+            "n": 48,
+            "changed": 2,
+            "at_cap": 27,
+            "raw": {
+              "exact": 9,
+              "verified": 1,
+              "invalid": 42,
+              "diagnoses": {"unparsed_at_cap": 27, "fenced_object": 4, "wrong_answer": 5, "invalid_citation": 7, "matched_evidence": 1, "missing_answer": 4}
+            },
+            "rendered": {
+              "exact": 9,
+              "verified": 3,
+              "invalid": 40,
+              "diagnoses": {"unparsed_at_cap": 27, "fenced_object": 2, "wrong_answer": 5, "invalid_citation": 7, "matched_evidence": 3, "missing_answer": 4}
+            },
+            "verified": {"retained": 1, "gained": 2, "lost": 0}
+          },
+          "regression": {
+            "n": 24,
+            "changed": 0,
+            "at_cap": 7,
+            "raw": {"exact": 2, "verified": 0, "invalid": 24, "diagnoses": {"invalid_citation": 17, "unparsed_at_cap": 7}},
+            "rendered": {"exact": 2, "verified": 0, "invalid": 24, "diagnoses": {"invalid_citation": 17, "unparsed_at_cap": 7}},
+            "verified": {"retained": 0, "gained": 0, "lost": 0}
+          }
+        },
+        "instruction": {
+          "dev": {
+            "n": 16,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 8, "verified": 6, "invalid": 4, "diagnoses": {"matched_evidence": 6, "missing_support": 2, "wrong_answer": 4, "missing_answer": 4}},
+            "rendered": {"exact": 8, "verified": 6, "invalid": 4, "diagnoses": {"matched_evidence": 6, "missing_support": 2, "wrong_answer": 4, "missing_answer": 4}},
+            "verified": {"retained": 6, "gained": 0, "lost": 0}
+          },
+          "validation": {
+            "n": 48,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 11, "verified": 6, "invalid": 11, "diagnoses": {"wrong_answer": 26, "matched_evidence": 6, "missing_answer": 11, "missing_support": 5}},
+            "rendered": {"exact": 11, "verified": 6, "invalid": 11, "diagnoses": {"wrong_answer": 26, "matched_evidence": 6, "missing_answer": 11, "missing_support": 5}},
+            "verified": {"retained": 6, "gained": 0, "lost": 0}
+          },
+          "test": {
+            "n": 48,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 18, "verified": 13, "invalid": 12, "diagnoses": {"wrong_answer": 18, "matched_evidence": 13, "missing_answer": 12, "missing_support": 5}},
+            "rendered": {"exact": 18, "verified": 13, "invalid": 12, "diagnoses": {"wrong_answer": 18, "matched_evidence": 13, "missing_answer": 12, "missing_support": 5}},
+            "verified": {"retained": 13, "gained": 0, "lost": 0}
+          },
+          "regression": {
+            "n": 24,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 2, "verified": 2, "invalid": 0, "diagnoses": {"wrong_answer": 22, "matched_evidence": 2}},
+            "rendered": {"exact": 2, "verified": 2, "invalid": 0, "diagnoses": {"wrong_answer": 22, "matched_evidence": 2}},
+            "verified": {"retained": 2, "gained": 0, "lost": 0}
+          }
+        },
+        "shape": {
+          "dev": {
+            "n": 16,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 8, "verified": 8, "invalid": 0, "diagnoses": {"matched_evidence": 8, "wrong_answer": 8}},
+            "rendered": {"exact": 8, "verified": 8, "invalid": 0, "diagnoses": {"matched_evidence": 8, "wrong_answer": 8}},
+            "verified": {"retained": 8, "gained": 0, "lost": 0}
+          },
+          "validation": {
+            "n": 48,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 15, "verified": 12, "invalid": 4, "diagnoses": {"matched_evidence": 12, "wrong_answer": 30, "unknown_citation": 4, "missing_support": 2}},
+            "rendered": {"exact": 15, "verified": 12, "invalid": 4, "diagnoses": {"matched_evidence": 12, "wrong_answer": 30, "unknown_citation": 4, "missing_support": 2}},
+            "verified": {"retained": 12, "gained": 0, "lost": 0}
+          },
+          "test": {
+            "n": 48,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 19, "verified": 12, "invalid": 3, "diagnoses": {"wrong_answer": 28, "matched_evidence": 12, "unknown_citation": 3, "missing_support": 5}},
+            "rendered": {"exact": 19, "verified": 12, "invalid": 3, "diagnoses": {"wrong_answer": 28, "matched_evidence": 12, "unknown_citation": 3, "missing_support": 5}},
+            "verified": {"retained": 12, "gained": 0, "lost": 0}
+          },
+          "regression": {
+            "n": 24,
+            "changed": 0,
+            "at_cap": 0,
+            "raw": {"exact": 0, "verified": 0, "invalid": 21, "diagnoses": {"unknown_citation": 20, "unparsed_below_cap": 1, "wrong_answer": 3}},
+            "rendered": {"exact": 0, "verified": 0, "invalid": 21, "diagnoses": {"unknown_citation": 20, "unparsed_below_cap": 1, "wrong_answer": 3}},
+            "verified": {"retained": 0, "gained": 0, "lost": 0}
+          }
+        }
+      },
+      "rejected_by": {
+        "shape": [
+          ["validation", "shape_vs_default", ["verified loss", "exact loss", "new invalid"]],
+          ["validation", "shape_vs_instruction", ["verified loss", "exact loss", "new invalid"]],
+          ["validation_squad", "shape_vs_default", ["verified loss", "exact loss", "new invalid"]],
+          ["validation_squad", "shape_vs_instruction", ["verified loss", "exact loss", "new invalid"]],
+          ["validation_hotpot", "shape_vs_instruction", ["exact loss", "new invalid"]],
+          ["test", "shape_vs_default", ["verified loss", "exact loss"]],
+          ["test", "shape_vs_instruction", ["verified gain", "verified loss", "exact loss", "new invalid"]],
+          ["test_squad", "shape_vs_default", ["verified loss", "exact loss"]],
+          ["test_squad", "shape_vs_instruction", ["verified loss", "exact loss", "new invalid"]],
+          ["test_hotpot", "shape_vs_default", ["exact loss"]],
+          ["test_hotpot", "shape_vs_instruction", ["verified loss", "exact loss", "new invalid"]],
+          ["regression", "shape_vs_default", ["exact loss"]],
+          ["regression", "shape_vs_instruction", ["verified loss", "exact loss", "new invalid"]]
+        ],
+        "instruction": [["regression", "instruction_vs_default", ["exact loss"]]],
+        "render": [
+          ["validation", "instruction_vs_instruction_raw", ["verified gain"]],
+          ["validation", "shape_vs_shape_raw", ["verified gain"]],
+          ["test", "instruction_vs_instruction_raw", ["verified gain"]],
+          ["test", "shape_vs_shape_raw", ["verified gain"]]
+        ]
+      }
+    }
+  }
+}
