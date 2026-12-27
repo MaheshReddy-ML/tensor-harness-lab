@@ -151,6 +151,10 @@ flowchart LR
 
 [Explore the ReAct loop, rollback and independent test](docs/architecture.md#repair-studies)
 
+## Optional frozen-weight experiments
+
+From a source checkout, use `thlab rsi --help` to compare development-guided context changes with random search. [Run the bounded experiment](docs/rsi.md) or [inspect all 18 rejected proposals](research/rsi-results.md). It uses a separate local history. Ordinary inference and the published studies are unchanged.
+
 ## Measured results
 
 In the [two-model evidence study](research/independent-results.md), adding a short example increased verified test answers from 1 to 14 of 48 on Qwen2.5 and from 3 to 12 on Qwen3 after citation rendering. On Qwen3 it lost five previously exact test answers and verified one fewer answer than the explicit JSON instruction. Both alternative prompts failed the preservation checks. **The default stays unchanged.**

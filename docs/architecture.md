@@ -109,3 +109,9 @@ The teacher never participates in comparison arms or fresh inference. Only the d
 ## Limitations
 
 The released mechanism supports two numerical edit operators, short development contrasts, greedy text generation and local cached MLX snapshots. Advanced activation interchange, autonomous multi-round teacher search, hardware containment for arbitrary code, standalone model-weights export, general coding-agent tools, and PyTorch integration are outside this release. Case grouping and resource telemetry are available. Population-level statistical conclusions depend on independent data and adequate sample sizes. The research paper is a separate record of the experiments completed before the framework.
+
+## Optional recursive experiments
+
+[Bounded recursive improvement](rsi.md) uses the same text adapter, harness and
+evidence grader. It has a separate research history and leaves optimization,
+ReAct, repair and the active model checkpoint untouched.

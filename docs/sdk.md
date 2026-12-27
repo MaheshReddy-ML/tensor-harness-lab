@@ -63,3 +63,31 @@ assert label.check(raw, context) == "matched_evidence"
 ```
 
 This uses the text adapter above. The context dictionary contains private retained text from the final call, including any truncation, eviction, retrieval or compaction. Use it directly for grading and avoid logging it. Pass the original documents to `validate` before inference. Passing them to `check` in place of the retained context could credit evidence the student never received. The regular `answer` API continues to return only the visible IDs. See [evidence labels](diagnostics.md#check-labeled-evidence-offline) for the exact grading rules.
+
+## Observe context and reasoning policies together
+
+The [bounded experiment](rsi.md) and [paired ReAct packs](paired.md) expose
+a common aggregate comparison for analysis. These readers check the saved
+evidence and perform no generation, file writes or policy selection.
+
+```python
+from pathlib import Path
+from tensor_harness_lab.observations import context_comparisons, react_comparisons
+
+context = context_comparisons(Path("completed-context-run"))
+reasoning = react_comparisons(Path("completed-pack-run"))
+for row in context + reasoning:
+    print(row["module"], row["split"], row["candidate"]["policy"],
+          row["verified"], row["candidate"]["tokens_per_verified"])
+```
+
+Both views report paired exact and verified changes, failure diagnoses, token
+costs, time scope, peak memory and available module-specific measurements.
+Missing metrics and undefined costs per success are null. Pack rows expose
+completed episodes, attempted and invalid actions and retries. They preserve
+the fixture flag. Context rows report mean window utilization and use the
+trial's parent as baseline during search and the initial lexical policy for
+test. A diagnostic test trial has no promotion authority. Keep repeated
+development and regression cases paired. Do not pool episode time with
+inference time or equate the two verification rules. Only the operator sees
+these tables. The proposer receives development observations separately.
