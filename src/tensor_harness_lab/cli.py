@@ -300,6 +300,9 @@ def main():
         name: subs.add_parser(name, help=text, description=text)
         for name, text in descriptions.items()
     }
+    rsi_parser = subs.add_parser(
+        "rsi", help="compare bounded frozen-weight context searches"
+    )
     evidence_parser = subs.add_parser(
         "evidence", help="check labeled document studies offline"
     )
@@ -316,6 +319,10 @@ def main():
     selected_command = next(
         (arg for arg in sys.argv[1:] if not arg.startswith("-")), None
     )
+    if selected_command == "rsi":
+        from .rsi import cli as rsi_cli
+
+        rsi_cli.configure(rsi_parser)
     if selected_command == "evidence":
         from . import evidence_cli
 
@@ -435,6 +442,9 @@ def main():
         print(json.dumps(result) if args.json else render(result))
         if not result["ok"]:
             raise SystemExit(2)
+        return
+    if args.command == "rsi":
+        rsi_cli.execute(parser, args, sys.argv[sys.argv.index("rsi") + 1 :])
         return
     if args.command == "evidence":
         evidence_cli.execute(parser, args)

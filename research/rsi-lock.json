@@ -1,0 +1,98 @@
+{
+  "model": {
+    "name": "Qwen/Qwen3-1.7B-MLX-4bit",
+    "revision": "21457c6f51ed54a7c16e988c0844db973815c137",
+    "fingerprint": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81"
+  },
+  "seeds": {
+    "17": {
+      "data": {
+        "cases": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 8
+        },
+        "families": {
+          "dev": 4,
+          "validation": 12,
+          "test": 6,
+          "regression": 4
+        },
+        "sources": 1,
+        "sha256": "ff3c402ea84cdce37c1d0d8f265e64de9376b7383aad3e70ed14866e7ac937c1"
+      },
+      "plan_digest": "8b759c1fedf534fdb3f4ff295b043d4576c02f6e7f2cfd04a6b0f2e72de3081d"
+    },
+    "43": {
+      "data": {
+        "cases": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 8
+        },
+        "families": {
+          "dev": 4,
+          "validation": 12,
+          "test": 6,
+          "regression": 4
+        },
+        "sources": 1,
+        "sha256": "30cf44aeee95f3d61ffd3e0a14dd85d299f652f6d7e487c2d01f966e2f14fa31"
+      },
+      "plan_digest": "cede8a7fe434e93b5530291ebd0e5ef054fc5d163cd24da23e761a31af1a88db"
+    },
+    "89": {
+      "data": {
+        "cases": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 8
+        },
+        "families": {
+          "dev": 4,
+          "validation": 12,
+          "test": 6,
+          "regression": 4
+        },
+        "sources": 1,
+        "sha256": "fed0c362dc875593422b2fd271437fb3853cf22b3ff96e077f218ef49815c9fc"
+      },
+      "plan_digest": "2b52f707efe9abc747991433c50081330a189bc3350390d73bf0026a560d18c5"
+    }
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "tensor-harness-lab": "1.7.0",
+      "mlx": "0.32.5",
+      "mlx-lm": "0.31.3",
+      "numpy": "2.5.5",
+      "transformers": "5.26.0",
+      "tokenizers": "0.23.3"
+    },
+    "code": {
+      "rsi/__init__.py": "101e04e3ce8981f53efcb1c7cbb4e6624fd86280ff53fc535e1417b86285105d",
+      "rsi/cli.py": "3e2b4ce129999d0acf1d4f61631b3a2ca01de8c73439a307fe911e3b0b1d7e23",
+      "rsi/evaluation.py": "ba34f4ddf56d326db657d5da25ff748556254b3e31489a1fa79c7b50e6c90ca4",
+      "rsi/experiment.py": "e453ac8263da796a9b7ea20ed64d89de5bdfa894469faa621d103c7d5a98614c",
+      "rsi/journal.py": "a3b575cbf69aacab12794f5e28bbb6a8c7a597b870cee0168cb5c36828e8968f",
+      "rsi/policy.py": "36c0d12bb18c96e7f70ab71d969469b4b766c5292a50943f60462bac6955afce",
+      "rsi/study.py": "cda5efe4964a266e972a72819080cd85a79b34a4b7a6c7fe0f04c67d4d704906",
+      "backend.py": "1f632ed91348f3d18b30c5ba9eb41ad80537cc42330d827a734a0fb6dbb85087",
+      "harness.py": "01d278c45e67eb3767b36c04d27bed7e81f56a3c59f96d921af6d2190ebd708f",
+      "citation_format.py": "a26b95136b940207732d59ba4d238e3cce211337849a22f8ea56912d4cd1fae8",
+      "evidence.py": "a2045eed2426a8430e1cc22669ffe626789947febf3f40dbdcb79e7b119f7e11",
+      "storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c"
+    }
+  },
+  "sha256": {
+    "research/rsi-protocol.md": "32f052ccb3b93a9190a82d5049fd5c732e9406a8881e3b44a4a1b31763341e85",
+    "research/rsi_pilot.py": "70d1823d938df91acb715e32251d5aa6c43a1f3695302952236ab311f4b03b06",
+    "src/tensor_harness_lab/cli.py": "aa1e04f362382a7bbc9dc0e533ea9dc3e4bf0534eff4e2f72cf722c66a535aa4",
+    "uv.lock": "fb32bd773d1d9f1634a3496c0deaabf45d73f088ecac597ee8f3576394061505"
+  }
+}
