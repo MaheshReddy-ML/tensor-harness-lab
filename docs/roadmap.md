@@ -45,3 +45,20 @@ The 1.4.0 terminal added interactive commands, history and compact help. The nex
 3. **Broaden CPU coverage.** Require another pinned checkpoint, output and latency checks, memory bounds, cancellation and rollback on each supported architecture before expanding the [experimental adapter](compatibility.md#experimental-cpu-adapter). Keep checkpoint stores separate.
 
 For each model-facing change require a verified gain over each strong control on validation and independent test, no lost exact or verified answer, no new invalid attempts, no extra retries and predefined token and latency bounds. Report losses by model and task family, even if the combined score rises. Keep the prior behavior when any check fails. For engineering changes record a measurable usability, integrity or efficiency improvement and recheck existing behavior.
+
+## Parallel track · bounded recursive improvement
+
+The three experiments above continue independently. The [architecture and repository
+assessment](rsi.md) describe how an opt-in outer loop can use their measurements.
+No model-facing default changes on the strength of a pilot.
+
+| Phase | Research question and integration | Evidence needed to proceed |
+|---|---|---|
+| A · Frozen harness | Can development failures guide better retention and compaction choices than equally budgeted random search? Use the existing text harness, local evidence studies, unchanged weights and a separate run directory. | [Pilot protocol](../research/rsi-protocol.md). Track each generation, unchanged FIFO and lexical controls, validation, unrelated losses and one sealed test. Require fresh, independently reviewed tasks before a capability claim. |
+| B · Cross-module | Do selection and adaptive reasoning interact? Use the planned source-selection study and separate fresh tool packs. Compare context alone, adaptive B alone, both and neither with equal student budgets. | Require gains over both components and strong controls, with no additional invalid actions, retries or lost successes. Test transfer on the independently qualified CPU backend. |
+| C · Weight studies | Only after explicit human authorization, allow a bounded existing WSP proposal against the frozen Phase B policy. Compare unchanged, policy-only, edit-only, joint and two norm-matched random edits. | Require native restoration, a pinned dense base, unrelated retention and gains over all corresponding controls on independent tasks. Preserve prior overlays and test rollback before any activation. Packed weights stay read-only. |
+| D · Meta-improvement | Does using earlier outcomes reduce the cost of finding a validated improvement on new studies? Freeze a selector, compare against the original selector, shuffled history and random search with matched budgets. | Hold out entire studies, count failed searches and report uncertainty across independent runs. Keep evaluation code, thresholds, budgets, permissions and approval outside the search space. This remains future work. |
+
+A failed phase leaves the current student and ordinary research workflow available.
+Each new phase needs a separate lock, fresh evaluation and an explicit decision to
+enable its additional intervention types.
