@@ -75,6 +75,24 @@ def smoke(artifact: Path) -> None:
             or playback["splits"]["regression"]["rendered"]["verified"] != 0
         ):
             raise RuntimeError("Installed evidence replay disagrees with the fixture")
+        # Exercise the optional planner without installing MLX or using a model.
+        study = json.loads((evidence / "cases.json").read_bytes())
+        study["splits"]["validation"].append(
+            {
+                "id": "fruit",
+                "source": "example",
+                "family": "fruit",
+                "question": "Which fruit was picked?",
+                "documents": {"b": "A pear was picked."},
+                "answer": "pear",
+                "support": {"b": "A pear was picked."},
+            }
+        )
+        search = root / "search.json"
+        search.write_text(json.dumps(study))
+        planned = cli("rsi", "plan", search, "--generations", "1")
+        if planned["blocks"]["validation-1"] != 2 or planned["module"] != "context-v1":
+            raise RuntimeError("Installed frozen-context planner failed")
         pack = root / "editable cases.json"
         output = root / "local pack"
         cli("pack", "init", pack)

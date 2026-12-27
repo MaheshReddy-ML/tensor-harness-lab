@@ -1,0 +1,92 @@
+{
+  "17": {
+    "dev": {
+      "fifo-32": 0,
+      "lexical-16": 0,
+      "fifo-16": 0,
+      "lexical-32": 0,
+      "lexical-48": 0
+    },
+    "validation-1": {
+      "fifo-32": 0,
+      "lexical-16": 0
+    },
+    "regression": {
+      "fifo-32": 0,
+      "lexical-16": 0,
+      "fifo-16": 0,
+      "lexical-32": 0,
+      "lexical-48": 0
+    },
+    "validation-2": {
+      "fifo-16": 2
+    },
+    "validation-3": {
+      "lexical-32": 0,
+      "lexical-48": 0
+    },
+    "test": {
+      "lexical-32": 0,
+      "lexical-48": 0
+    }
+  },
+  "43": {
+    "dev": {
+      "lexical-16": 1,
+      "lexical-32": 1,
+      "fifo-32": 1,
+      "lexical-48": 1
+    },
+    "validation-1": {
+      "lexical-16": 1,
+      "lexical-32": 1
+    },
+    "regression": {
+      "lexical-16": 0,
+      "lexical-32": 0,
+      "fifo-32": 0,
+      "lexical-48": 0
+    },
+    "validation-2": {
+      "fifo-32": 0,
+      "lexical-48": 1
+    },
+    "validation-3": {
+      "lexical-16": 0,
+      "lexical-32": 0
+    },
+    "test": {
+      "lexical-16": 0,
+      "lexical-32": 0
+    }
+  },
+  "89": {
+    "dev": {
+      "lexical-16": 0,
+      "lexical-32": 0,
+      "fifo-32": 0,
+      "lexical-48": 0
+    },
+    "validation-1": {
+      "lexical-16": 0,
+      "lexical-32": 0
+    },
+    "regression": {
+      "lexical-16": 0,
+      "lexical-32": 0,
+      "fifo-32": 0,
+      "lexical-48": 0
+    },
+    "validation-2": {
+      "fifo-32": 0
+    },
+    "validation-3": {
+      "lexical-16": 0,
+      "lexical-48": 0
+    },
+    "test": {
+      "lexical-16": 0,
+      "lexical-48": 0
+    }
+  }
+}
