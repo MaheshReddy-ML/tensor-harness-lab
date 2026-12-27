@@ -228,6 +228,9 @@ and after rollback it returns the initial lexical control. The ordinary
 
 ### Code map
 
+- [Read-only context and ReAct observations](sdk.md#observe-context-and-reasoning-policies-together)
+  use one comparison schema. This reporting adapter was added after the pilot
+  and has no path to proposal generation or approval.
 - `rsi.policy.Module` defines the trusted integration surface. `Context` maps
   opaque IDs to frozen `Harness` values. `Search` accepts immutable
   `Development` summaries and advances on a host-owned validation decision.

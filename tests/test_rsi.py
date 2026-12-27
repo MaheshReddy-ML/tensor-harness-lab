@@ -479,3 +479,35 @@ def test_timeout_leaves_no_eligible_result(tmp_path, student, monkeypatch):
     interrupted = study.report(tmp_path / "run")
     assert interrupted["failed"]["used"]["calls"] == 1
     assert not interrupted["eligible"] and interrupted["test"] is None
+
+
+def test_read_only_context_and_reasoning_observations(tmp_path, student):
+    from tensor_harness_lab import pack
+    from tensor_harness_lab.observations import context_comparisons, react_comparisons
+
+    path, out = dataset(tmp_path), tmp_path / "study"
+    result = study.run(path, out, tmp_path, limits=Limits(patience=1))
+    calls = student.calls
+    starter, episodes = tmp_path / "pack.json", tmp_path / "episodes"
+    pack.init_pack(starter)
+    pack.run_pack(starter, episodes)
+    before = {
+        p: p.stat().st_mtime_ns for d in (out, episodes) for p in d.glob("*.json")
+    }
+    context = context_comparisons(out)
+    react = react_comparisons(episodes)
+    assert student.calls == calls
+    assert len(context) == 8 and len(react) == 2
+    assert react[0].keys() == context[0].keys()
+    assert react[0]["candidate"].keys() == context[0]["candidate"].keys()
+    assert all(row["fixture"] and row["timing"] == "episode" for row in react)
+    assert all(row["candidate"]["attempted_actions"] > 0 for row in react)
+    assert all(not row["fixture"] and row["timing"] == "inference" for row in context)
+    assert all(row["candidate"]["mean_utilization"] > 0 for row in context)
+    assert context[-2]["verified"] == result["test"]["guided"]["lexical-0"]["verified"]
+    assert all(row["diagnostic"] for row in context if row["split"] == "test")
+    assert "privateID" not in json.dumps(context) and "locker" not in json.dumps(react)
+    assert all(p.stat().st_mtime_ns == t for p, t in before.items())
+    (episodes / "episode-0000.json").unlink()
+    with pytest.raises(ValueError):
+        react_comparisons(episodes)
