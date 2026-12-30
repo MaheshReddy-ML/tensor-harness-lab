@@ -232,6 +232,36 @@ def _observation(case: EvidenceCase, item: dict) -> tuple[str, dict[str, str], b
     return raw, context, tokens == cap
 
 
+def source_selection(
+    label: EvidenceLabel, reply: str, context: Mapping[str, str]
+) -> dict[str, bool]:
+    """Measure explicit source IDs independently of the answer, with no repairs."""
+    try:
+        obj = strict_json(reply) if len(reply) <= 32768 else None
+    except ValueError:
+        obj = None
+    refs = obj.get("citations") if isinstance(obj, dict) else None
+    if not isinstance(refs, list) or not all(
+        isinstance(ref, str) and ref.strip() for ref in refs
+    ):
+        refs = []
+    readable = bool(refs)
+    chosen = set(refs)
+    required = label.support.keys()
+    duplicate = readable and len(chosen) != len(refs)
+    exact = readable and not duplicate and chosen == required
+    return {
+        "exact_ids": exact,
+        "complete": exact
+        and all(text in context.get(k, "") for k, text in label.support.items()),
+        "missing": readable and bool(required - chosen),
+        "extra": bool(chosen - required),
+        "duplicate": duplicate,
+        "unknown": bool(chosen - context.keys()),
+        "unreadable": not readable,
+    }
+
+
 def _counts() -> dict:
     return {"exact": 0, "verified": 0, "invalid": 0, "diagnoses": Counter()}
 
@@ -261,12 +291,16 @@ def _tally(
     return passed
 
 
-def replay_evidence(study: EvidenceDataset, saved: Path | dict) -> dict:
+def replay_evidence(
+    study: EvidenceDataset, saved: Path | dict, *, sources: bool = False
+) -> dict:
     """Aggregate raw and separately rendered grades from one complete local capture.
 
     No inference, case identifiers in the output, or writes. The supplied context
     describes what the student retained, not everything in the original file.
     """
+    if type(sources) is not bool:
+        raise ValueError("sources must be a boolean")
     data = _read(saved, 16 << 20)[0] if isinstance(saved, Path) else saved
     if (
         not isinstance(data, dict)
@@ -300,6 +334,12 @@ def replay_evidence(study: EvidenceDataset, saved: Path | dict) -> dict:
         rendered = render_citations(raw, context)
         split["changed"] += raw != rendered
         split["at_cap"] += at_cap
+        if sources:
+            for name, reply in (("raw", raw), ("rendered", rendered)):
+                flags = source_selection(case.label, reply, context)
+                counts = split[name].setdefault("sources", Counter())
+                for key, value in flags.items():
+                    counts[key] += int(value)
         if raw == rendered:
             before = after = _tally(
                 (split["raw"], split["rendered"]), case.label, raw, context, at_cap
