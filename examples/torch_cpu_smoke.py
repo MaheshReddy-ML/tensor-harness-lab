@@ -1,6 +1,7 @@
 """Run the experimental CPU adapter checks against a trusted local snapshot."""
 
 import argparse
+import hashlib
 import json
 import resource
 import sys
@@ -25,14 +26,23 @@ def verify(condition, message):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model", type=Path)
+    parser.add_argument("--profile", choices=("0.5B", "1.5B"), default="0.5B")
     args = parser.parse_args()
+    width, hidden, limit_mib = {
+        "0.5B": (4864, 896, 5120),
+        "1.5B": (8960, 1536, 11264),
+    }[args.profile]
     torch.set_num_threads(4)
     cancel = Event()
-    student = TorchCPUStudent(args.model, cancel=cancel)
+    student = TorchCPUStudent(args.model, profile=args.profile, cancel=cancel)
     base = student.fingerprint()
     initial = check_generation(student)
     tokens = student.prompt("Reply briefly.", "What is 2+2?")
     result = student.generate(tokens, 12)
+    verify(
+        "blue" in initial.casefold() and "4" in result.text, "Unexpected fixture answer"
+    )
+    verify(0 < result.seconds <= 60, "Generation outside the latency limit")
     verify(
         result.output_tokens == len(student.encode(result.text)) + 1,
         "Expected visible answer plus a stop token",
@@ -75,7 +85,10 @@ def main():
     before = student.tensor(name)
     x, y = student.activation(module, tokens)
     verify(
-        x.shape == (4864,) and y.shape == (896,) and before.dtype == np.float32,
+        x.shape == (width,)
+        and y.shape == (hidden,)
+        and before.shape == (hidden, width)
+        and before.dtype == np.float32,
         "Unexpected activation or precision",
     )
     after = before.copy()
@@ -115,17 +128,34 @@ def main():
         and student.fingerprint(refresh=True) == base,
         "Restoration failed",
     )
+    repeat = student.generate(tokens, 12)
+    verify(
+        repeat.text == result.text
+        and repeat.output_tokens == result.output_tokens
+        and 0 < repeat.seconds <= 60,
+        "Output or latency check failed after rollback",
+    )
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    mib = peak / (2**20 if sys.platform == "darwin" else 1024)
+    verify(
+        0 < mib < limit_mib,
+        f"Process RSS {mib:.1f} MiB exceeds the {limit_mib} MiB guard",
+    )
     print(
         json.dumps(
             {
                 "base": base,
+                "profile": args.profile,
                 "dtype": str(before.dtype),
+                "shape": list(before.shape),
+                "output_sha256": hashlib.sha256(
+                    json.dumps([initial, result.text]).encode()
+                ).hexdigest(),
+                "seconds": [round(r.seconds, 4) for r in (result, repeat)],
                 "stop_inclusive_tokens": result.output_tokens,
                 "roundtrip": True,
-                "peak_process_mib": round(
-                    peak / (2**20 if sys.platform == "darwin" else 1024), 1
-                ),
+                "peak_process_mib": round(mib, 1),
+                "limit_mib": limit_mib,
             }
         )
     )

@@ -1,4 +1,4 @@
-"""Experimental CPU adapter for trusted, local dense Qwen2.5-0.5B snapshots."""
+"""Experimental CPU adapter for trusted, local dense Qwen2.5 snapshots."""
 
 from __future__ import annotations
 
@@ -32,18 +32,30 @@ _CONFIG = {
 }
 
 
-def _validate(directory: Path) -> None:
+_LARGE_CONFIG = _CONFIG | {
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 12,
+}
+
+
+def _validate(directory: Path, profile: str = "0.5B") -> None:
+    if profile not in ("0.5B", "1.5B"):
+        raise ValueError("Expected CPU profile 0.5B or 1.5B")
+    large = profile == "1.5B"
+    expected = _LARGE_CONFIG if large else _CONFIG
     config = read_json(directory / "config.json", 1024 * 1024)
     if (
         not isinstance(config, dict)
         or any(
             type(config.get(k)) is not type(v) or config[k] != v
-            for k, v in _CONFIG.items()
+            for k, v in expected.items()
         )
         or {"auto_map", "quantization_config", "vision_config", "text_config"}
         & config.keys()
     ):
-        raise ValueError("Expected dense Qwen2.5-0.5B configuration")
+        raise ValueError(f"Expected dense Qwen2.5-{profile} configuration")
     weights = directory / "model.safetensors"
     if (
         list(directory.glob("*.safetensors")) != [weights]
@@ -52,13 +64,38 @@ def _validate(directory: Path) -> None:
         or (directory / "chat_templates").exists()
         or any(directory.glob("*.bin"))
         or not weights.is_file()
-        or not 0 < weights.stat().st_size <= 1_200_000_000
+        or not 0 < weights.stat().st_size <= (3_200_000_000 if large else 1_200_000_000)
         or not all(
             (directory / k).is_file()
             for k in ("tokenizer.json", "tokenizer_config.json")
         )
     ):
         raise ValueError("Expected a single local BF16 safetensors file and tokenizer")
+
+    if large:
+        # The larger memory allowance belongs to exactly one reviewed snapshot.
+        manifest = Path(__file__).with_name("qwen2.5-1.5b.sha256")
+        pins = {
+            name: sha
+            for sha, name in (
+                line.split()
+                for line in manifest.read_text(encoding="ascii").splitlines()
+            )
+        }
+        inputs = {
+            p.name
+            for p in directory.iterdir()
+            if p.suffix in {".json", ".txt", ".jinja", ".safetensors", ".model"}
+        }
+        if (
+            len(pins) != 7
+            or inputs != pins.keys()
+            or any(
+                not (directory / name).is_file() or file_digest(directory / name) != sha
+                for name, sha in pins.items()
+            )
+        ):
+            raise ValueError("Use all seven files from the pinned 1.5B snapshot")
 
 
 class TorchCPUStudent:
@@ -67,12 +104,17 @@ class TorchCPUStudent:
     context_limit = 2048
 
     def __init__(
-        self, directory: Path, *, timeout: float = 60.0, cancel: Event | None = None
+        self,
+        directory: Path,
+        *,
+        profile: str = "0.5B",
+        timeout: float = 60.0,
+        cancel: Event | None = None,
     ):
         if type(timeout) not in (int, float) or not 0 < timeout <= float_info.max:
             raise ValueError("Expected a finite positive timeout")
         self.directory = directory.resolve(strict=True)
-        _validate(self.directory)
+        _validate(self.directory, profile)
         try:
             import tokenizers
             import torch
@@ -124,9 +166,7 @@ class TorchCPUStudent:
         self._stop = set(eos if isinstance(eos, list) else [eos])
         self._stop.add(self.tokenizer.eos_token_id)
         if self._stop != {151643, 151645} or not self.tokenizer.chat_template:
-            raise ValueError(
-                "Expected the Qwen2.5-0.5B-Instruct stop IDs and chat template"
-            )
+            raise ValueError("Expected the Qwen2.5-Instruct stop IDs and chat template")
 
     def fingerprint(self, *, refresh: bool = False) -> str:
         if refresh or self._fingerprint is None:
@@ -217,9 +257,10 @@ class TorchCPUStudent:
         )
 
     def _parameter(self, name: str):
-        if not re.fullmatch(
-            r"model\.layers\.([0-9]|1[0-9]|2[0-3])\.mlp\.down_proj\.weight", name
-        ):
+        layer = re.fullmatch(
+            r"model\.layers\.([0-9]|[12][0-9])\.mlp\.down_proj\.weight", name
+        )
+        if not layer or int(layer[1]) >= self.model.config.num_hidden_layers:
             raise ValueError("Expected a supported dense down projection")
         return self.model.get_parameter(name)
 
