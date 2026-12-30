@@ -40,7 +40,7 @@ The 1.4.0 terminal added interactive commands, history and compact help. The nex
 
 ## Next experiments
 
-1. **Separate source selection from answering.** Use freshly licensed two-source tasks with human-checked evidence and unrelated regression cases. Lock the new families, controls, budgets and grading code first. Compare one source-selection intervention with the original instruction, explicit JSON request and short example. Score exact answers, complete support, extra citations and invalid output separately. Do not supply the correct source IDs at inference.
+1. **Separate source selection from answering.** The [locked source-first comparison](../research/selection-results.md) used 60 new two-source questions and 24 unrelated cases. Both models lost verified answers. Keep the current instruction. Use [offline source counts](evidence.md#measure-source-selection) to distinguish complete evidence from correct answers. Require independent human review on fresh tasks before testing a separate retrieval step. Keep the correct IDs out of inference.
 2. **Check tool use separately.** On fresh ReAct families, count verified successes, invalid attempts, unnecessary retries and timeouts for a single proposed change. Compare against adaptive B and the strongest existing controls. Keep teacher assistance in development and evaluate the student independently.
 3. **Broaden CPU coverage.** Require another pinned checkpoint, output and latency checks, memory bounds, cancellation and rollback on each supported architecture before expanding the [experimental adapter](compatibility.md#experimental-cpu-adapter). Keep checkpoint stores separate.
 

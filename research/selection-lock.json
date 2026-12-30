@@ -1,0 +1,66 @@
+{
+  "data": {
+    "cases": {
+      "dev": 12,
+      "validation": 24,
+      "test": 24,
+      "regression": 24
+    },
+    "families": {
+      "dev": 12,
+      "validation": 24,
+      "test": 24,
+      "regression": 14
+    },
+    "sources": 3,
+    "sha256": "a3f337d88e12c92649350d999eb8d9f5cbe15485b65f210e1c8e851d7943c59b"
+  },
+  "previous": "285324452e8c538c49424c879e6ee5542be88180cfef8b1057789d2a8ecca46e",
+  "models": {
+    "dense": {
+      "name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "fingerprint": "005264191911bc1b5c06fdba29d5297f3a3cc9823aa5169b7b0c645980981868"
+    },
+    "packed": {
+      "name": "Qwen/Qwen3-1.7B-MLX-4bit",
+      "revision": "21457c6f51ed54a7c16e988c0844db973815c137",
+      "fingerprint": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81"
+    }
+  },
+  "policy": {
+    "retention": "lexical",
+    "budget": 1024,
+    "document_cap": 320,
+    "generation_cap": 80
+  },
+  "arms": {
+    "default": "Return a JSON object with answer and citations. Cite supporting source IDs.",
+    "instruction": "Return a JSON object with answer and citations. Cite supporting source IDs. Output only raw JSON with citations as an array of ID strings, without Markdown.",
+    "shape": "Answer with only the shortest exact answer and source IDs. Return raw JSON only, like {\"answer\":\"blue\",\"citations\":[\"doc7\"]}. Replace both example values. No Markdown.",
+    "source_first": "Select all and only the source IDs needed to support the answer first. Then give the shortest exact answer. Return raw JSON only, like {\"citations\":[\"doc7\"],\"answer\":\"blue\"}. Replace both example values. No Markdown."
+  },
+  "python": "3.14.2",
+  "packages": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.31.3",
+    "numpy": "2.5.5",
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3"
+  },
+  "sha256": {
+    "research/independent-lock.json": "0fd04090639f163cf29a068b3839c29a9423aecc53f1200af3c178cd7cf894db",
+    "research/compare_independent.py": "57b599bbfa959741cc889ed929b1274366f51b5a17a0a402fcf23945127b022b",
+    "research/prepare_independent.py": "b676bb6317670b9aded72e1d3310ae88ffe943a449658c8c92555f6671659509",
+    "research/rsi_prompts.py": "46b342ecd7cf2f98f7729c58a58119605a32cbf6a4d6f5841174942eb7ef9ef2",
+    "research/prepare_selection.py": "010b0c5ea5aaaa2e144fb326d0ab8f897973d72ffa67809863296f5b2b4eddb0",
+    "research/selection_study.py": "ecfb9244a07b4c37d775e510743c6554ae9cf847472feaa112d1baab8232106d",
+    "research/compare_selection.py": "42f8fbd33dfcfe87d5b7e62b4aa134f1a2c7ae673f7092aedddd9fed6908d51f",
+    "research/selection-protocol.md": "ae23a9185618d7492378a2f83480f51b93a97f1c9bd227a0122eb384ae9784c7",
+    "src/tensor_harness_lab/backend.py": "1f632ed91348f3d18b30c5ba9eb41ad80537cc42330d827a734a0fb6dbb85087",
+    "src/tensor_harness_lab/harness.py": "01d278c45e67eb3767b36c04d27bed7e81f56a3c59f96d921af6d2190ebd708f",
+    "src/tensor_harness_lab/evidence.py": "cfacd1686ee700f817b1a62d6b8b1eaf99e7dcffe49e27df6e27172c2fe027a6",
+    "src/tensor_harness_lab/storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c",
+    "src/tensor_harness_lab/citation_format.py": "a26b95136b940207732d59ba4d238e3cce211337849a22f8ea56912d4cd1fae8"
+  }
+}
