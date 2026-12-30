@@ -12,12 +12,14 @@ from ..terminal import TerminalProgress
 from . import study
 from .experiment import plan
 from .policy import DEFAULT_LIMITS, Limits
+from .probe import probe, render_probe
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
     stages = parser.add_subparsers(dest="stage", required=True)
     for name, help_text in (
         ("plan", "validate data and reserve worst-case costs offline"),
+        ("probe", "compare final development inputs before search"),
         ("run", "start a fresh frozen-weight MLX experiment"),
         ("report", "verify and read a private run without inference"),
         ("approve", "activate an eligible policy within this research run"),
@@ -25,22 +27,31 @@ def configure(parser: argparse.ArgumentParser) -> None:
     ):
         p = stages.add_parser(name, help=help_text, description=help_text)
         p.add_argument("--format", choices=("json", "text"), default="json")
-        if name in ("plan", "run"):
+        if name in ("plan", "probe", "run"):
             p.add_argument("file", type=Path, help="version 1 evidence dataset")
             p.add_argument(
                 "--against", type=Path, help="exclude an earlier evidence dataset"
             )
-            p.add_argument("--seed", type=int, default=17)
-            for key, value in asdict(DEFAULT_LIMITS).items():
+            if name == "probe":
                 p.add_argument(
-                    f"--{key}", type=int, default=value, help=f"default {value}"
+                    "--check-controls",
+                    action="store_true",
+                    help="generate two fixed control answers per development case",
                 )
+                p.add_argument("--seconds", type=int, default=DEFAULT_LIMITS.seconds)
+            else:
+                p.add_argument("--seed", type=int, default=17)
+                for key, value in asdict(DEFAULT_LIMITS).items():
+                    p.add_argument(
+                        f"--{key}", type=int, default=value, help=f"default {value}"
+                    )
             if name == "run":
                 p.add_argument(
-                    "--model", type=Path, required=True, help="local MLX snapshot"
-                )
-                p.add_argument(
                     "--out", type=Path, required=True, help="new private directory"
+                )
+            if name in ("run", "probe"):
+                p.add_argument(
+                    "--model", type=Path, required=True, help="local MLX snapshot"
                 )
                 p.add_argument(
                     "--no-animation", action="store_true", default=argparse.SUPPRESS
@@ -52,6 +63,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
 
 
 def render(result: dict) -> str:
+    if "candidates" in result:
+        return render_probe(result)
     if "reserved" in result:
         costs = result["reserved"]
         return (
@@ -114,18 +127,35 @@ def execute(
     worker: bool = False,
 ) -> None:
     try:
-        if args.stage in ("plan", "run"):
+        if args.stage in ("plan", "probe", "run"):
             limits = Limits(
-                **{key: getattr(args, key) for key in asdict(DEFAULT_LIMITS)}
+                **{
+                    key: getattr(args, key, default)
+                    for key, default in asdict(DEFAULT_LIMITS).items()
+                }
             )
             if args.stage == "plan":
                 result = plan(args.file, limits, args.seed, args.against)
             elif not worker:
                 cmd = [sys.executable, "-m", "tensor_harness_lab.rsi.cli", *argv]
-                if args.no_animation and "--no-animation" not in argv:
+                if (
+                    getattr(args, "no_animation", False)
+                    and "--no-animation" not in argv
+                ):
                     cmd.append("--no-animation")
                 status = subprocess.call(cmd, timeout=limits.seconds)
                 raise SystemExit(status if status >= 0 else 128 - status)
+            elif args.stage == "probe":
+                with TerminalProgress(disabled=args.no_animation).activity(
+                    "Checking development inputs"
+                ):
+                    result = probe(
+                        args.file,
+                        args.model,
+                        against=args.against,
+                        check_controls=args.check_controls,
+                        seconds=args.seconds,
+                    )
             else:
                 with TerminalProgress(disabled=args.no_animation).activity(
                     "Frozen context search"
@@ -151,6 +181,10 @@ def execute(
             else json.dumps(result, indent=2, allow_nan=False)
         )
     except (subprocess.TimeoutExpired, TimeoutError):
+        if args.stage == "probe":
+            parser.exit(
+                124, "thlab: Development probe deadline reached. No run was created.\n"
+            )
         parser.exit(
             124,
             "thlab: RSI deadline reached. Inspect the saved records with rsi report.\n",
