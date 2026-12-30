@@ -125,6 +125,19 @@ def _pairs(candidate: list[dict], baseline: list[dict]) -> list[tuple[dict, dict
     return pairs
 
 
+def paired_regressions(candidate: list[dict], baseline: list[dict]) -> dict[str, int]:
+    """Count case-level reliability losses in validated, matched episodes."""
+    pairs = _pairs(candidate, baseline)
+    return {
+        "invalid": sum(new["raw_invalid"] > old["raw_invalid"] for new, old in pairs),
+        "retries": sum(new["retries"] > old["retries"] for new, old in pairs),
+        "timeouts": sum(
+            new["status"] == "timeout" and old["status"] != "timeout"
+            for new, old in pairs
+        ),
+    }
+
+
 def _contrast(candidate: list[dict], baseline: list[dict]) -> dict:
     pairs = _pairs(candidate, baseline)
     result = episodes.compare(candidate, baseline)

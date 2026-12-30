@@ -314,6 +314,17 @@ def _episodes(
             # Apply preservation and cost limits to every split. Require
             # verified gains separately on validation and test only.
             issues = repair_stats.failures(candidate, baseline, regression=True)
+            regressions = repair_stats.paired_regressions(candidate, baseline)
+            for key, reason in (
+                ("invalid", "invalid attempts increased"),
+                ("retries", "retries increased"),
+                ("timeouts", "new timeout"),
+            ):
+                count = regressions[key]
+                if count:
+                    issues.append(
+                        f"{reason} on {count} case{'s' if count != 1 else ''}"
+                    )
             # The fixture measures Python dispatch and scheduling, with no inference.
             if fixture and "seconds limit" in issues:
                 issues.remove("seconds limit")
