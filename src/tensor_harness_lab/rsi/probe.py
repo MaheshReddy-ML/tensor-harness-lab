@@ -133,6 +133,11 @@ def render_probe(result: dict) -> str:
                 f"{name:<12} {values['verified']:>4}/{n:<4} "
                 f"{values['exact']:>5}   {values['invalid']:>7}"
             )
+            for category, counts in values["categories"].items():
+                lines.append(
+                    f"  {category:<10} {counts['verified']:>4}/{counts['n']:<4} "
+                    f"{counts['exact']:>5}   {counts['invalid']:>7}"
+                )
             if not values["verified"]:
                 lines.append(f"No verified successes to protect for {name}.")
         lines.append(

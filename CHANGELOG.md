@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Check final development inputs and fixed control results before spending a search budget with [`thlab rsi probe`](docs/rsi.md#check-development-inputs-before-search) (#85).
+
 ## 1.7.0
 
 - Publish a [locked two-model comparison](research/independent-results.md) on 136 independently sourced tasks. Both prompt changes lost protected answers. Retain existing model, harness and grading defaults. All 1,632 individual grades matched the 1.6.0 reference. See [installed measurements](docs/performance.md#17-development-audit).

@@ -111,6 +111,7 @@ def test_pressure_and_support_are_measured_separately(student, tmp_path):
         assert metrics["exact"] == 2 and metrics["verified"] == 0
         assert metrics["categories"]["multiple"]["n"] == 1
     assert "No verified" in cli.render(report)
+    assert "multiple" in cli.render(report) and "single" in cli.render(report)
 
 
 def test_equal_length_different_token_sequences_count(student, tmp_path):
@@ -223,3 +224,51 @@ def test_compaction_can_lose_a_required_excerpt(student, tmp_path):
         "single": 1,
         "multiple": 0,
     }
+
+
+def test_recorded_development_probe_is_reproducible_without_model():
+    import hashlib
+    from pathlib import Path
+    from runpy import run_path
+
+    root = Path(__file__).resolve().parents[1] / "research"
+    fixture = run_path(str(root / "probe_inputs.py"))["fixture"]()
+    result = json.loads((root / "probe-results.json").read_bytes())
+    assert (
+        hashlib.sha256((json.dumps(fixture, indent=2) + "\n").encode()).hexdigest()
+        == result["sha256"]
+    )
+    assert (
+        result["fingerprint"]
+        == json.loads((root / "rsi-lock.json").read_bytes())["model"]["fingerprint"]
+    )
+    assert len(fixture["splits"]["dev"]) == result["development"] == 24
+    assert (
+        result["used"]["calls"]
+        == sum(m["calls"] for m in result["controls"].values())
+        == 48
+    )
+    assert (
+        result["used"]["tokens"]
+        == sum(m["input"] + m["output"] for m in result["controls"].values())
+        == 7682
+    )
+    assert set(result["candidates"]) == set(Context.candidates)
+    for policy, table in result["candidates"].items():
+        different = 0 if policy.endswith("-48") else 12
+        assert table["changed_by_support"] == {"single": 0, "multiple": different}
+        assert table["changed"] == different and table["support_lost"] == 0
+        assert table["support_gained"] == (
+            0 if not different else 8 if policy.startswith("fifo") else 4
+        )
+    for policy, stats in result["controls"].items():
+        assert stats["categories"]["single"] == {
+            "n": 12,
+            "exact": 12,
+            "verified": 11,
+            "invalid": 1,
+            "missing_evidence": 0,
+        }
+        multiple = stats["categories"]["multiple"]
+        assert (multiple["n"], multiple["exact"], multiple["verified"]) == (12, 8, 0)
+        assert multiple["invalid"] == (policy == "lexical-0")

@@ -1,0 +1,157 @@
+{
+  "module": "context-v1",
+  "sha256": "21905be2660af17a73ccc8111166cc6d1d0de50a9cf5b56c742f773b3b186d55",
+  "fingerprint": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81",
+  "development": 24,
+  "candidates": {
+    "lexical-16": {
+      "control": "lexical-0",
+      "changed": 12,
+      "changed_by_support": {
+        "single": 0,
+        "multiple": 12
+      },
+      "support_gained": 4,
+      "support_lost": 0
+    },
+    "lexical-32": {
+      "control": "lexical-0",
+      "changed": 12,
+      "changed_by_support": {
+        "single": 0,
+        "multiple": 12
+      },
+      "support_gained": 4,
+      "support_lost": 0
+    },
+    "lexical-48": {
+      "control": "lexical-0",
+      "changed": 0,
+      "changed_by_support": {
+        "single": 0,
+        "multiple": 0
+      },
+      "support_gained": 0,
+      "support_lost": 0
+    },
+    "fifo-16": {
+      "control": "fifo-0",
+      "changed": 12,
+      "changed_by_support": {
+        "single": 0,
+        "multiple": 12
+      },
+      "support_gained": 8,
+      "support_lost": 0
+    },
+    "fifo-32": {
+      "control": "fifo-0",
+      "changed": 12,
+      "changed_by_support": {
+        "single": 0,
+        "multiple": 12
+      },
+      "support_gained": 8,
+      "support_lost": 0
+    },
+    "fifo-48": {
+      "control": "fifo-0",
+      "changed": 0,
+      "changed_by_support": {
+        "single": 0,
+        "multiple": 0
+      },
+      "support_gained": 0,
+      "support_lost": 0
+    }
+  },
+  "controls": {
+    "fifo-0": {
+      "n": 24,
+      "exact": 20,
+      "verified": 11,
+      "invalid": 1,
+      "missing_evidence": 8,
+      "families": 2,
+      "categories": {
+        "multiple": {
+          "n": 12,
+          "exact": 8,
+          "verified": 0,
+          "invalid": 0,
+          "missing_evidence": 8
+        },
+        "single": {
+          "n": 12,
+          "exact": 12,
+          "verified": 11,
+          "invalid": 1,
+          "missing_evidence": 0
+        }
+      },
+      "diagnoses": {
+        "matched_evidence": 11,
+        "missing_support": 8,
+        "wrong_answer": 4,
+        "unknown_citation": 1
+      },
+      "evictions": 12,
+      "compactions": 0,
+      "calls": 24,
+      "input": 3552,
+      "output": 289,
+      "tokens": 3841,
+      "tokens_per_verified": 349.1818181818182,
+      "mean_utilization": 0.46249999999999997,
+      "processed_tokens": null,
+      "seconds": 5.4794610860117245,
+      "peak_gib": 1.1371948830783367
+    },
+    "lexical-0": {
+      "n": 24,
+      "exact": 20,
+      "verified": 11,
+      "invalid": 2,
+      "missing_evidence": 4,
+      "families": 2,
+      "categories": {
+        "multiple": {
+          "n": 12,
+          "exact": 8,
+          "verified": 0,
+          "invalid": 1,
+          "missing_evidence": 4
+        },
+        "single": {
+          "n": 12,
+          "exact": 12,
+          "verified": 11,
+          "invalid": 1,
+          "missing_evidence": 0
+        }
+      },
+      "diagnoses": {
+        "matched_evidence": 11,
+        "missing_support": 8,
+        "wrong_answer": 3,
+        "unknown_citation": 2
+      },
+      "evictions": 12,
+      "compactions": 0,
+      "calls": 24,
+      "input": 3551,
+      "output": 290,
+      "tokens": 3841,
+      "tokens_per_verified": 349.1818181818182,
+      "mean_utilization": 0.4623697916666667,
+      "processed_tokens": null,
+      "seconds": 5.126391333993524,
+      "peak_gib": 1.1371948830783367
+    }
+  },
+  "used": {
+    "calls": 48,
+    "tokens": 7682,
+    "wall_seconds": 12.04469650000101
+  }
+}

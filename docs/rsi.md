@@ -128,6 +128,39 @@ repeatedly testing the same data needs separate isolation and governance.
 Use an external evaluator account for secret benchmarks. Hashes detect damage
 relative to a trusted copy. Keep the final digest separately.
 
+## Check development inputs before search
+
+`thlab rsi plan` checks structure and cost offline. With the MLX extra, use
+`probe` to see whether compaction changes any final prompt tokens before
+collecting answers. It loads a local snapshot and validates the whole dataset.
+Only the dev rows reach the prompt builder. A development diagnostic has no
+selection or approval path.
+
+```sh
+python research/probe_inputs.py "$PRIVATE/probe.json"
+thlab rsi probe "$PRIVATE/probe.json" --model "$MODEL" --format text
+thlab rsi probe "$PRIVATE/probe.json" --model "$MODEL" --check-controls --format text
+```
+
+Use a new path for the synthetic fixture. For real work, supply your own
+[version 1 file](evidence.md) and use `--against PRIOR.json` to check overlap.
+Up to 64 development rows are allowed. A probe compares all six settings to
+the matching FIFO or lexical control, including changes at equal length.
+Support gained or lost counts transitions in **all required excerpts present**
+in the final context. It says nothing about the correctness of an answer.
+If no inputs changed, inspect passage lengths and context pressure before
+starting an expensive trial.
+
+The default uses zero generations. `--check-controls` generates exactly two
+fixed control replies per development case, at most 128 calls and 40,960
+logical tokens. The CLI deadline is 900 seconds unless set with `--seconds`
+(1 to 7,200). No files are written by the probe. The default JSON report
+also includes the dataset and model fingerprints, per-category counts,
+diagnoses, costs and input changes by number of required sources. Check
+for successes on unrelated examples and missing evidence before freezing a
+study. Keep development examples out of future protected sets.
+[See the local probe results](../research/probe-results.md).
+
 ## Run and inspect the experiment
 
 Use the source checkout containing this command. Planning, grading tests and
