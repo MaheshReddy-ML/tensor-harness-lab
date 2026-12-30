@@ -68,3 +68,9 @@ completed with zero inherited changes from nine guided and nine random trials.
 The diagnostic compactions left test prompts unchanged. Before another
 evaluation, use new development material to check actual input changes,
 citation validity and unrelated baseline successes. Keep Phase A open.
+
+**Phase A development check.** The [input probe](rsi.md#check-development-inputs-before-search)
+found four settings that changed all 12 deliberately crowded prompts and two
+that changed none. Each fixed control verified 11 of 12 unrelated lookups and
+zero of 12 paired-source answers. [Development results](../research/probe-results.md)
+support checking source selection separately. Retain the current policies.
