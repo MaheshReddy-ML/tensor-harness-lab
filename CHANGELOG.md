@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Measure [source choice](docs/evidence.md#measure-source-selection) independently of answer correctness with `thlab evidence replay --sources` (#87). The [two-model study](research/selection-results.md) rejected the source-first prompt.
+
 - Block per-case increases in invalid attempts, retries and new timeouts in [`thlab pack check`](docs/packs.md#check-for-improvement) (#89). Previously passing packs can now fail when totals hid a regression. Stored episodes and descriptive reports are unchanged.
 
 - Check final development inputs and fixed control results before spending a search budget with [`thlab rsi probe`](docs/rsi.md#check-development-inputs-before-search) (#85).

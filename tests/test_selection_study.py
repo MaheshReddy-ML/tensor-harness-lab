@@ -66,3 +66,77 @@ def test_each_loss_vetoes_a_net_win(comparison, metric, transition):
     paired["rendered"][metric][transition] = 1
     assert comparison.vetoes("regression", cost, cost, paired)
     assert comparison.vetoes("test", cost, cost, paired)
+
+
+def test_published_paired_counts_costs_and_vetoes(comparison):
+    lock = json.loads((RESEARCH / "selection-lock.json").read_bytes())
+    baseline = ("default", "instruction", "shape")
+    results = json.loads((RESEARCH / "selection-results.json").read_bytes())
+    assert results.keys() == lock["models"].keys()
+    for model, run in results.items():
+        receipt = run["receipt"]
+        assert receipt["model"] == model
+        assert (
+            receipt["lock"]
+            == hashlib.sha256(
+                (RESEARCH / "selection-lock.json").read_bytes()
+            ).hexdigest()
+        )
+        assert len(receipt["files"]) == 8 and receipt["calls"] == 337
+        assert 0 < receipt["wall_seconds"] <= 1800
+        totals = receipt["warmup_tokens"]
+        for split, n in lock["data"]["cases"].items():
+            group = run["samples"][split]
+            assert group["n"] == n
+            totals += sum(v["tokens"] for v in group["arms"].values())
+            if split == "dev":
+                continue
+            parts = [
+                sample
+                for name, sample in run["samples"].items()
+                if name.startswith(split + "-")
+            ]
+            assert [p["n"] for p in parts] == [12, 12]
+            for arm, metrics in group["arms"].items():
+                for view in ("raw", "rendered"):
+                    for metric, value in metrics[view].items():
+                        assert value == sum(p["arms"][arm][view][metric] for p in parts)
+        assert totals == receipt["tokens"] <= 345088
+        for name, sample in run["samples"].items():
+            arms = sample["arms"]
+            assert arms.keys() == lock["arms"].keys()
+            assert set(sample["pairs"]) == set(baseline)
+            for metrics in arms.values():
+                assert 0 < metrics["peak"] <= 8 and metrics["seconds"] > 0
+                for view in ("raw", "rendered"):
+                    grades = metrics[view]
+                    assert 0 <= grades["verified"] <= grades["exact"] <= sample["n"]
+                    assert (
+                        grades["verified"]
+                        <= grades["complete"]
+                        <= grades["exact_ids"]
+                        <= sample["n"]
+                    )
+                    assert grades["invalid"] + grades["verified"] <= sample["n"]
+            for arm, pair in sample["pairs"].items():
+                for view in ("raw", "rendered"):
+                    for metric, delta in pair[view].items():
+                        before = arms[arm][view][metric]
+                        after = arms["source_first"][view][metric]
+                        assert delta["gained"] - delta["lost"] == after - before
+                        assert (
+                            0 <= delta["lost"] <= before
+                            and 0 <= delta["gained"] <= after
+                        )
+                        if metric == "verified":
+                            assert delta["retained"] + delta["lost"] == before
+                            assert 0 <= delta["p"] <= 1
+                if name != "dev":
+                    assert pair["vetoes"] == comparison.vetoes(
+                        name, arms["source_first"], arms[arm], pair
+                    )
+        assert run["rejected"] and run["samples"]["test"]["pairs"]["shape"]["vetoes"]
+        test = run["samples"]["test"]["pairs"]["shape"]["rendered"]["verified"]
+        assert (test["gained"], test["lost"]) == (
+            (2, 1) if model == "dense" else (0, 3)
+        )
