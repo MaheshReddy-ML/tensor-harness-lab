@@ -48,4 +48,4 @@ check_untyped_defs = true
 warn_unused_ignores = true
 
 [tool.setuptools.package-data]
-tensor_harness_lab = ["py.typed"]
+tensor_harness_lab = ["py.typed", "qwen2.5-1.5b.sha256"]

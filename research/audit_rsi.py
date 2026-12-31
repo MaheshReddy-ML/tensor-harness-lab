@@ -12,17 +12,17 @@ ROOT = Path(__file__).resolve().parent
 LOCK = json.loads((ROOT / "rsi-lock.json").read_bytes())
 
 
-def collect(directory: Path) -> dict:
+def collect(directory: Path, protocol: dict = LOCK) -> dict:
     """Export aggregate measurements only. Keep model paths and tasks local."""
     runs = {}
-    for seed, pin in LOCK["seeds"].items():
+    for seed, pin in protocol["seeds"].items():
         run = report(directory / f"run-{seed}")
         lock = run["lock"].copy()
         if (
             run["stage"] != "test"
             or run["eligible"]
-            or lock.pop("fingerprint") != LOCK["model"]["fingerprint"]
-            or lock.pop("runtime") != LOCK["runtime"]
+            or lock.pop("fingerprint") != protocol["model"]["fingerprint"]
+            or lock.pop("runtime") != protocol["runtime"]
             or digest_json(lock) != pin["plan_digest"]
         ):
             raise ValueError("Pilot identity or terminal state does not match the lock")

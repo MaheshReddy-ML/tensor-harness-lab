@@ -1,0 +1,6449 @@
+{
+  "dense": {
+    "samples": {
+      "dev": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 5072,
+            "seconds": 25.331880041019758,
+            "peak": 3.1752301305532455,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 1,
+              "invalid": 6,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 5,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 6,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4838,
+            "seconds": 13.786567582981661,
+            "peak": 3.1855145543813705,
+            "raw": {
+              "exact": 5,
+              "verified": 0,
+              "invalid": 9,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 1,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 9,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 1,
+              "invalid": 1,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 7,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4703,
+            "seconds": 7.931293583009392,
+            "peak": 3.190961942076683,
+            "raw": {
+              "exact": 5,
+              "verified": 2,
+              "invalid": 1,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 4,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 3,
+              "invalid": 0,
+              "exact_ids": 5,
+              "complete": 5,
+              "missing": 4,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4871,
+            "seconds": 9.038299834966892,
+            "peak": 3.192579373717308,
+            "raw": {
+              "exact": 7,
+              "verified": 0,
+              "invalid": 9,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 1,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 9,
+              "citations_first": 3
+            },
+            "rendered": {
+              "exact": 7,
+              "verified": 2,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 3,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 3
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 6
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 5,
+                "lost": 0
+              }
+            }
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 3,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            }
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 2,
+                "positive": 0,
+                "negative": 2,
+                "tied": 10,
+                "p": 0.5
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 8,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 4
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 3
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 2,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 5,
+                "lost": 1
+              }
+            }
+          }
+        }
+      },
+      "validation": {
+        "n": 24,
+        "families": 24,
+        "arms": {
+          "default": {
+            "tokens": 9951,
+            "seconds": 47.265254165031365,
+            "peak": 3.1949750036001205,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 24,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 24,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 13,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 11,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 13,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 9690,
+            "seconds": 28.105166417983128,
+            "peak": 3.1896649450063705,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 21,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 0,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 21,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 2,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 17,
+              "extra": 10,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 2,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 9404,
+            "seconds": 16.447742084041238,
+            "peak": 3.194563016295433,
+            "raw": {
+              "exact": 5,
+              "verified": 2,
+              "invalid": 0,
+              "exact_ids": 5,
+              "complete": 5,
+              "missing": 9,
+              "extra": 15,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 2,
+              "invalid": 0,
+              "exact_ids": 5,
+              "complete": 5,
+              "missing": 9,
+              "extra": 15,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 9722,
+            "seconds": 18.4575280820427,
+            "peak": 3.1838666051626205,
+            "raw": {
+              "exact": 5,
+              "verified": 1,
+              "invalid": 20,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 0,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 20,
+              "citations_first": 4
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 1,
+              "invalid": 1,
+              "exact_ids": 8,
+              "complete": 8,
+              "missing": 9,
+              "extra": 15,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 4
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 4
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 8,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 11,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 3,
+                "lost": 4
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 7,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 7,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 1,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 20,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 4
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 15
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 5,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 3
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered no verified gain",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "validation-comparison": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 4885,
+            "seconds": 25.15908995603968,
+            "peak": 3.1785565465688705,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 8,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 4,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 8,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4735,
+            "seconds": 14.629015000988147,
+            "peak": 3.1896649450063705,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 10,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 0,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 2,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 6,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 2,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4560,
+            "seconds": 7.930500708025647,
+            "peak": 3.194563016295433,
+            "raw": {
+              "exact": 2,
+              "verified": 2,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 4,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 2,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 4,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4714,
+            "seconds": 8.833650875021704,
+            "peak": 3.1769085973501205,
+            "raw": {
+              "exact": 3,
+              "verified": 1,
+              "invalid": 9,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 0,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 9,
+              "citations_first": 3
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 1,
+              "invalid": 1,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 4,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 3
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 7
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 5,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw new extra",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 2,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 1
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 1,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 9,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 3
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 6
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "validation-bridge": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 5066,
+            "seconds": 22.106164208991686,
+            "peak": 3.1949750036001205,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 5,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 7,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 5,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4955,
+            "seconds": 13.47615141699498,
+            "peak": 3.1736126989126205,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 11,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 11,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 11,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4844,
+            "seconds": 8.51724137601559,
+            "peak": 3.177381619811058,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 5,
+              "extra": 9,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 5,
+              "extra": 9,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 5008,
+            "seconds": 9.623877207020996,
+            "peak": 3.1838666051626205,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 11,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 11,
+              "citations_first": 1
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 5,
+              "extra": 8,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 1
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 5
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 1
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 5,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new invalid",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 11,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 9
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "test": {
+        "n": 24,
+        "families": 24,
+        "arms": {
+          "default": {
+            "tokens": 9727,
+            "seconds": 45.86832625097304,
+            "peak": 3.1888409703969955,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 24,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 24,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 14,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 8,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 14,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 9462,
+            "seconds": 27.334019290006836,
+            "peak": 3.185102567076683,
+            "raw": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 21,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 20,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 2,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 15,
+              "extra": 10,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 9202,
+            "seconds": 16.423530915024457,
+            "peak": 3.1896649450063705,
+            "raw": {
+              "exact": 5,
+              "verified": 1,
+              "invalid": 1,
+              "exact_ids": 5,
+              "complete": 5,
+              "missing": 8,
+              "extra": 13,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 5,
+              "complete": 5,
+              "missing": 9,
+              "extra": 14,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 9543,
+            "seconds": 19.010663877023035,
+            "peak": 3.187894891947508,
+            "raw": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 20,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 20,
+              "citations_first": 4
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 2,
+              "invalid": 1,
+              "exact_ids": 6,
+              "complete": 6,
+              "missing": 9,
+              "extra": 16,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 4
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 24,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 4
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 4,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 2,
+                "lost": 0,
+                "positive": 2,
+                "negative": 0,
+                "tied": 22,
+                "p": 0.5
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 13
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 15,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 24,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 3,
+                "lost": 4
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 4,
+                "lost": 3
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 2,
+                "lost": 0,
+                "positive": 2,
+                "negative": 0,
+                "tied": 22,
+                "p": 0.5
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 9,
+                "lost": 3
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost exact",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 19,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 5
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 10
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 2,
+                "lost": 1,
+                "positive": 2,
+                "negative": 1,
+                "tied": 21,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 3
+              },
+              "extra": {
+                "gained": 6,
+                "lost": 4
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "test-comparison": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 4680,
+            "seconds": 24.76657687597617,
+            "peak": 3.174879178404808,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 7,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 3,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 7,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4500,
+            "seconds": 14.379123082995648,
+            "peak": 3.1833172887563705,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 9,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 8,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 2,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 3,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4335,
+            "seconds": 7.827285123014008,
+            "peak": 3.1877118200063705,
+            "raw": {
+              "exact": 2,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 3,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 3,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4498,
+            "seconds": 8.979118873990956,
+            "peak": 3.187894891947508,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 9,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 9,
+              "citations_first": 3
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 1,
+              "invalid": 1,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 5,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 3
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 6
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 7,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw new extra",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 3,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 3
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw new invalid",
+              "raw new extra",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 9,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 3
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 5
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 1,
+                "positive": 1,
+                "negative": 1,
+                "tied": 10,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "test-bridge": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 5047,
+            "seconds": 21.10174937499687,
+            "peak": 3.1888409703969955,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 7,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 5,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 7,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4962,
+            "seconds": 12.954896207011188,
+            "peak": 3.185102567076683,
+            "raw": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4867,
+            "seconds": 8.59624579201045,
+            "peak": 3.1896649450063705,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 5,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 6,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 5045,
+            "seconds": 10.031545003032079,
+            "peak": 3.1852093786001205,
+            "raw": {
+              "exact": 4,
+              "verified": 0,
+              "invalid": 11,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 11,
+              "citations_first": 1
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 4,
+              "extra": 9,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 1
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 7
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 10,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 5
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 4,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost complete",
+              "raw new invalid",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "regression": {
+        "n": 24,
+        "families": 14,
+        "arms": {
+          "default": {
+            "tokens": 6666,
+            "seconds": 55.14731233396742,
+            "peak": 3.1432613879442215,
+            "raw": {
+              "exact": 1,
+              "verified": 0,
+              "invalid": 24,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 24,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 1,
+              "verified": 1,
+              "invalid": 23,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 23,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 5958,
+            "seconds": 24.71945045796747,
+            "peak": 3.1381954699754715,
+            "raw": {
+              "exact": 5,
+              "verified": 0,
+              "invalid": 22,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 1,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 22,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 4,
+              "invalid": 2,
+              "exact_ids": 19,
+              "complete": 19,
+              "missing": 3,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 2,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 5743,
+            "seconds": 15.169632249046117,
+            "peak": 3.1261866092681885,
+            "raw": {
+              "exact": 6,
+              "verified": 4,
+              "invalid": 12,
+              "exact_ids": 8,
+              "complete": 8,
+              "missing": 2,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 4,
+              "invalid": 4,
+              "exact_ids": 16,
+              "complete": 16,
+              "missing": 2,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 4,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 6000,
+            "seconds": 15.46489025001938,
+            "peak": 3.1349757090210915,
+            "raw": {
+              "exact": 6,
+              "verified": 3,
+              "invalid": 19,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 2,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 19,
+              "citations_first": 5
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 4,
+              "invalid": 8,
+              "exact_ids": 10,
+              "complete": 10,
+              "missing": 5,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 8,
+              "citations_first": 5
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 3,
+                "lost": 0,
+                "positive": 3,
+                "negative": 0,
+                "tied": 11,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 5
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 3,
+                "lost": 0,
+                "positive": 3,
+                "negative": 0,
+                "tied": 11,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 15
+              },
+              "complete": {
+                "gained": 9,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw new extra",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 3,
+                "lost": 0,
+                "positive": 3,
+                "negative": 0,
+                "tied": 11,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 2,
+                "gained": 2,
+                "lost": 2,
+                "positive": 2,
+                "negative": 2,
+                "tied": 10,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 6,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 9
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 1,
+                "gained": 2,
+                "lost": 3,
+                "positive": 2,
+                "negative": 3,
+                "tied": 9,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 7,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 6
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 3
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 2,
+                "gained": 2,
+                "lost": 2,
+                "positive": 2,
+                "negative": 2,
+                "tied": 10,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 4,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 7
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "regression-squad": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 4519,
+            "seconds": 28.667815917986445,
+            "peak": 3.1432613879442215,
+            "raw": {
+              "exact": 1,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 1,
+              "verified": 1,
+              "invalid": 11,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 11,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4174,
+            "seconds": 13.439910455970676,
+            "peak": 3.1381954699754715,
+            "raw": {
+              "exact": 5,
+              "verified": 0,
+              "invalid": 10,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 1,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 4,
+              "invalid": 0,
+              "exact_ids": 9,
+              "complete": 9,
+              "missing": 3,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4017,
+            "seconds": 7.450647208024748,
+            "peak": 3.1261866092681885,
+            "raw": {
+              "exact": 6,
+              "verified": 4,
+              "invalid": 0,
+              "exact_ids": 8,
+              "complete": 8,
+              "missing": 2,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 4,
+              "invalid": 0,
+              "exact_ids": 8,
+              "complete": 8,
+              "missing": 2,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4150,
+            "seconds": 7.529610334007884,
+            "peak": 3.1349757090210915,
+            "raw": {
+              "exact": 6,
+              "verified": 3,
+              "invalid": 7,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 2,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 7,
+              "citations_first": 5
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 4,
+              "invalid": 0,
+              "exact_ids": 6,
+              "complete": 6,
+              "missing": 5,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 5
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 3,
+                "lost": 0,
+                "positive": 3,
+                "negative": 0,
+                "tied": 9,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 5
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 3,
+                "lost": 0,
+                "positive": 3,
+                "negative": 0,
+                "tied": 9,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 11
+              },
+              "complete": {
+                "gained": 5,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw new extra",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 3,
+                "lost": 0,
+                "positive": 3,
+                "negative": 0,
+                "tied": 9,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 3
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 2,
+                "gained": 2,
+                "lost": 2,
+                "positive": 2,
+                "negative": 2,
+                "tied": 8,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 3
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 1,
+                "gained": 2,
+                "lost": 3,
+                "positive": 2,
+                "negative": 3,
+                "tied": 7,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 7,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 6
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 3
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 2,
+                "gained": 2,
+                "lost": 2,
+                "positive": 2,
+                "negative": 2,
+                "tied": 8,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 3
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "regression-gsm8k": {
+        "n": 12,
+        "families": 2,
+        "arms": {
+          "default": {
+            "tokens": 2147,
+            "seconds": 26.479496415980975,
+            "peak": 3.007549148052931,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 1784,
+            "seconds": 11.279540001996793,
+            "peak": 3.021404128521681,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 2,
+              "exact_ids": 10,
+              "complete": 10,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 2,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 1726,
+            "seconds": 7.718985041021369,
+            "peak": 3.0276754535734653,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 4,
+              "exact_ids": 8,
+              "complete": 8,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 4,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 1850,
+            "seconds": 7.9352799160114955,
+            "peak": 3.0344198755919933,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 8,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 8,
+              "citations_first": 0
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 4
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "vetoes": []
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 6,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 6
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "rendered lost complete",
+              "rendered new invalid"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 4,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 4
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "rendered lost complete",
+              "rendered new invalid"
+            ]
+          }
+        }
+      }
+    },
+    "receipt": {
+      "model": "dense",
+      "lock": "8ab2b0dfac9fbceb20ae798ff8b078a5d7b69d70f409bfbe26b44c953d7de5b4",
+      "files": {
+        "dense-default-costs.json": "edc18796cc48eab79811f3ba39110bcb571f7dbdcc22844be48a72c8bb3c5894",
+        "dense-default-replies.json": "fcbde1eac4befce716af4e1652daafd2e80d5b8d1983124e42501e08e54446d3",
+        "dense-instruction-costs.json": "d6b0f0f85878953924ba0ebdb0962468ea51f34ee28890fec8ea88a26b059fb6",
+        "dense-instruction-replies.json": "6e6dee9cdabbd94032ac993c5e4b8c0f49a885dcdcb55a9d9661dfe8af17980c",
+        "dense-shape-costs.json": "0d96fcd2bdbbebf7a71c09c423ac51b0d81b74ce3bcebd825fe08a33a4583ada",
+        "dense-shape-replies.json": "d3db85fd64d23e894dffae430a6013f418d4927fc1f897889197d7e0779c8c81",
+        "dense-source_first-costs.json": "4eb93436809112edef41085a86fedd82905f1ac0c673b97f17611c1b55958a46",
+        "dense-source_first-replies.json": "51a2a0d33cae35f7912bcd9dfaaebd3392670d34b9b9d6dcbbc00306adfb87b6"
+      },
+      "calls": 337,
+      "tokens": 120574,
+      "warmup_tokens": 22,
+      "wall_seconds": 389.68479775000014
+    },
+    "rejected": true
+  },
+  "packed": {
+    "samples": {
+      "dev": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 5055,
+            "seconds": 9.262117707985453,
+            "peak": 1.4194834344089031,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 9,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 2,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 9,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 8,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 3,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 8,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4758,
+            "seconds": 4.6526219170191325,
+            "peak": 1.4314310662448406,
+            "raw": {
+              "exact": 4,
+              "verified": 0,
+              "invalid": 6,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 9,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 0,
+              "invalid": 6,
+              "exact_ids": 2,
+              "complete": 2,
+              "missing": 9,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4717,
+            "seconds": 3.4699887100141495,
+            "peak": 1.4401133172214031,
+            "raw": {
+              "exact": 4,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 9,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 9,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4836,
+            "seconds": 3.482820252000238,
+            "peak": 1.4382822625339031,
+            "raw": {
+              "exact": 5,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 10,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            },
+            "rendered": {
+              "exact": 5,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 10,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 9
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 8
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 6
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 1
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 6
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 1
+              }
+            }
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 1
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 1,
+                "positive": 0,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 1
+              }
+            }
+          }
+        }
+      },
+      "validation": {
+        "n": 24,
+        "families": 24,
+        "arms": {
+          "default": {
+            "tokens": 10118,
+            "seconds": 18.58283937202941,
+            "peak": 1.4332468621432781,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 22,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 2,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 21,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 22,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 2,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 21,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 9448,
+            "seconds": 8.484523497914779,
+            "peak": 1.4394724480807781,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 19,
+              "extra": 5,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 19,
+              "extra": 5,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 9404,
+            "seconds": 6.983329414040782,
+            "peak": 1.4425089303404093,
+            "raw": {
+              "exact": 4,
+              "verified": 1,
+              "invalid": 1,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 23,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 1,
+              "invalid": 1,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 23,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 9662,
+            "seconds": 7.02181279596698,
+            "peak": 1.4389231316745281,
+            "raw": {
+              "exact": 4,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 20,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 24
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 20,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 24
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 22
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 22
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw lost complete",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 4
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 23,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 4
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw lost complete",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 1,
+                "positive": 1,
+                "negative": 1,
+                "tied": 22,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 4
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 3
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 1,
+                "positive": 1,
+                "negative": 1,
+                "tied": 22,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 4
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 3
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost verified",
+              "raw lost exact",
+              "raw new extra",
+              "rendered no verified gain",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "validation-comparison": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 4876,
+            "seconds": 8.932428330997936,
+            "peak": 1.4275705926120281,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 11,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 11,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4573,
+            "seconds": 4.1287053739361,
+            "peak": 1.4394724480807781,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 8,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 8,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4566,
+            "seconds": 3.5221512500284007,
+            "peak": 1.4386484734714031,
+            "raw": {
+              "exact": 3,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 11,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 11,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4686,
+            "seconds": 3.429898960981518,
+            "peak": 1.4389231316745281,
+            "raw": {
+              "exact": 2,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 8,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 1,
+              "invalid": 0,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 8,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 4,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost complete",
+              "raw new extra",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 0,
+                "positive": 1,
+                "negative": 0,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost complete",
+              "raw new extra",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 1,
+                "positive": 1,
+                "negative": 1,
+                "tied": 10,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 1,
+                "lost": 1,
+                "positive": 1,
+                "negative": 1,
+                "tied": 10,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 3,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "validation-bridge": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 5242,
+            "seconds": 9.650411041031475,
+            "peak": 1.4332468621432781,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 10,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 10,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4875,
+            "seconds": 4.355818123978679,
+            "peak": 1.4342844411730766,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 11,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 11,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4838,
+            "seconds": 3.461178164012381,
+            "peak": 1.4425089303404093,
+            "raw": {
+              "exact": 1,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 1,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4976,
+            "seconds": 3.591913834985462,
+            "peak": 1.4358713626861572,
+            "raw": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            },
+            "rendered": {
+              "exact": 2,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 10
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 10
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "rendered lost exact"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 2
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 2
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "rendered lost exact"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 1
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 2,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 1
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 1
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "rendered lost exact"
+            ]
+          }
+        }
+      },
+      "test": {
+        "n": 24,
+        "families": 24,
+        "arms": {
+          "default": {
+            "tokens": 9969,
+            "seconds": 18.934184291007114,
+            "peak": 1.4391519948840141,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 22,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 4,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 20,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 22,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 4,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 20,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 9286,
+            "seconds": 8.819528082982288,
+            "peak": 1.4425089303404093,
+            "raw": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 11,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 21,
+              "extra": 8,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 11,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 21,
+              "extra": 8,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 9222,
+            "seconds": 7.038887544971658,
+            "peak": 1.4489328861236572,
+            "raw": {
+              "exact": 9,
+              "verified": 3,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 20,
+              "extra": 5,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 9,
+              "verified": 3,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 20,
+              "extra": 5,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 9460,
+            "seconds": 6.9479992920096265,
+            "peak": 1.4624387994408607,
+            "raw": {
+              "exact": 7,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 22,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 24
+            },
+            "rendered": {
+              "exact": 7,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 22,
+              "extra": 7,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 24
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 24,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 21
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 24,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 5,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 21
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 6,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost exact",
+              "raw new extra",
+              "rendered no verified gain",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 24,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 11
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 24,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 11
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered no verified gain",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 3,
+                "positive": 0,
+                "negative": 3,
+                "tied": 21,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 6
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 3,
+                "positive": 0,
+                "negative": 3,
+                "tied": 21,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 6
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 2,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw no verified gain",
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered no verified gain",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "test-comparison": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 4675,
+            "seconds": 9.100047665007878,
+            "peak": 1.4391519948840141,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 1,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4391,
+            "seconds": 4.449218248963007,
+            "peak": 1.4410288333892822,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 11,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 9,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 11,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 9,
+              "extra": 6,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4351,
+            "seconds": 3.6057894179830328,
+            "peak": 1.4476358890533447,
+            "raw": {
+              "exact": 8,
+              "verified": 3,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 8,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 8,
+              "verified": 3,
+              "invalid": 0,
+              "exact_ids": 3,
+              "complete": 3,
+              "missing": 8,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4460,
+            "seconds": 3.406933126010699,
+            "peak": 1.4624387994408607,
+            "raw": {
+              "exact": 4,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 10,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 1,
+              "complete": 1,
+              "missing": 10,
+              "extra": 4,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 12
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 12
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw new extra",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 11
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 2
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 4,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 11
+              },
+              "complete": {
+                "gained": 1,
+                "lost": 1
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 2
+              }
+            },
+            "vetoes": [
+              "raw lost complete",
+              "rendered lost complete"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 3,
+                "positive": 0,
+                "negative": 3,
+                "tied": 9,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 5
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 3,
+                "positive": 0,
+                "negative": 3,
+                "tied": 9,
+                "p": 0.25
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 5
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost exact",
+              "raw lost complete",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost exact",
+              "rendered lost complete",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "test-bridge": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 5294,
+            "seconds": 9.834136625999236,
+            "peak": 1.4356119744479656,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 10,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 10,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 2,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 10,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4895,
+            "seconds": 4.370309834019281,
+            "peak": 1.4425089303404093,
+            "raw": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4871,
+            "seconds": 3.433098126988625,
+            "peak": 1.4489328861236572,
+            "raw": {
+              "exact": 1,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 1,
+              "verified": 0,
+              "invalid": 0,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 2,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 5000,
+            "seconds": 3.5410661659989273,
+            "peak": 1.4442636966705322,
+            "raw": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 12
+            },
+            "rendered": {
+              "exact": 3,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 3,
+              "duplicate": 0,
+              "unknown": 1,
+              "unreadable": 0,
+              "citations_first": 12
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 9
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 9
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 3,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 3
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 12,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 1
+              },
+              "invalid": {
+                "gained": 1,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 1,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost exact",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost exact",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "regression": {
+        "n": 24,
+        "families": 14,
+        "arms": {
+          "default": {
+            "tokens": 6559,
+            "seconds": 18.56030529200507,
+            "peak": 1.3046152703464031,
+            "raw": {
+              "exact": 1,
+              "verified": 1,
+              "invalid": 20,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 20,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 1,
+              "verified": 1,
+              "invalid": 20,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 20,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 5862,
+            "seconds": 8.348000791011145,
+            "peak": 1.3238413445651531,
+            "raw": {
+              "exact": 4,
+              "verified": 4,
+              "invalid": 1,
+              "exact_ids": 23,
+              "complete": 23,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 4,
+              "invalid": 1,
+              "exact_ids": 23,
+              "complete": 23,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 5757,
+            "seconds": 6.055754874978447,
+            "peak": 1.3321116082370281,
+            "raw": {
+              "exact": 6,
+              "verified": 6,
+              "invalid": 12,
+              "exact_ids": 12,
+              "complete": 12,
+              "missing": 12,
+              "extra": 12,
+              "duplicate": 0,
+              "unknown": 12,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 6,
+              "invalid": 12,
+              "exact_ids": 12,
+              "complete": 12,
+              "missing": 12,
+              "extra": 12,
+              "duplicate": 0,
+              "unknown": 12,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 6007,
+            "seconds": 6.173997456993675,
+            "peak": 1.3430674187839031,
+            "raw": {
+              "exact": 7,
+              "verified": 2,
+              "invalid": 20,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 20,
+              "extra": 20,
+              "duplicate": 0,
+              "unknown": 20,
+              "unreadable": 0,
+              "citations_first": 24
+            },
+            "rendered": {
+              "exact": 7,
+              "verified": 2,
+              "invalid": 20,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 20,
+              "extra": 20,
+              "duplicate": 0,
+              "unknown": 20,
+              "unreadable": 0,
+              "citations_first": 24
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 2,
+                "lost": 1,
+                "positive": 2,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 6,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 2,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 20,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 2,
+                "lost": 1,
+                "positive": 2,
+                "negative": 1,
+                "tied": 11,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 6,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 2,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 20,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 1,
+                "gained": 1,
+                "lost": 3,
+                "positive": 1,
+                "negative": 3,
+                "tied": 10,
+                "p": 0.625
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 19,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 19
+              },
+              "extra": {
+                "gained": 20,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 1,
+                "lost": 3,
+                "positive": 1,
+                "negative": 3,
+                "tied": 10,
+                "p": 0.625
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 19,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 19
+              },
+              "extra": {
+                "gained": 20,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 2,
+                "gained": 0,
+                "lost": 4,
+                "positive": 0,
+                "negative": 4,
+                "tied": 10,
+                "p": 0.125
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 8,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 8
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 2,
+                "gained": 0,
+                "lost": 4,
+                "positive": 0,
+                "negative": 4,
+                "tied": 10,
+                "p": 0.125
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 8,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 8
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "regression-squad": {
+        "n": 12,
+        "families": 12,
+        "arms": {
+          "default": {
+            "tokens": 4357,
+            "seconds": 8.77437258399732,
+            "peak": 1.3046152703464031,
+            "raw": {
+              "exact": 1,
+              "verified": 1,
+              "invalid": 8,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 8,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 1,
+              "verified": 1,
+              "invalid": 8,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 8,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 4120,
+            "seconds": 4.653884207014926,
+            "peak": 1.3238413445651531,
+            "raw": {
+              "exact": 4,
+              "verified": 4,
+              "invalid": 0,
+              "exact_ids": 12,
+              "complete": 12,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 4,
+              "verified": 4,
+              "invalid": 0,
+              "exact_ids": 12,
+              "complete": 12,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 4047,
+            "seconds": 3.297426541976165,
+            "peak": 1.3321116082370281,
+            "raw": {
+              "exact": 6,
+              "verified": 6,
+              "invalid": 0,
+              "exact_ids": 12,
+              "complete": 12,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 6,
+              "verified": 6,
+              "invalid": 0,
+              "exact_ids": 12,
+              "complete": 12,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 4166,
+            "seconds": 3.3118000410031527,
+            "peak": 1.3430674187839031,
+            "raw": {
+              "exact": 7,
+              "verified": 2,
+              "invalid": 8,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 8,
+              "extra": 8,
+              "duplicate": 0,
+              "unknown": 8,
+              "unreadable": 0,
+              "citations_first": 12
+            },
+            "rendered": {
+              "exact": 7,
+              "verified": 2,
+              "invalid": 8,
+              "exact_ids": 4,
+              "complete": 4,
+              "missing": 8,
+              "extra": 8,
+              "duplicate": 0,
+              "unknown": 8,
+              "unreadable": 0,
+              "citations_first": 12
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 2,
+                "lost": 1,
+                "positive": 2,
+                "negative": 1,
+                "tied": 9,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 6,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 2,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 2,
+                "lost": 1,
+                "positive": 2,
+                "negative": 1,
+                "tied": 9,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 6,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 2,
+                "lost": 2
+              },
+              "complete": {
+                "gained": 2,
+                "lost": 2
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 1,
+                "gained": 1,
+                "lost": 3,
+                "positive": 1,
+                "negative": 3,
+                "tied": 8,
+                "p": 0.625
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 8,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 8
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 1,
+                "gained": 1,
+                "lost": 3,
+                "positive": 1,
+                "negative": 3,
+                "tied": 8,
+                "p": 0.625
+              },
+              "exact": {
+                "gained": 3,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 8,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 8
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 2,
+                "gained": 0,
+                "lost": 4,
+                "positive": 0,
+                "negative": 4,
+                "tied": 8,
+                "p": 0.125
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 8,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 8
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 2,
+                "gained": 0,
+                "lost": 4,
+                "positive": 0,
+                "negative": 4,
+                "tied": 8,
+                "p": 0.125
+              },
+              "exact": {
+                "gained": 1,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 8,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 8
+              },
+              "extra": {
+                "gained": 8,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost verified",
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost verified",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          }
+        }
+      },
+      "regression-gsm8k": {
+        "n": 12,
+        "families": 2,
+        "arms": {
+          "default": {
+            "tokens": 2202,
+            "seconds": 9.78593270800775,
+            "peak": 1.0649292580783367,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 12,
+              "citations_first": 0
+            }
+          },
+          "instruction": {
+            "tokens": 1742,
+            "seconds": 3.6941165839962196,
+            "peak": 1.0841553322970867,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 11,
+              "complete": 11,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 1,
+              "exact_ids": 11,
+              "complete": 11,
+              "missing": 0,
+              "extra": 0,
+              "duplicate": 0,
+              "unknown": 0,
+              "unreadable": 1,
+              "citations_first": 0
+            }
+          },
+          "shape": {
+            "tokens": 1710,
+            "seconds": 2.7583283330022823,
+            "peak": 1.0898010842502117,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 12,
+              "duplicate": 0,
+              "unknown": 12,
+              "unreadable": 0,
+              "citations_first": 0
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 12,
+              "duplicate": 0,
+              "unknown": 12,
+              "unreadable": 0,
+              "citations_first": 0
+            }
+          },
+          "source_first": {
+            "tokens": 1841,
+            "seconds": 2.862197415990522,
+            "peak": 1.1033814065158367,
+            "raw": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 12,
+              "duplicate": 0,
+              "unknown": 12,
+              "unreadable": 0,
+              "citations_first": 12
+            },
+            "rendered": {
+              "exact": 0,
+              "verified": 0,
+              "invalid": 12,
+              "exact_ids": 0,
+              "complete": 0,
+              "missing": 12,
+              "extra": 12,
+              "duplicate": 0,
+              "unknown": 12,
+              "unreadable": 0,
+              "citations_first": 12
+            }
+          }
+        },
+        "pairs": {
+          "default": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 12,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 12,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw new extra",
+              "rendered new extra"
+            ]
+          },
+          "instruction": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 11,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 11
+              },
+              "extra": {
+                "gained": 12,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 11,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 11
+              },
+              "extra": {
+                "gained": 12,
+                "lost": 0
+              }
+            },
+            "vetoes": [
+              "raw lost complete",
+              "raw new invalid",
+              "raw new extra",
+              "rendered lost complete",
+              "rendered new invalid",
+              "rendered new extra"
+            ]
+          },
+          "shape": {
+            "raw": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "rendered": {
+              "verified": {
+                "retained": 0,
+                "gained": 0,
+                "lost": 0,
+                "positive": 0,
+                "negative": 0,
+                "tied": 2,
+                "p": 1.0
+              },
+              "exact": {
+                "gained": 0,
+                "lost": 0
+              },
+              "invalid": {
+                "gained": 0,
+                "lost": 0
+              },
+              "complete": {
+                "gained": 0,
+                "lost": 0
+              },
+              "extra": {
+                "gained": 0,
+                "lost": 0
+              }
+            },
+            "vetoes": []
+          }
+        }
+      }
+    },
+    "receipt": {
+      "model": "packed",
+      "lock": "8ab2b0dfac9fbceb20ae798ff8b078a5d7b69d70f409bfbe26b44c953d7de5b4",
+      "files": {
+        "packed-default-costs.json": "2198672c0a10cd6f72a5593604a4a91fa5c18ea23d6f6b3f868ff7b739d5b83d",
+        "packed-default-replies.json": "22c96246dde443be5e724b834975a021f78c6ccb15798174414adb3ea9cd81cb",
+        "packed-instruction-costs.json": "f5a5f67b63eaa3cd7348a77417e32ab9e8aae02a35aa99626f93f0bed6de6e4c",
+        "packed-instruction-replies.json": "f64c717385c78bdd16a5a55dc88c7571d7ad43878bf4a9fa9e2c0f382b1d623d",
+        "packed-shape-costs.json": "663b405712cc9d34eb0566d607a7be1ec3001fcd4c04009cb3d1a591f039b1dc",
+        "packed-shape-replies.json": "a3c2fd5c1335f1af38247fc4e75c90f5b3b604bd5cc78304667d352c39d7c40b",
+        "packed-source_first-costs.json": "a19861497a66049fd155c65cf849c8990d4696d464d282b14629702c363f5a44",
+        "packed-source_first-replies.json": "9ec4b7ebccdbc88adef94592988051b27d5603d9c5deba3d5304c94a1315e640"
+      },
+      "calls": 337,
+      "tokens": 120146,
+      "warmup_tokens": 26,
+      "wall_seconds": 145.15959174999443
+    },
+    "rejected": true
+  }
+}

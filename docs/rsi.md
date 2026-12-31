@@ -5,7 +5,8 @@ evidence when its next context policy depends on measurements from earlier
 generations? The unit of change is a named policy in a private research run.
 There is no training, code generation, external teacher or deployment step.
 
-[Read the three-seed pilot and generation log](../research/rsi-results.md).
+[Read the first generation log](../research/rsi-results.md) and the
+[annotated follow-up](../research/pressure-results.md).
 Guided and random trials each verified 3 of 72 validation answers, tying
 both fixed controls. The original lexical parent survived all three rounds
 in each run.
@@ -34,9 +35,10 @@ is no need to change them to study a teacher-free, multi-generation search.
   six verified answers in 32 confirmation cases. [Passage selection](../research/window-results.md)
   retained more excerpts without a verified gain. [Independent prompt tests](../research/independent-results.md)
   lost protected answers on two models. Prior cases stay out of this search.
-- Fresh human-checked source selection, separate tool-use studies and broader
-  CPU coverage remain open on the [same roadmap](roadmap.md). The pilot uses
-  new generated examples and cannot complete any of those milestones.
+- The [same roadmap](roadmap.md) records the separate source, tool-use and
+  CPU results. The first pilot used generated cases. The annotated follow-up
+  uses new questions with upstream labels and still needs independent review
+  for any capability claim.
 
 ## Components and boundaries
 
@@ -128,6 +130,39 @@ repeatedly testing the same data needs separate isolation and governance.
 Use an external evaluator account for secret benchmarks. Hashes detect damage
 relative to a trusted copy. Keep the final digest separately.
 
+## Check development inputs before search
+
+`thlab rsi plan` checks structure and cost offline. With the MLX extra, use
+`probe` to see whether compaction changes any final prompt tokens before
+collecting answers. It loads a local snapshot and validates the whole dataset.
+Only the dev rows reach the prompt builder. A development diagnostic has no
+selection or approval path.
+
+```sh
+python research/probe_inputs.py "$PRIVATE/probe.json"
+thlab rsi probe "$PRIVATE/probe.json" --model "$MODEL" --format text
+thlab rsi probe "$PRIVATE/probe.json" --model "$MODEL" --check-controls --format text
+```
+
+Use a new path for the synthetic fixture. For real work, supply your own
+[version 1 file](evidence.md) and use `--against PRIOR.json` to check overlap.
+Up to 64 development rows are allowed. A probe compares all six settings to
+the matching FIFO or lexical control, including changes at equal length.
+Support gained or lost counts transitions in **all required excerpts present**
+in the final context. It says nothing about the correctness of an answer.
+If no inputs changed, inspect passage lengths and context pressure before
+starting an expensive trial.
+
+The default uses zero generations. `--check-controls` generates exactly two
+fixed control replies per development case, at most 128 calls and 40,960
+logical tokens. The CLI deadline is 900 seconds unless set with `--seconds`
+(1 to 7,200). No files are written by the probe. The default JSON report
+also includes the dataset and model fingerprints, per-category counts,
+diagnoses, costs and input changes by number of required sources. Check
+for successes on unrelated examples and missing evidence before freezing a
+study. Keep development examples out of future protected sets.
+[See the local probe results](../research/probe-results.md).
+
 ## Run and inspect the experiment
 
 Use the source checkout containing this command. Planning, grading tests and
@@ -187,6 +222,13 @@ peak and may lack processed-token counts. Missing processed counts remain null.
 Missing required telemetry or an observed peak above 8 GiB aborts the run.
 
 ### Read a decision and restore a checkpoint
+
+In an interactive session, use `/report "my study/run-101"` to see the stage,
+active policy and number of rounds. For a sealed test, the summary identifies
+diagnostic trials, approval status and costs. A verified prefix without a
+test is marked incomplete. Use `/report` again for the last successful view.
+This view cannot start inference, approve a trial or change a checkpoint.
+Use `thlab rsi report RUN` for the complete journal summary and digest.
 
 A policy name such as `lexical-32` means lexical retention and at most 32
 tokens per compacted document. Zero disables compaction. For a given search,

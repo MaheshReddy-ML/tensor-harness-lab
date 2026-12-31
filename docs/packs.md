@@ -52,9 +52,17 @@ For CI, run `thlab pack check trial > check.json` and use the process exit code.
 
 The built-in offline fixture never qualifies for a pass. It runs deterministic Python code without model inference, so the check shows its times but ignores the wall-time threshold for that fixture only. It still checks quality and token costs. Use `pack run --model` or an SDK student to measure actual model behavior.
 
-Every split must retain each exact, grounded, verified and completed case. Invalid action counts, pooled invalid rate and retries must not increase. An executed invalid action or missing attempts blocks a pass. Each split allows up to 1.25 times baseline total tokens and summed episode time. Review timings on representative workloads because a small change in scheduling can dominate a tiny fixture. Improvements in exact answers alone never suffice, even on packs with `"scoring": "exact"`.
+Every split must retain each exact, grounded, verified and completed case. Invalid action counts, pooled invalid rate and retries must not increase. The check also pairs each case by ID and task identity. It blocks an increase in invalid attempts or retries on any one case, or a new timeout. Resolving an error elsewhere cannot offset that loss. The failure reasons count affected cases without naming them. An executed invalid action or missing attempts blocks a pass. Each split allows up to 1.25 times baseline total tokens and summed episode time. Review timings on representative workloads because a small change in scheduling can dominate a tiny fixture. Improvements in exact answers alone never suffice, even on packs with `"scoring": "exact"`.
 
 For example, if two validation answers improve but one previously verified answer loses its required lookup, the check fails despite the net gain. Reserve fresh families for validation and test. A pass only describes this particular sample. It does not establish statistical significance, independent sampling or generalization to other models.
+
+The [compact history comparison](../research/tool-results.md) illustrates
+the per-case rule. Total test retries fell by ten on Qwen3, yet one question
+needed more retries and one previously verified answer was lost.
+
+In the [installed precondition study](../research/precondition-results.md),
+both models gained verified test answers. On Qwen2.5 the total number
+of retries stayed at nine, masking increases on two questions.
 
 ## Python
 

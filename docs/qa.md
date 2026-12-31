@@ -21,4 +21,5 @@ Before tagging a stable release, check the [support policy](../SECURITY.md#suppo
 - Reject invalid numerical inputs and oversized edits. Attempt to restore every temporary tensor even if one adapter restore fails.
 - Preserve the accepted checkpoint through interrupted writes. Validate the integrity of resumed run artifacts.
 - Keep terminal status separate from JSON output. Verify the wheel after a fresh install.
+- Check that the installed wheel and source distribution contain the exact CPU profile manifest. Exercise development probe help without MLX and verify that opting into source diagnostics preserves every replay grade.
 - Recheck frozen aggregate results without re-running model evaluations.
