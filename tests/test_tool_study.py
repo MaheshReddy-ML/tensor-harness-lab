@@ -157,3 +157,54 @@ def test_interrupted_study_excludes_the_entire_unfinished_split(design, tmp_path
     last.unlink()
     with pytest.raises(ValueError, match="noncontiguous"):
         interrupted(tmp_path, pin)
+
+
+def test_recorded_results_preserve_partial_status_and_pair_totals(design):
+    from tool_study import LOCK, sha
+
+    _, pack, arms = design
+    results = json.loads((RESEARCH / "tool-results.json").read_bytes())
+    pin = json.loads((RESEARCH / "tool-partial.json").read_bytes())
+    dense, packed = results["dense"], results["packed"]
+    receipt = packed["receipt"]
+    assert packed["complete"] and not dense["complete"]
+    assert set(packed["splits"]) == set(pack.splits)
+    assert set(dense["splits"]) == set(pack.splits) - {"test"}
+    assert dense["excluded_splits"] == ["test"]
+    assert dense["recorded"] == pin["count"] == 323 < dense["planned"] == 432
+    assert receipt["lock"] == pin["lock"] == sha(LOCK)
+    assert 0 < receipt["wall_seconds"] <= 5400
+    for model in (dense, packed):
+        assert model["rejected"]
+        totals = Counter()
+        for split, result in model["splits"].items():
+            scores = result["scores"]
+            assert set(scores) == set(arms)
+            for score in scores.values():
+                assert score["n"] == len(pack.splits[split])
+                assert score["verified"] == sum(score["families"].values())
+                assert 0 <= score["verified"] <= score["exact"] <= score["n"]
+                assert score["executed_invalid"] == score["timeouts"] == 0
+                assert 0 < score["peak_gib"] <= 8
+                totals.update(
+                    calls=score["attempted_actions"], tokens=score["total_tokens"]
+                )
+            assert set(result["comparisons"]) == set(arms) - {"compact"}
+            for control, row in result["comparisons"].items():
+                for metric in ("exact", "verified"):
+                    pairs = row[metric]
+                    assert pairs["lost"] + pairs["retained"] == scores[control][metric]
+                    assert (
+                        pairs["gained"] + pairs["retained"] == scores["compact"][metric]
+                    )
+                assert 0 <= row["different_prompts"] <= scores[control]["n"]
+                for key, n in row["reliability"].items():
+                    assert bool(n) == ("case increase in " + key in row["vetoes"])
+        if model["complete"]:
+            assert totals + Counter(receipt["warmup"]) == receipt["used"]
+        else:
+            assert all(model["used"][k] > v for k, v in totals.items())
+    test = packed["splits"]["test"]["comparisons"]["adaptive"]
+    assert test["verified"]["gained"] == 3 and test["verified"]["lost"] == 1
+    assert "verified loss" in test["vetoes"]
+    assert test["reliability"] == {"invalid": 1, "retries": 1, "timeouts": 0}
