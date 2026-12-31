@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Inspect saved searches with [`/report`](docs/rsi.md#read-a-decision-and-restore-a-checkpoint) and compare citation sets with [`/sources`](docs/evidence.md#measure-source-selection) in narrow terminals (#96).
+
 - Measure [source choice](docs/evidence.md#measure-source-selection) independently of answer correctness with `thlab evidence replay --sources` (#87). The [two-model study](research/selection-results.md) rejected the source-first prompt.
 
 - Add a [pinned 1.5B CPU profile](docs/compatibility.md#larger-cpu-profile) behind an explicit SDK option and measure both CPU sizes against memory and latency bounds (#88).

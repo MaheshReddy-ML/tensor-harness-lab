@@ -221,6 +221,13 @@ Missing required telemetry or an observed peak above 8 GiB aborts the run.
 
 ### Read a decision and restore a checkpoint
 
+In an interactive session, use `/report "my study/run-101"` to see the stage,
+active policy and number of rounds. For a sealed test, the summary identifies
+diagnostic trials, approval status and costs. A verified prefix without a
+test is marked incomplete. Use `/report` again for the last successful view.
+This view cannot start inference, approve a trial or change a checkpoint.
+Use `thlab rsi report RUN` for the complete journal summary and digest.
+
 A policy name such as `lexical-32` means lexical retention and at most 32
 tokens per compacted document. Zero disables compaction. For a given search,
 read `generations[].strategies` for the parent, hypothesis, comparisons, all
