@@ -105,9 +105,20 @@ repeatable within each profile.
 | 0.5B | 24 | 896 × 4,864 | 3,048.9 / 5,120 | 0.0753 / 0.0741 | 2 |
 | 1.5B | 28 | 1,536 × 8,960 | 6,460.7 / 11,264 | 1.4088 / 6.4375 | 8 |
 
+The [Linux x86-64 run on the same revisions](https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/runs/52772237602)
+verified all fourteen input hashes across the two jobs. Both profiles passed
+activation capture, cancellation, deadline handling and rollback. The output
+digest and stop-inclusive token count matched macOS for each profile.
+The base fingerprints differed, so keep the checkpoint stores separate.
+
+| Linux profile | Peak RSS / ceiling (MiB) | Seconds before / after | Output tokens |
+|---|---:|---:|---:|
+| 0.5B | 3,354.9 / 5,120 | 0.3775 / 0.3431 | 2 |
+| 1.5B | 9,363.8 / 11,264 | 3.1559 / 3.0083 | 8 |
+
 The smoke check rejects measured generations over 60 seconds and peak RSS
 at or above each ceiling. These are observed process peaks, not hard memory
-limits. The large variation in the second row illustrates why these checks
+limits. The variation in the macOS 1.5B measurements illustrates why these checks
 do not establish a speed comparison. A round trip qualifies only the listed
 snapshot and runtime for further experiments. Independent task quality and
 cross-architecture numerical equivalence remain open.
