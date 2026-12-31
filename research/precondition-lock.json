@@ -1,0 +1,46 @@
+{
+  "pack": "58c426cc293d28a05d745ec2e9d079577fa4960f95c8425e1420377f5813db57",
+  "tasks": "f2bff622cad5e7ba82b106f810cf69279b3b9078539ef80722dba7f4f1db2910",
+  "models": {
+    "dense": {
+      "name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "fingerprint": "005264191911bc1b5c06fdba29d5297f3a3cc9823aa5169b7b0c645980981868"
+    },
+    "packed": {
+      "name": "Qwen/Qwen3-1.7B-MLX-4bit",
+      "revision": "21457c6f51ed54a7c16e988c0844db973815c137",
+      "fingerprint": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81"
+    }
+  },
+  "runtime": {
+    "numpy": "2.5.5",
+    "tensor-harness-lab": "1.7.0",
+    "mlx": "0.32.5",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.26.0"
+  },
+  "python": "3.14.6",
+  "tokenizers": "0.23.3",
+  "sha256": {
+    "research/precondition-protocol.md": "cf213d069a3f0b46767f09810e10b1e2e64093ac473f73823010286454ec40ea",
+    "research/precondition_pack.py": "544bf9b6cf895ebc706d9dba3604292e5255f4109e91d8a4ddacb9f824639967",
+    "research/audit_preconditions.py": "89cd585ee8b7ec9ccb665d8d35ece712416b12fad0fbf7b1481dd4be0bfc3886",
+    "research/tool_tasks.py": "6a331623af93760c7160076f9a7a72fac36b4dca6ff97e3671d78a878c26c3dc",
+    "research/tool_study.py": "64ef6f7db2fbca93b0b18cbcd1b57de92847fe69829ac54ff73344b0464e9d0f",
+    "research/compare_independent.py": "57b599bbfa959741cc889ed929b1274366f51b5a17a0a402fcf23945127b022b",
+    "research/tool-lock.json": "655d4e06ca27907065a799470122c819ea933b43f4d4c4764c86131c14718666",
+    "research/finish-lock.json": "d678315e128370c81ca4d519963da8687d56eb016af058c1cba79df3a593f56b",
+    "src/tensor_harness_lab/backend.py": "1f632ed91348f3d18b30c5ba9eb41ad80537cc42330d827a734a0fb6dbb85087",
+    "src/tensor_harness_lab/react.py": "33f14381ef988438816fc06ce7acda79cf84ad16a3bf6474982408796ea72291",
+    "src/tensor_harness_lab/episodes.py": "fc9983e43522f95899f01f970f914ecf337721584b3143397c5e96e3745eb167",
+    "src/tensor_harness_lab/repair_tasks.py": "46f868ba84626e070e032e0a816a47bc7afb498bb20d450583e97c4497d76da4",
+    "src/tensor_harness_lab/storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c",
+    "src/tensor_harness_lab/astra.py": "c9735414cc06c7e4c56185c78875e9219f90a9c96b6881b47d1047396b7956ff",
+    "src/tensor_harness_lab/pack.py": "c5bac6239d0ac6de28b1186e781ca0d962badbf032e1b24f7dcf311056f6b3ec",
+    "src/tensor_harness_lab/pack_cli.py": "895c6f311cd6c5426ae9e53f78ac3e8140fba57d735d635ed3539954ab67e85a",
+    "src/tensor_harness_lab/repair_stats.py": "722835722aff66f9481f662d037680bedb87205661a80d842ebbb08c54ff0273",
+    "src/tensor_harness_lab/episode_report.py": "05deac84e098b76425dacfc1523e98dc2e7fd0cb43f9d2e92c66358bc51d0e0b",
+    "src/tensor_harness_lab/harness.py": "01d278c45e67eb3767b36c04d27bed7e81f56a3c59f96d921af6d2190ebd708f"
+  }
+}
