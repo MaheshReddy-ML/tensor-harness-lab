@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -137,24 +138,35 @@ def render_replay(result: dict) -> str:
         )
     lines.extend(["", "  After = rendered citations", "  + gained    - lost"])
     if any("sources" in part["raw"] for part in result["splits"].values()):
-        lines.extend(
-            [
-                "",
-                "  Source selection by reply",
-                "  Split      View  Full Miss Extra  Dup  Unk  Bad",
-            ]
-        )
+        compact = interactive(sys.stdout) and shutil.get_terminal_size().columns < 56
+        lines.extend(["", "  Source selection by reply"])
+        if not compact:
+            lines.append("  Split      View   IDs  Full Miss Extra  Dup  Unk  Bad")
         for split, row in result["splits"].items():
             for arm, title in (("raw", "Raw"), ("rendered", "After")):
                 c = row[arm]["sources"]
-                lines.append(
-                    f"  {split:<10} {title:<5} {c['complete']:>4} {c['missing']:>4} {c['extra']:>5} {c['duplicate']:>4} {c['unknown']:>4} {c['unreadable']:>4}"
-                )
+                if compact:
+                    lines.extend(
+                        [
+                            f"  {split}  {title}",
+                            f"    IDs {c['exact_ids']}   Full {c['complete']}",
+                            f"    Miss {c['missing']}   Extra {c['extra']}",
+                            f"    Dup {c['duplicate']}   Unk {c['unknown']}",
+                            f"    Bad {c['unreadable']}",
+                        ]
+                    )
+                else:
+                    lines.append(
+                        f"  {split:<10} {title:<5} {c['exact_ids']:>4} {c['complete']:>4} {c['missing']:>4} {c['extra']:>5} {c['duplicate']:>4} {c['unknown']:>4} {c['unreadable']:>4}"
+                    )
         lines.extend(
             [
-                "  Full = exact IDs and retained excerpts",
-                "  Dup = repeated ID   Unk = ID outside context",
-                "  Bad = unreadable list   Defects can overlap",
+                "  IDs = exact citation set",
+                "  Full = IDs and excerpts match",
+                "  Dup = repeated ID",
+                "  Unk = ID outside context",
+                "  Bad = unreadable list",
+                "  Defects can overlap",
             ]
         )
     return "\n".join(lines)

@@ -18,6 +18,7 @@ _COMMANDS = {
     "/resume": ("[folder]", "Continue a fixture comparison", "Resume pack"),
     "/check": ("[folder]", "Check held-out improvement", "Check gains"),
     "/evidence": ("[folder]", "Replay saved citation checks", "Replay cites"),
+    "/sources": ("[folder]", "Check cited sources offline", "Check cites"),
     "/report": ("[folder]", "Review a saved result", "Read result"),
     "/help": ("", "Show commands", "Commands"),
     "/quit": ("", "Close this session", "Exit"),
@@ -242,7 +243,7 @@ def session(version: str, disabled: bool) -> None:
                     raise ValueError("Use /check PACK_FOLDER or start with /compare.")
                 print(render_check(pack_check(target)))
                 comparison = last = target
-            elif command == "/evidence":
+            elif command in ("/evidence", "/sources"):
                 from tempfile import TemporaryDirectory
 
                 from .evidence import load_evidence, replay_evidence
@@ -252,7 +253,9 @@ def session(version: str, disabled: bool) -> None:
                     with TemporaryDirectory() as tmp:
                         cases = _example(Path(tmp) / "example")
                         result = replay_evidence(
-                            load_evidence(cases), cases.parent / "replies.json"
+                            load_evidence(cases),
+                            cases.parent / "replies.json",
+                            sources=command == "/sources",
                         )
                     print("  Synthetic example")
                 else:
@@ -262,7 +265,9 @@ def session(version: str, disabled: bool) -> None:
                     ):
                         raise ValueError("Need cases.json + replies.json")
                     result = replay_evidence(
-                        load_evidence(path / "cases.json"), path / "replies.json"
+                        load_evidence(path / "cases.json"),
+                        path / "replies.json",
+                        sources=command == "/sources",
                     )
                 print(render_replay(result))
             elif command == "/report":

@@ -206,3 +206,30 @@ def test_evidence_session_and_private_read_only_replay(tmp_path):
     assert all(len(line) < 36 for line in text.splitlines())
     assert list(tmp_path.iterdir()) == [home]
     assert {p: p.read_bytes() for p in home.iterdir()} == before
+
+
+@pytest.mark.parametrize("width", [36, 56, 80])
+def test_sources_view_stays_read_only_and_fits_quoted_paths(tmp_path, width):
+    from tensor_harness_lab.evidence_cli import _example
+
+    folder = tmp_path / "saved set"
+    _example(folder)
+    before = {p: p.read_bytes() for p in folder.iterdir()}
+    text = session(
+        tmp_path,
+        "/sources",
+        "/sources missing",
+        '/sources "saved set"',
+        "/evidence",
+        color=False,
+        width=width,
+    )
+    assert text.count("Source selection by reply") == 2
+    assert text.count("IDs = exact citation set") == 2
+    assert text.count("Evidence replay") == 3
+    assert "cases.json" in text and "replies.json" in text
+    assert "regression" in text and "Full" in text and "Bad" in text
+    assert "Cedar" not in text and "green" not in text
+    assert all(len(line) < width for line in text.splitlines())
+    assert {p: p.read_bytes() for p in folder.iterdir()} == before
+    assert list(tmp_path.iterdir()) == [folder]
