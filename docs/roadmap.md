@@ -40,9 +40,9 @@ The 1.4.0 terminal added interactive commands, history and compact help. The nex
 
 ## Next experiments
 
-1. **Separate source selection from answering.** Use freshly licensed two-source tasks with human-checked evidence and unrelated regression cases. Lock the new families, controls, budgets and grading code first. Compare one source-selection intervention with the original instruction, explicit JSON request and short example. Score exact answers, complete support, extra citations and invalid output separately. Do not supply the correct source IDs at inference.
-2. **Check tool use separately.** On fresh ReAct families, count verified successes, invalid attempts, unnecessary retries and timeouts for a single proposed change. Compare against adaptive B and the strongest existing controls. Keep teacher assistance in development and evaluate the student independently.
-3. **Broaden CPU coverage.** Require another pinned checkpoint, output and latency checks, memory bounds, cancellation and rollback on each supported architecture before expanding the [experimental adapter](compatibility.md#experimental-cpu-adapter). Keep checkpoint stores separate.
+1. **Separate source selection from answering.** The [locked source-first comparison](../research/selection-results.md) used 60 new two-source questions and 24 unrelated cases. Both models lost verified answers. Keep the current instruction. Use [offline source counts](evidence.md#measure-source-selection) to distinguish complete evidence from correct answers. Require independent human review on fresh tasks before testing a separate retrieval step. Keep the correct IDs out of inference.
+2. **Check tool use separately.** On [24 fresh ReAct families](../research/tool-results.md), compact history reduced Qwen3 test retries but lost a verified answer. The dense run lost five unrelated successes and stopped during test. A [complete precondition comparison](../research/precondition-results.md) on both models gained four and five verified test answers but introduced per-case regressions. Keep adaptive B. Test future proposals on fresh tasks with the same preservation and cost limits.
+3. **Check CPU transfer.** The [two pinned CPU profiles](compatibility.md#larger-cpu-profile) passed inference, timing and memory checks, cancellation and rollback on macOS arm64 and Linux x86-64. Check quality on independent tasks before expanding the SDK-only adapter. Keep each numerical runtime and base in its own checkpoint store.
 
 For each model-facing change require a verified gain over each strong control on validation and independent test, no lost exact or verified answer, no new invalid attempts, no extra retries and predefined token and latency bounds. Report losses by model and task family, even if the combined score rises. Keep the prior behavior when any check fails. For engineering changes record a measurable usability, integrity or efficiency improvement and recheck existing behavior.
 
@@ -55,7 +55,7 @@ No model-facing default changes on the strength of a pilot.
 | Phase | Research question and integration | Evidence needed to proceed |
 |---|---|---|
 | A · Frozen harness | Can development failures guide better retention and compaction choices than equally budgeted random search? Use the existing text harness, local evidence studies, unchanged weights and a separate run directory. | [Pilot protocol](../research/rsi-protocol.md). Track each generation, unchanged FIFO and lexical controls, validation, unrelated losses and one sealed test. Require fresh, independently reviewed tasks before a capability claim. |
-| B · Cross-module | Do selection and adaptive reasoning interact? Use the planned source-selection study and separate fresh tool packs. Compare context alone, adaptive B alone, both and neither with equal student budgets. | Require gains over both components and strong controls, with no additional invalid actions, retries or lost successes. Test transfer on the independently qualified CPU backend. |
+| B · Cross-module | Do selection and adaptive reasoning interact? Use the source-selection results to design a separate study on fresh tool packs. Compare context alone, adaptive B alone, both and neither with equal student budgets. | Require gains over both components and strong controls, with no additional invalid actions, retries or lost successes. Test transfer on the independently qualified CPU backend. |
 | C · Weight studies | Only after explicit human authorization, allow a bounded existing WSP proposal against the frozen Phase B policy. Compare unchanged, policy-only, edit-only, joint and two norm-matched random edits. | Require native restoration, a pinned dense base, unrelated retention and gains over all corresponding controls on independent tasks. Preserve prior overlays and test rollback before any activation. Packed weights stay read-only. |
 | D · Meta-improvement | Does using earlier outcomes reduce the cost of finding a validated improvement on new studies? Freeze a selector, compare against the original selector, shuffled history and random search with matched budgets. | Hold out entire studies, count failed searches and report uncertainty across independent runs. Keep evaluation code, thresholds, budgets, permissions and approval outside the search space. This remains future work. |
 
@@ -68,3 +68,15 @@ completed with zero inherited changes from nine guided and nine random trials.
 The diagnostic compactions left test prompts unchanged. Before another
 evaluation, use new development material to check actual input changes,
 citation validity and unrelated baseline successes. Keep Phase A open.
+
+**Phase A development check.** The [input probe](rsi.md#check-development-inputs-before-search)
+found four settings that changed all 12 deliberately crowded prompts and two
+that changed none. Each fixed control verified 11 of 12 unrelated lookups and
+zero of 12 paired-source answers. [Development results](../research/probe-results.md)
+support checking source selection separately. Retain the current policies.
+
+**Annotated Phase A decision.** On [three disjoint reading sets](../research/pressure-results.md),
+35 of 72 diagnostic test comparisons changed the final input. Guided trials
+verified 14 of 72 validation answers and random trials 13. All 18 proposals
+failed screening. Keep the original parent. Independent review and a
+preservation win on fresh cases remain prerequisites for Phase B.

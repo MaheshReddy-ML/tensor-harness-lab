@@ -109,3 +109,38 @@ print(summary["splits"]["test"]["verified"])
 ```
 
 The adapter receives the question and documents. Keep labels and provenance out of the prompt. Binding a capture to a digest detects a mismatched dataset. It cannot prove that the supplied context is genuine or that the model was independent. Keep the model revision, harness, evaluation method and decision rules in a separate [experiment record](../research/independent-protocol.md).
+
+### Measure source selection
+
+An incorrect answer can cite all the right passages. Compare source choice
+separately on the same local replies, without another model call.
+
+```sh
+thlab evidence replay study/cases.json study/replies.json --sources --format text
+```
+
+Inside `thlab`, use `/sources` for a temporary example or `/sources "my study"`
+for a folder containing `cases.json` and `replies.json`. The view adapts to
+narrow terminals. **IDs** counts exact citation sets, while **Full** also
+requires all annotated excerpts. Use `/evidence` for verification alone.
+
+Omit `--format text` for the counts in `splits.<split>.raw.sources` and
+`splits.<split>.rendered.sources`. In Python, pass `sources=True` to
+`replay_evidence`. The default report and verification rules stay unchanged.
+
+| JSON field | Counts one reply when |
+|---|---|
+| `exact_ids` | The citation list names exactly the required IDs once each, in any order. |
+| `complete` | The IDs match and all annotated excerpts are in the actual retained context. |
+| `missing` | A readable list omits at least one required ID. |
+| `extra` | A readable list names at least one ID outside the required set. |
+| `duplicate` | A readable list repeats an ID. |
+| `unknown` | A readable list names an ID outside the retained context. |
+| `unreadable` | The reply lacks a nonempty list of nonblank ID strings in a strict JSON object within the grading limit. |
+
+Counts can overlap. A missing document can produce both an exact set of IDs
+and an unknown ID. An unreadable list is counted separately from missing IDs.
+Source checks ignore the answer, even when it is absent. The ordinary
+`invalid` and `verified` fields still apply to the whole response. In the
+starter, the regression reply selects its complete evidence but answers
+incorrectly. No individual source, question or reply is printed.

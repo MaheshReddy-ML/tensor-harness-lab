@@ -40,6 +40,12 @@ def trial(tmp_path, monkeypatch, *, missing=(), change="gain", fixture=False):
         def generate(self, tokens, cap):
             prompt = self.decode(tokens)
             candidate = "Plan the next subgoal" in prompt
+            if (
+                change == "shifted"
+                and '"history":[]' in prompt
+                and ("east" if candidate else "south") in prompt
+            ):
+                return Generation("invalid", 7, 0.1)
             success = "north" in prompt or (candidate and change != "tie")
             if candidate and change == "loss" and "regression north" in prompt:
                 success = False
@@ -60,6 +66,15 @@ def trial(tmp_path, monkeypatch, *, missing=(), change="gain", fixture=False):
         row = generate(student, task, policy, **kwargs)
         # Control elapsed time so scheduler jitter cannot change a test decision.
         row["seconds"] = 1.0
+        if change == "timeout" and task.locality and "south" in task.question:
+            row.update(
+                status="timeout" if policy.plan else "step_limit",
+                completed=False,
+                exact=False,
+                grounded=False,
+                first_pass=False,
+                answer=None,
+            )
         if policy.plan and task.locality:
             if change == "boundary":
                 row["seconds"] = 1.25
@@ -128,6 +143,8 @@ def command(directory, *flags):
         ("latency", (), "fail", "seconds limit"),
         ("tokens", (), "fail", "total_tokens limit"),
         ("error", (), "fail", "more raw invalid actions"),
+        ("shifted", (), "fail", "invalid attempts increased on 1 case"),
+        ("timeout", (), "fail", "new timeout on 1 case"),
         ("completion", (), "fail", "completed loss"),
         ("empty", (), "fail", "missing attempts"),
     ],
@@ -146,6 +163,12 @@ def test_check_saved_evidence(tmp_path, monkeypatch, change, missing, expected, 
             if expected == "fail"
             else result["missing"] + result["no_gain"]
         )
+    if change == "shifted":
+        for name, split in result["splits"].items():
+            assert split["verified"] == {"gained": 2, "lost": 0, "retained": 1}
+            assert "retries increased on 1 case" in result["failures"][name]
+            for field in ("raw_invalid", "retries", "invalid_rate"):
+                assert split["baseline"][field] == split["candidate"][field]
     if change == "guesses":
         pair = result["splits"]["validation"]
         assert pair["exact"]["gained"] == 2 and pair["verified"]["gained"] == 0
@@ -225,3 +248,33 @@ def test_check_entrypoint_keeps_adapter_limits(
         assert "No verified gain" in text
     else:
         assert "Both held-out splits improved" in text
+
+
+def test_reliability_deltas_match_by_identity_and_do_not_cancel():
+    from tensor_harness_lab.repair_stats import paired_regressions
+
+    def row(key, invalid, retries, status="finished"):
+        return {
+            "id": key,
+            "task_hash": key,
+            "category": "read",
+            "tool_dependent": True,
+            "locality": False,
+            "raw_invalid": invalid,
+            "retries": retries,
+            "status": status,
+        }
+
+    baseline = [row("one", 3, 3), row("two", 1, 0), row("three", 1, 1, "timeout")]
+    candidate = [row("three", 0, 0, "timeout"), row("one", 0, 0), row("two", 2, 1)]
+    assert paired_regressions(candidate, baseline) == {
+        "invalid": 1,
+        "retries": 1,
+        "timeouts": 0,
+    }
+    assert paired_regressions(list(reversed(baseline)), baseline) == dict.fromkeys(
+        ("invalid", "retries", "timeouts"), 0
+    )
+    candidate[2]["id"] = "three"
+    with pytest.raises(ValueError, match="matching"):
+        paired_regressions(candidate, baseline)
