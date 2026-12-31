@@ -1,0 +1,105 @@
+{
+  "model": {
+    "name": "Qwen/Qwen3-1.7B-MLX-4bit",
+    "revision": "21457c6f51ed54a7c16e988c0844db973815c137",
+    "fingerprint": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81"
+  },
+  "seeds": {
+    "101": {
+      "data": {
+        "cases": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 8
+        },
+        "families": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 2
+        },
+        "sources": 3,
+        "sha256": "8e4aec9b0e0471bc112fd2c9f1bff4c5e4e25dd10a1fe927e4e04f693ef6600e"
+      },
+      "plan_digest": "fa701d7f2cb6fc546bb9a4c3da8d9aecd652b51ba87c7adf2c98449f4a76995e"
+    },
+    "211": {
+      "data": {
+        "cases": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 8
+        },
+        "families": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 2
+        },
+        "sources": 3,
+        "sha256": "0271b7a289edfdfef06892743bfb166ef4c066b915257fecba7078a1fdf82f22"
+      },
+      "plan_digest": "39a2529c5701bfba6f9eb4e4047ba29704f4ba0f52e212228a7ff66bf2f30645"
+    },
+    "307": {
+      "data": {
+        "cases": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 8
+        },
+        "families": {
+          "dev": 8,
+          "validation": 24,
+          "test": 12,
+          "regression": 2
+        },
+        "sources": 3,
+        "sha256": "f73711e0625fd72cd12e4ebdb42f097efae1b61d2d8a0bf3ba8b9c753d4f1b05"
+      },
+      "plan_digest": "8e98b566d5dd7c66e29c212b2e07717fddec201e6d346e0b7c90732659fb279b"
+    }
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "tensor-harness-lab": "1.7.0",
+      "mlx": "0.32.5",
+      "mlx-lm": "0.31.3",
+      "numpy": "2.5.5",
+      "transformers": "5.26.0",
+      "tokenizers": "0.23.3"
+    },
+    "code": {
+      "rsi/__init__.py": "101e04e3ce8981f53efcb1c7cbb4e6624fd86280ff53fc535e1417b86285105d",
+      "rsi/cli.py": "0db43dee7d27e714bfd4fc007b655038cfb05cf9aaf857d433331010f2e1b388",
+      "rsi/evaluation.py": "ba34f4ddf56d326db657d5da25ff748556254b3e31489a1fa79c7b50e6c90ca4",
+      "rsi/experiment.py": "e453ac8263da796a9b7ea20ed64d89de5bdfa894469faa621d103c7d5a98614c",
+      "rsi/journal.py": "a3b575cbf69aacab12794f5e28bbb6a8c7a597b870cee0168cb5c36828e8968f",
+      "rsi/policy.py": "36c0d12bb18c96e7f70ab71d969469b4b766c5292a50943f60462bac6955afce",
+      "rsi/probe.py": "34f7fa33966dc0b252dc493e89e9ee1696312cce731769f726e4b116b29cbd68",
+      "rsi/study.py": "cda5efe4964a266e972a72819080cd85a79b34a4b7a6c7fe0f04c67d4d704906",
+      "backend.py": "1f632ed91348f3d18b30c5ba9eb41ad80537cc42330d827a734a0fb6dbb85087",
+      "harness.py": "01d278c45e67eb3767b36c04d27bed7e81f56a3c59f96d921af6d2190ebd708f",
+      "citation_format.py": "a26b95136b940207732d59ba4d238e3cce211337849a22f8ea56912d4cd1fae8",
+      "evidence.py": "cfacd1686ee700f817b1a62d6b8b1eaf99e7dcffe49e27df6e27172c2fe027a6",
+      "storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c"
+    }
+  },
+  "sha256": {
+    "audit_pressure.py": "f26373ea0a8704c9b8840f8c7409797067ef0175885cb8f54d2ffd48abbe2141",
+    "prepare_pressure.py": "b94889a3486b0c223f1098424712b2d4fbfd32389489cb863668c55f4cc0c645",
+    "pressure-protocol.md": "783c68850d78389551655f17297eb80298389118095cfe6f392c818fc18d379b",
+    "audit_rsi.py": "dce29a994f138d30410ae15844103a4fb0ac13bac4823817ecfdeca6cef2372d",
+    "rsi_prompts.py": "46b342ecd7cf2f98f7729c58a58119605a32cbf6a4d6f5841174942eb7ef9ef2",
+    "prepare_independent.py": "b676bb6317670b9aded72e1d3310ae88ffe943a449658c8c92555f6671659509",
+    "prepare_selection.py": "010b0c5ea5aaaa2e144fb326d0ab8f897973d72ffa67809863296f5b2b4eddb0",
+    "selection-lock.json": "8ab2b0dfac9fbceb20ae798ff8b078a5d7b69d70f409bfbe26b44c953d7de5b4",
+    "independent-lock.json": "0fd04090639f163cf29a068b3839c29a9423aecc53f1200af3c178cd7cf894db",
+    "rsi-protocol.md": "32f052ccb3b93a9190a82d5049fd5c732e9406a8881e3b44a4a1b31763341e85"
+  }
+}

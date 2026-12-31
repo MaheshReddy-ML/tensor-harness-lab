@@ -5,7 +5,8 @@ evidence when its next context policy depends on measurements from earlier
 generations? The unit of change is a named policy in a private research run.
 There is no training, code generation, external teacher or deployment step.
 
-[Read the three-seed pilot and generation log](../research/rsi-results.md).
+[Read the first generation log](../research/rsi-results.md) and the
+[annotated follow-up](../research/pressure-results.md).
 Guided and random trials each verified 3 of 72 validation answers, tying
 both fixed controls. The original lexical parent survived all three rounds
 in each run.
@@ -34,9 +35,10 @@ is no need to change them to study a teacher-free, multi-generation search.
   six verified answers in 32 confirmation cases. [Passage selection](../research/window-results.md)
   retained more excerpts without a verified gain. [Independent prompt tests](../research/independent-results.md)
   lost protected answers on two models. Prior cases stay out of this search.
-- Fresh human-checked source selection, separate tool-use studies and broader
-  CPU coverage remain open on the [same roadmap](roadmap.md). The pilot uses
-  new generated examples and cannot complete any of those milestones.
+- The [same roadmap](roadmap.md) records the separate source, tool-use and
+  CPU results. The first pilot used generated cases. The annotated follow-up
+  uses new questions with upstream labels and still needs independent review
+  for any capability claim.
 
 ## Components and boundaries
 

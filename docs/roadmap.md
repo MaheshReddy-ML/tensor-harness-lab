@@ -55,7 +55,7 @@ No model-facing default changes on the strength of a pilot.
 | Phase | Research question and integration | Evidence needed to proceed |
 |---|---|---|
 | A · Frozen harness | Can development failures guide better retention and compaction choices than equally budgeted random search? Use the existing text harness, local evidence studies, unchanged weights and a separate run directory. | [Pilot protocol](../research/rsi-protocol.md). Track each generation, unchanged FIFO and lexical controls, validation, unrelated losses and one sealed test. Require fresh, independently reviewed tasks before a capability claim. |
-| B · Cross-module | Do selection and adaptive reasoning interact? Use the planned source-selection study and separate fresh tool packs. Compare context alone, adaptive B alone, both and neither with equal student budgets. | Require gains over both components and strong controls, with no additional invalid actions, retries or lost successes. Test transfer on the independently qualified CPU backend. |
+| B · Cross-module | Do selection and adaptive reasoning interact? Use the source-selection results to design a separate study on fresh tool packs. Compare context alone, adaptive B alone, both and neither with equal student budgets. | Require gains over both components and strong controls, with no additional invalid actions, retries or lost successes. Test transfer on the independently qualified CPU backend. |
 | C · Weight studies | Only after explicit human authorization, allow a bounded existing WSP proposal against the frozen Phase B policy. Compare unchanged, policy-only, edit-only, joint and two norm-matched random edits. | Require native restoration, a pinned dense base, unrelated retention and gains over all corresponding controls on independent tasks. Preserve prior overlays and test rollback before any activation. Packed weights stay read-only. |
 | D · Meta-improvement | Does using earlier outcomes reduce the cost of finding a validated improvement on new studies? Freeze a selector, compare against the original selector, shuffled history and random search with matched budgets. | Hold out entire studies, count failed searches and report uncertainty across independent runs. Keep evaluation code, thresholds, budgets, permissions and approval outside the search space. This remains future work. |
 
@@ -74,3 +74,9 @@ found four settings that changed all 12 deliberately crowded prompts and two
 that changed none. Each fixed control verified 11 of 12 unrelated lookups and
 zero of 12 paired-source answers. [Development results](../research/probe-results.md)
 support checking source selection separately. Retain the current policies.
+
+**Annotated Phase A decision.** On [three disjoint reading sets](../research/pressure-results.md),
+35 of 72 diagnostic test comparisons changed the final input. Guided trials
+verified 14 of 72 validation answers and random trials 13. All 18 proposals
+failed screening. Keep the original parent. Independent review and a
+preservation win on fresh cases remain prerequisites for Phase B.

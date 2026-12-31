@@ -163,7 +163,9 @@ From a source checkout, [check development inputs](docs/rsi.md#check-development
 with `thlab rsi probe FILE --model MODEL`. By default this compares final prompt
 tokens without generating answers. The [first pilot](research/rsi-results.md)
 rejected all 18 proposals. Compactions were logged, yet test inputs stayed
-identical. [Compare guided and random search](docs/rsi.md) in a separate
+identical. In an [annotated follow-up](research/pressure-results.md),
+35 of 72 test inputs changed. Neither strategy passed screening.
+[Compare guided and random search](docs/rsi.md) in a separate
 local history with frozen weights.
 
 ## Measured results
