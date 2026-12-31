@@ -26,6 +26,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
     )
     replay.add_argument("dataset", type=Path)
     replay.add_argument("replies", type=Path)
+    replay.add_argument(
+        "--sources",
+        action="store_true",
+        help="measure source selection even when the answer is wrong",
+    )
     for sub in (start, validate, replay):
         sub.add_argument("--format", choices=("json", "text"), default="json")
 
@@ -131,6 +136,27 @@ def render_replay(result: dict) -> str:
             f" {pair['gained']:>4} {pair['lost']:>4}"
         )
     lines.extend(["", "  After = rendered citations", "  + gained    - lost"])
+    if any("sources" in part["raw"] for part in result["splits"].values()):
+        lines.extend(
+            [
+                "",
+                "  Source selection by reply",
+                "  Split      View  Full Miss Extra  Dup  Unk  Bad",
+            ]
+        )
+        for split, row in result["splits"].items():
+            for arm, title in (("raw", "Raw"), ("rendered", "After")):
+                c = row[arm]["sources"]
+                lines.append(
+                    f"  {split:<10} {title:<5} {c['complete']:>4} {c['missing']:>4} {c['extra']:>5} {c['duplicate']:>4} {c['unknown']:>4} {c['unreadable']:>4}"
+                )
+        lines.extend(
+            [
+                "  Full = exact IDs and retained excerpts",
+                "  Dup = repeated ID   Unk = ID outside context",
+                "  Bad = unreadable list   Defects can overlap",
+            ]
+        )
     return "\n".join(lines)
 
 
@@ -139,7 +165,9 @@ def execute(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
         if args.stage == "init":
             result = load_evidence(_example(args.directory)).summary()
         elif args.stage == "replay":
-            result = replay_evidence(load_evidence(args.dataset), args.replies)
+            result = replay_evidence(
+                load_evidence(args.dataset), args.replies, sources=args.sources
+            )
         else:
             result = load_evidence(args.dataset, against=args.against).summary()
     except FileExistsError:

@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/torch-cpu.yml
       - .github/qwen2.5-0.5b.sha256
+      - src/tensor_harness_lab/qwen2.5-1.5b.sha256
       - examples/torch_cpu_smoke.py
       - examples/mlx_smoke.py
       - src/tensor_harness_lab/torch_cpu.py
@@ -14,6 +15,7 @@ on:
     paths:
       - .github/workflows/torch-cpu.yml
       - .github/qwen2.5-0.5b.sha256
+      - src/tensor_harness_lab/qwen2.5-1.5b.sha256
       - examples/torch_cpu_smoke.py
       - examples/mlx_smoke.py
       - src/tensor_harness_lab/torch_cpu.py
@@ -23,11 +25,22 @@ permissions:
 
 jobs:
   cpu:
-    name: Linux x86-64 CPU
+    name: Linux x86-64 CPU (${{ matrix.profile }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: "0.5B"
+            revision: 7ae557604adf67be50417f59c2c2f167def9a775
+            manifest: .github/qwen2.5-0.5b.sha256
+          - profile: "1.5B"
+            revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+            manifest: src/tensor_harness_lab/qwen2.5-1.5b.sha256
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
+      PROFILE: ${{ matrix.profile }}
       HF_HUB_DISABLE_TELEMETRY: "1"
       HF_HUB_OFFLINE: "1"
     steps:
@@ -48,15 +61,16 @@ jobs:
           .venv/bin/python -c 'import torch; assert torch.version.cuda is None'
       - name: Verify the pinned public checkpoint
         env:
-          REVISION: 7ae557604adf67be50417f59c2c2f167def9a775
+          REVISION: ${{ matrix.revision }}
+          MANIFEST: ${{ matrix.manifest }}
         run: |
           mkdir "$RUNNER_TEMP/qwen"
           cd "$RUNNER_TEMP/qwen"
           while read -r digest file; do
             curl --fail --silent --show-error --location --proto '=https' --retry 2 \
               --max-time 360 --output "$file" \
-              "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/$REVISION/$file"
-          done < "$GITHUB_WORKSPACE/.github/qwen2.5-0.5b.sha256"
-          sha256sum --strict --check "$GITHUB_WORKSPACE/.github/qwen2.5-0.5b.sha256"
+              "https://huggingface.co/Qwen/Qwen2.5-$PROFILE-Instruct/resolve/$REVISION/$file"
+          done < "$GITHUB_WORKSPACE/$MANIFEST"
+          sha256sum --strict --check "$GITHUB_WORKSPACE/$MANIFEST"
       - name: Check inference, activation, cancellation, edit and rollback offline
-        run: .venv/bin/python examples/torch_cpu_smoke.py "$RUNNER_TEMP/qwen"
+        run: .venv/bin/python examples/torch_cpu_smoke.py "$RUNNER_TEMP/qwen" --profile "$PROFILE"

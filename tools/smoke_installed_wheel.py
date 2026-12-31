@@ -32,13 +32,39 @@ def smoke(artifact: Path) -> None:
         )
         env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
         entrypoint = environment / "bin" / "thlab"
-        for command in ("campaign", "repair"):
+        for command, action in (
+            ("campaign", "status"),
+            ("repair", "status"),
+            ("rsi", "probe"),
+        ):
             subprocess.run(
-                [entrypoint, command, "status", "--help"],
+                [entrypoint, command, action, "--help"],
                 cwd=root,
                 env=env,
                 check=True,
                 capture_output=True,
+            )
+        # The optional CPU adapter needs its pins even when built from an sdist.
+        manifest = "qwen2.5-1.5b.sha256"
+        installed = subprocess.run(
+            [
+                environment / "bin" / "python",
+                "-c",
+                (
+                    "from importlib.resources import files; import sys; "
+                    "sys.stdout.buffer.write((files('tensor_harness_lab') / sys.argv[1]).read_bytes())"
+                ),
+                manifest,
+            ],
+            check=False,
+            cwd=root,
+            env=env,
+            capture_output=True,
+        )
+        source = Path(__file__).resolve().parents[1] / "src" / "tensor_harness_lab"
+        if installed.returncode or installed.stdout != (source / manifest).read_bytes():
+            raise RuntimeError(
+                "Installed CPU manifest is missing or differs from the source"
             )
         store = root / "joint" / "checkpoints"
 
@@ -66,15 +92,32 @@ def smoke(artifact: Path) -> None:
             or cli("evidence", "validate", evidence / "cases.json") != summary
         ):
             raise RuntimeError("Installed evidence dataset failed preflight")
-        playback = cli(
-            "evidence", "replay", evidence / "cases.json", evidence / "replies.json"
+        replay = (
+            "evidence",
+            "replay",
+            evidence / "cases.json",
+            evidence / "replies.json",
         )
+        playback = cli(*replay)
         if (
             playback["sha256"] != summary["sha256"]
             or playback["splits"]["validation"]["verified"]["gained"] != 1
             or playback["splits"]["regression"]["rendered"]["verified"] != 0
         ):
             raise RuntimeError("Installed evidence replay disagrees with the fixture")
+        annotated = cli(*replay, "--sources")
+        rows = annotated["splits"]
+        if (
+            rows["validation"]["raw"]["sources"]["unreadable"] != 1
+            or rows["validation"]["rendered"]["sources"]["complete"] != 1
+            or rows["regression"]["raw"]["sources"]["complete"] != 1
+        ):
+            raise RuntimeError("Installed source counts disagree with the fixture")
+        for row in rows.values():
+            for view in ("raw", "rendered"):
+                del row[view]["sources"]
+        if annotated != playback:
+            raise RuntimeError("Source diagnostics changed the existing replay grades")
         # Exercise the optional planner without installing MLX or using a model.
         study = json.loads((evidence / "cases.json").read_bytes())
         study["splits"]["validation"].append(
