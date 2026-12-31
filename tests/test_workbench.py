@@ -233,3 +233,33 @@ def test_sources_view_stays_read_only_and_fits_quoted_paths(tmp_path, width):
     assert all(len(line) < width for line in text.splitlines())
     assert {p: p.read_bytes() for p in folder.iterdir()} == before
     assert list(tmp_path.iterdir()) == [folder]
+
+
+def test_read_private_search_prefix_and_refuse_damaged_history(tmp_path):
+    from tensor_harness_lab.rsi import journal
+
+    folder = tmp_path / "my search"
+    folder.mkdir()
+    journal.append(
+        folder, [], "lock", {"initial": "lexical-0", "private": "case secret"}
+    )
+    saved = {p: p.read_bytes() for p in folder.iterdir()}
+    text = session(
+        tmp_path,
+        '/report "my search"',
+        "/report",
+        color=False,
+        width=36,
+        encoding="ascii",
+    )
+    assert text.count("Frozen context search") == 2
+    assert text.count("Incomplete") == 2
+    assert "lexical-0" in text and "case secret" not in text
+    assert all(len(line) < 36 for line in text.splitlines())
+    assert {p: p.read_bytes() for p in folder.iterdir()} == saved
+    entry = folder / "0000.json"
+    entry.chmod(0o600)
+    entry.write_bytes(entry.read_bytes().replace(b"lexical-0", b"lexical-1"))
+    failure = session(tmp_path, '/report "my search"', "/help", color=False)
+    assert "damaged" in failure and "lexical-1" not in failure
+    assert "Frozen context search" not in failure and "/demo" in failure

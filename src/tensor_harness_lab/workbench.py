@@ -109,6 +109,39 @@ def _path(text: str) -> Path:
     return path
 
 
+def _search_report(directory: Path) -> None:
+    """Summarize a verified journal without replaying test or offering activation."""
+    from .rsi.policy import Context
+    from .rsi.study import report
+
+    result = report(directory)
+    active = result["active"]
+    if active not in Context.controls + Context.candidates:
+        raise ValueError("Unknown context policy in saved run")
+    print(paint("  Frozen context search", LAVENDER))
+    print(f"  Stage   {result['stage']}")
+    print(f"  Active  {active}")
+    print(f"  Rounds  {len(result['generations'])}")
+    test = result["test"]
+    if test is None:
+        print("  Incomplete. Approval blocked.")
+        return
+    for name in ("guided", "random"):
+        if result["seal"][name]["diagnostic"]:
+            print(f"  {name.capitalize()} trial is diagnostic")
+    if result["stage"] == "rollback":
+        print("  Original policy restored.")
+    elif result["stage"] == "approve":
+        print("  Local approval recorded.")
+    elif result["eligible"]:
+        print("  Eligible for human review.")
+    else:
+        print("  Approval blocked.")
+    used = test["used"]
+    print(f"  Calls   {int(used['calls']):,}")
+    print(f"  Tokens  {int(used['tokens']):,}")
+
+
 def _report(directory: Path) -> None:
     if (directory / "pack.json").is_file():
         from .pack import pack_report
@@ -119,6 +152,8 @@ def _report(directory: Path) -> None:
             + shlex.quote(str(directory))
             + " --format markdown"
         )
+    elif (directory / "0000.json").is_file() and not (directory / "run.json").is_file():
+        _search_report(directory)
     else:
         from .reporting import render_decisions, summarize_run
 
