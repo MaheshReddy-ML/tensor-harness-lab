@@ -60,6 +60,10 @@ The [compact history comparison](../research/tool-results.md) illustrates
 the per-case rule. Total test retries fell by ten on Qwen3, yet one question
 needed more retries and one previously verified answer was lost.
 
+In the [installed precondition study](../research/precondition-results.md),
+both models gained verified test answers. On Qwen2.5 the total number
+of retries stayed at nine, masking increases on two questions.
+
 ## Python
 
 ```python
