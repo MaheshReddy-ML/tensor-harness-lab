@@ -1,0 +1,152 @@
+{
+  "pack": "535d2fd8b1f7488d03c0753897b59a5b6051474754c6268b7f9ab0b238ad5f38",
+  "summary": {
+    "cases": {
+      "dev": 12,
+      "validation": 24,
+      "regression": 12,
+      "test": 24
+    },
+    "primary": "verified",
+    "context": 2048,
+    "steps": 8,
+    "tools": [
+      "lookup",
+      "calculate"
+    ]
+  },
+  "models": {
+    "dense": {
+      "name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "fingerprint": "005264191911bc1b5c06fdba29d5297f3a3cc9823aa5169b7b0c645980981868"
+    },
+    "packed": {
+      "name": "Qwen/Qwen3-1.7B-MLX-4bit",
+      "revision": "21457c6f51ed54a7c16e988c0844db973815c137",
+      "fingerprint": "fa2552228f6aae1f3ad15a640f85e874ca828e202d0466092ad44c62f344cb81"
+    }
+  },
+  "arms": {
+    "standard": {
+      "adaptive": false,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": false,
+      "strict": true,
+      "max_steps": 8,
+      "schema": false,
+      "normalize": false,
+      "feedback": false,
+      "preconditions": false,
+      "retry_limit": 8,
+      "finish_feedback": false
+    },
+    "adaptive": {
+      "adaptive": true,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": false,
+      "strict": true,
+      "max_steps": 8,
+      "schema": false,
+      "normalize": false,
+      "feedback": false,
+      "preconditions": false,
+      "retry_limit": 8,
+      "finish_feedback": false
+    },
+    "finish_feedback": {
+      "adaptive": true,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": false,
+      "strict": true,
+      "max_steps": 8,
+      "schema": false,
+      "normalize": false,
+      "feedback": false,
+      "preconditions": false,
+      "retry_limit": 8,
+      "finish_feedback": true
+    },
+    "normalize": {
+      "adaptive": true,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": false,
+      "strict": true,
+      "max_steps": 8,
+      "schema": false,
+      "normalize": true,
+      "feedback": false,
+      "preconditions": false,
+      "retry_limit": 8,
+      "finish_feedback": false
+    },
+    "preconditions": {
+      "adaptive": true,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": false,
+      "strict": true,
+      "max_steps": 8,
+      "schema": false,
+      "normalize": false,
+      "feedback": false,
+      "preconditions": true,
+      "retry_limit": 8,
+      "finish_feedback": false
+    },
+    "compact": {
+      "adaptive": true,
+      "plan": false,
+      "verify": false,
+      "recover": true,
+      "evidence_first": false,
+      "compact": true,
+      "strict": true,
+      "max_steps": 8,
+      "schema": false,
+      "normalize": false,
+      "feedback": false,
+      "preconditions": false,
+      "retry_limit": 8,
+      "finish_feedback": false
+    }
+  },
+  "python": "3.14.6",
+  "packages": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.31.3",
+    "numpy": "2.5.5",
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3"
+  },
+  "sha256": {
+    "research/tool_tasks.py": "6a331623af93760c7160076f9a7a72fac36b4dca6ff97e3671d78a878c26c3dc",
+    "research/tool_study.py": "64ef6f7db2fbca93b0b18cbcd1b57de92847fe69829ac54ff73344b0464e9d0f",
+    "research/compare_tools.py": "e30344275889f8130a3dd5af9b676a6ba0f61b1ffee82024b10f51c6ed397217",
+    "research/compare_independent.py": "57b599bbfa959741cc889ed929b1274366f51b5a17a0a402fcf23945127b022b",
+    "research/tool-protocol.md": "18f9d24e3e60aeda4690f93d7e3ea973fc8cafaa0b1ca94243f7f618cc1c7701",
+    "src/tensor_harness_lab/react.py": "33f14381ef988438816fc06ce7acda79cf84ad16a3bf6474982408796ea72291",
+    "src/tensor_harness_lab/pack.py": "c5bac6239d0ac6de28b1186e781ca0d962badbf032e1b24f7dcf311056f6b3ec",
+    "src/tensor_harness_lab/repair_stats.py": "722835722aff66f9481f662d037680bedb87205661a80d842ebbb08c54ff0273",
+    "src/tensor_harness_lab/repair_tasks.py": "46f868ba84626e070e032e0a816a47bc7afb498bb20d450583e97c4497d76da4",
+    "src/tensor_harness_lab/episodes.py": "fc9983e43522f95899f01f970f914ecf337721584b3143397c5e96e3745eb167",
+    "src/tensor_harness_lab/astra.py": "c9735414cc06c7e4c56185c78875e9219f90a9c96b6881b47d1047396b7956ff",
+    "src/tensor_harness_lab/storage.py": "677211b18781cca53e278943f14a1bd69b0c5c3567c9c403396811b96bba997c",
+    "src/tensor_harness_lab/backend.py": "1f632ed91348f3d18b30c5ba9eb41ad80537cc42330d827a734a0fb6dbb85087",
+    "src/tensor_harness_lab/harness.py": "01d278c45e67eb3767b36c04d27bed7e81f56a3c59f96d921af6d2190ebd708f"
+  }
+}
