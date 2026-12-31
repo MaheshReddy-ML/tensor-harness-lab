@@ -99,3 +99,61 @@ def test_repeated_rejection_requires_consecutive_identical_tool_errors(design):
         )
         == 1
     )
+
+
+def test_interrupted_study_excludes_the_entire_unfinished_split(design, tmp_path):
+    from audit_tools import interrupted
+    from tool_study import LOCK, schedule, sha
+
+    from tensor_harness_lab.storage import digest_json, write_json
+
+    class Simple(ToyStudent):
+        def fingerprint(self):
+            return lock["models"]["dense"]["fingerprint"]
+
+        def generate(self, tokens, cap):
+            raw = '{"action":"finish","answer":"22","summary":"fixture"}'
+            return Generation(raw, len(raw), 0.1, 1)
+
+    lock, pack, arms = design
+    start = {"model": "dense", "lock": sha(LOCK), "warmup": {"calls": 1, "tokens": 10}}
+    folder = tmp_path / "dense"
+    folder.mkdir()
+    write_json(folder / "start.json", start)
+    hashes = []
+    count = len(pack.splits["dev"]) * len(arms) + 2
+    for i, (_, task, arm) in enumerate(list(schedule(pack, arms))[:count]):
+        row = run_task(Simple(), task, arms[arm], trace=True)
+        row["step_accuracy"] = episodes.step_accuracy(task, row)
+        row["verified"] = verified(row)
+        row["seconds"] = 1.0
+        write_json(folder / f"episode-{i:04}.json", row)
+        hashes.append(digest_json(row))
+    pin = {
+        "model": "dense",
+        "lock": sha(LOCK),
+        "start": digest_json(start),
+        "count": count,
+        "digest": digest_json(hashes),
+    }
+    result = interrupted(tmp_path, pin)
+    assert result["rejected"] and not result["complete"]
+    assert set(result["splits"]) == {"dev"}
+    assert result["used"]["calls"] == 1 + count
+    assert result["excluded_splits"] == ["regression", "test", "validation"]
+    assert not (folder / "complete.json").exists()
+    with pytest.raises(ValueError, match="digest"):
+        interrupted(tmp_path, pin | {"digest": "other"})
+    with pytest.raises(ValueError, match="Wrong interrupted"):
+        interrupted(tmp_path, pin | {"start": "other"})
+    (folder / "complete.json").write_text("{}")
+    with pytest.raises(ValueError, match="Wrong interrupted"):
+        interrupted(tmp_path, pin)
+    (folder / "complete.json").unlink()
+    last = folder / f"episode-{count - 1:04}.json"
+    last.write_text((folder / "episode-0000.json").read_text())
+    with pytest.raises(ValueError, match="Invalid episode"):
+        interrupted(tmp_path, pin)
+    last.unlink()
+    with pytest.raises(ValueError, match="noncontiguous"):
+        interrupted(tmp_path, pin)
