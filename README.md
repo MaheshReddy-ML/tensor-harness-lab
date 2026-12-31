@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/ci.yml"><img src="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="docs/compatibility.md#linux-cpu-conformance"><img src="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/torch-cpu.yml/badge.svg?branch=QA&amp;event=push" alt="Latest Linux CPU conformance check on QA"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-517b9c" alt="Apache 2.0 license"></a>
   <a href="https://huggingface.co/spaces/Mahesh1718/tensor-harness-playground"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg" alt="Open the interactive playground on Hugging Face Spaces"></a>
   <a href="https://huggingface.co/datasets/Mahesh1718/tensor-harness-benchmarks"><img src="https://img.shields.io/badge/Hugging%20Face-Benchmarks-ffce45" alt="Browse benchmark data on Hugging Face"></a>
@@ -90,7 +91,7 @@ Start `thlab` in a writable directory. No files are created until you choose an 
 
 Edit the JSON file before validating to use your own cases. The session remembers the last pack and result until you quit. Quote paths containing spaces. The default paths are `trial`, `cases.json` and `comparison`. Choose fresh paths for new work. Use `/resume FOLDER` to continue a matching fixture comparison after `/validate FILE`. The session uses the offline fixture. For local models, use the explicit commands below.
 
-Type `/evidence` to replay a synthetic citation study without a model, or `/evidence study` for a [local capture](docs/evidence.md#replay-saved-replies). Use `/help` to see shortcuts. Where Python readline is available, Tab completes commands and Up recalls previous input. Ctrl-C cancels the current action and Ctrl-D at an empty prompt exits. Set `NO_COLOR=1` to omit colors or use `thlab --no-animation` for static output. Piping the bare command prints help and exits.
+Type `/evidence` to replay a synthetic citation study without a model, or `/evidence study` for a [local capture](docs/evidence.md#replay-saved-replies). Use `/sources` or `/sources study` to check the same citations independently of the answers. Use `/report FOLDER` to inspect a saved context search, paired comparison or demo. Type `/help` for all commands. Where Python readline is available, Tab completes commands and Up recalls previous input. Ctrl-C cancels the current action and Ctrl-D at an empty prompt exits. Set `NO_COLOR=1` to omit colors or use `thlab --no-animation` for static output. Piping the bare command prints help and exits.
 
 ## Try your own cases
 
@@ -163,7 +164,9 @@ From a source checkout, [check development inputs](docs/rsi.md#check-development
 with `thlab rsi probe FILE --model MODEL`. By default this compares final prompt
 tokens without generating answers. The [first pilot](research/rsi-results.md)
 rejected all 18 proposals. Compactions were logged, yet test inputs stayed
-identical. [Compare guided and random search](docs/rsi.md) in a separate
+identical. In an [annotated follow-up](research/pressure-results.md),
+35 of 72 test inputs changed. Neither strategy passed screening.
+[Compare guided and random search](docs/rsi.md) in a separate
 local history with frozen weights.
 
 ## Measured results

@@ -511,3 +511,19 @@ def test_read_only_context_and_reasoning_observations(tmp_path, student):
     (episodes / "episode-0000.json").unlink()
     with pytest.raises(ValueError):
         react_comparisons(episodes)
+
+
+def test_workbench_reads_sealed_run_without_retesting(tmp_path, student, capsys):
+    from tensor_harness_lab.workbench import _report
+
+    directory = tmp_path / "search"
+    result = study.run(
+        dataset(tmp_path), directory, tmp_path, limits=Limits(patience=1)
+    )
+    calls = student.calls
+    _report(directory)
+    text = capsys.readouterr().out
+    assert "Frozen context search" in text
+    assert "Approval blocked" in text and "lexical-0" in text
+    assert "diagnostic" in text.lower() and "private" not in text
+    assert student.calls == calls and study.report(directory) == result

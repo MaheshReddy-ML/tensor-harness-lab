@@ -2,13 +2,15 @@
 
 ## Unreleased
 
+- Inspect saved searches with [`/report`](docs/rsi.md#read-a-decision-and-restore-a-checkpoint) and compare citation sets with [`/sources`](docs/evidence.md#measure-source-selection) in narrow terminals (#96).
+
 - Measure [source choice](docs/evidence.md#measure-source-selection) independently of answer correctness with `thlab evidence replay --sources` (#87). The [two-model study](research/selection-results.md) rejected the source-first prompt.
 
 - Add a [pinned 1.5B CPU profile](docs/compatibility.md#larger-cpu-profile) behind an explicit SDK option and measure both CPU sizes against memory and latency bounds (#88).
 
 - Block per-case increases in invalid attempts, retries and new timeouts in [`thlab pack check`](docs/packs.md#check-for-improvement) (#89). Previously passing packs can now fail when totals hid a regression. Stored episodes and descriptive reports are unchanged. See the [six-policy comparison and interruption audit](research/tool-results.md) (#95).
 
-- Check final development inputs and fixed control results before spending a search budget with [`thlab rsi probe`](docs/rsi.md#check-development-inputs-before-search) (#85).
+- Check final development inputs and fixed control results before spending a search budget with [`thlab rsi probe`](docs/rsi.md#check-development-inputs-before-search) (#85). The [annotated follow-up](research/pressure-results.md) found measurable input changes and rejected all proposals (#93).
 
 ## 1.7.0
 
