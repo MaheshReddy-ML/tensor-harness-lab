@@ -1,0 +1,783 @@
+{
+  "dense": {
+    "decision": {
+      "status": "fail",
+      "fixture": false,
+      "max_cost_ratio": 1.25,
+      "missing": [],
+      "no_gain": [
+        "validation"
+      ],
+      "failures": {
+        "validation": [
+          "more raw invalid actions",
+          "invalid_rate threshold",
+          "retries threshold",
+          "invalid attempts increased on 4 cases",
+          "retries increased on 4 cases"
+        ],
+        "regression": [
+          "invalid attempts increased on 1 case",
+          "retries increased on 1 case"
+        ],
+        "test": [
+          "invalid attempts increased on 2 cases",
+          "retries increased on 2 cases"
+        ]
+      },
+      "splits": {
+        "dev": {
+          "baseline": {
+            "n": 8,
+            "exact": 2,
+            "grounded": 2,
+            "verified": 2,
+            "completed": 8,
+            "attempted_actions": 28,
+            "raw_invalid": 7,
+            "invalid_rate": 0.25,
+            "rejected_calls": 7,
+            "executed_invalid": 0,
+            "retries": 7,
+            "total_tokens": 5462,
+            "seconds": 26.780430417027674,
+            "peak_gib": 3.1354792527854443,
+            "tokens_per_verified": 2731.0,
+            "seconds_per_verified": 13.390215208513837,
+            "tokens_per_completed": 682.75,
+            "diagnostics": {
+              "check_observation": 4,
+              "incorrect_answer": 6,
+              "incorrect_arguments": 3,
+              "invalid_generation": 3,
+              "missing_evidence": 6,
+              "premature_termination": 6,
+              "repetition": 8
+            }
+          },
+          "candidate": {
+            "n": 8,
+            "exact": 2,
+            "grounded": 2,
+            "verified": 2,
+            "completed": 8,
+            "attempted_actions": 24,
+            "raw_invalid": 4,
+            "invalid_rate": 0.16666666666666666,
+            "rejected_calls": 4,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 4588,
+            "seconds": 21.976839374998235,
+            "peak_gib": 3.0615653805434704,
+            "tokens_per_verified": 2294.0,
+            "seconds_per_verified": 10.988419687499118,
+            "tokens_per_completed": 573.5,
+            "diagnostics": {
+              "check_observation": 4,
+              "incorrect_answer": 6,
+              "incorrect_arguments": 2,
+              "invalid_generation": 2,
+              "missing_evidence": 5,
+              "premature_termination": 5,
+              "repetition": 7
+            }
+          },
+          "exact": {
+            "retained": 2,
+            "gained": 0,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 2,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "validation": {
+          "baseline": {
+            "n": 24,
+            "exact": 5,
+            "grounded": 5,
+            "verified": 5,
+            "completed": 20,
+            "attempted_actions": 83,
+            "raw_invalid": 22,
+            "invalid_rate": 0.26506024096385544,
+            "rejected_calls": 12,
+            "executed_invalid": 0,
+            "retries": 18,
+            "total_tokens": 16342,
+            "seconds": 78.08622920801281,
+            "peak_gib": 3.1344876810908318,
+            "tokens_per_verified": 3268.4,
+            "seconds_per_verified": 15.617245841602562,
+            "tokens_per_completed": 817.1,
+            "diagnostics": {
+              "check_observation": 13,
+              "incorrect_answer": 15,
+              "incorrect_arguments": 6,
+              "invalid_generation": 7,
+              "invalid_tool": 1,
+              "missing_evidence": 17,
+              "premature_termination": 18,
+              "repetition": 19
+            }
+          },
+          "candidate": {
+            "n": 24,
+            "exact": 5,
+            "grounded": 5,
+            "verified": 5,
+            "completed": 22,
+            "attempted_actions": 77,
+            "raw_invalid": 23,
+            "invalid_rate": 0.2987012987012987,
+            "rejected_calls": 19,
+            "executed_invalid": 0,
+            "retries": 21,
+            "total_tokens": 15307,
+            "seconds": 69.06164362402342,
+            "peak_gib": 3.0912133380770683,
+            "tokens_per_verified": 3061.4,
+            "seconds_per_verified": 13.812328724804683,
+            "tokens_per_completed": 695.7727272727273,
+            "diagnostics": {
+              "check_observation": 11,
+              "incorrect_answer": 17,
+              "incorrect_arguments": 7,
+              "invalid_generation": 9,
+              "invalid_tool": 3,
+              "missing_evidence": 18,
+              "premature_termination": 19,
+              "repetition": 20
+            }
+          },
+          "exact": {
+            "retained": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 5,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "regression": {
+          "baseline": {
+            "n": 8,
+            "exact": 1,
+            "grounded": 1,
+            "verified": 1,
+            "completed": 8,
+            "attempted_actions": 24,
+            "raw_invalid": 14,
+            "invalid_rate": 0.5833333333333334,
+            "rejected_calls": 12,
+            "executed_invalid": 0,
+            "retries": 14,
+            "total_tokens": 4583,
+            "seconds": 21.955008373013698,
+            "peak_gib": 3.082424234598875,
+            "tokens_per_verified": 4583.0,
+            "seconds_per_verified": 21.955008373013698,
+            "tokens_per_completed": 572.875,
+            "diagnostics": {
+              "check_observation": 2,
+              "incorrect_answer": 7,
+              "incorrect_arguments": 1,
+              "invalid_generation": 5,
+              "invalid_tool": 5,
+              "missing_evidence": 2,
+              "premature_termination": 2,
+              "repetition": 5
+            }
+          },
+          "candidate": {
+            "n": 8,
+            "exact": 2,
+            "grounded": 2,
+            "verified": 2,
+            "completed": 8,
+            "attempted_actions": 24,
+            "raw_invalid": 14,
+            "invalid_rate": 0.5833333333333334,
+            "rejected_calls": 14,
+            "executed_invalid": 0,
+            "retries": 14,
+            "total_tokens": 4780,
+            "seconds": 23.449234209008864,
+            "peak_gib": 3.0610618367791176,
+            "tokens_per_verified": 2390.0,
+            "seconds_per_verified": 11.724617104504432,
+            "tokens_per_completed": 597.5,
+            "diagnostics": {
+              "check_observation": 2,
+              "incorrect_answer": 6,
+              "incorrect_arguments": 2,
+              "invalid_generation": 6,
+              "invalid_tool": 4,
+              "missing_evidence": 2,
+              "premature_termination": 2,
+              "repetition": 6
+            }
+          },
+          "exact": {
+            "retained": 1,
+            "gained": 1,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 1,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "test": {
+          "baseline": {
+            "n": 24,
+            "exact": 2,
+            "grounded": 2,
+            "verified": 2,
+            "completed": 24,
+            "attempted_actions": 71,
+            "raw_invalid": 9,
+            "invalid_rate": 0.1267605633802817,
+            "rejected_calls": 9,
+            "executed_invalid": 0,
+            "retries": 9,
+            "total_tokens": 13481,
+            "seconds": 66.42827854398638,
+            "peak_gib": 3.1256830655038357,
+            "tokens_per_verified": 6740.5,
+            "seconds_per_verified": 33.21413927199319,
+            "tokens_per_completed": 561.7083333333334,
+            "diagnostics": {
+              "check_observation": 17,
+              "incorrect_answer": 22,
+              "incorrect_arguments": 5,
+              "invalid_generation": 5,
+              "missing_evidence": 16,
+              "premature_termination": 16,
+              "repetition": 16
+            }
+          },
+          "candidate": {
+            "n": 24,
+            "exact": 6,
+            "grounded": 6,
+            "verified": 6,
+            "completed": 24,
+            "attempted_actions": 72,
+            "raw_invalid": 9,
+            "invalid_rate": 0.125,
+            "rejected_calls": 9,
+            "executed_invalid": 0,
+            "retries": 9,
+            "total_tokens": 14483,
+            "seconds": 69.53410933505802,
+            "peak_gib": 3.107097774744034,
+            "tokens_per_verified": 2413.8333333333335,
+            "seconds_per_verified": 11.58901822250967,
+            "tokens_per_completed": 603.4583333333334,
+            "diagnostics": {
+              "check_observation": 14,
+              "incorrect_answer": 18,
+              "incorrect_arguments": 4,
+              "invalid_generation": 4,
+              "missing_evidence": 14,
+              "premature_termination": 14,
+              "repetition": 20
+            }
+          },
+          "exact": {
+            "retained": 2,
+            "gained": 4,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 2,
+            "gained": 4,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "dev": {
+        "paired_increases": {
+          "invalid": 0,
+          "retries": 0,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 2,
+          "gained": 0,
+          "lost": 0,
+          "positive": 0,
+          "negative": 0,
+          "tied": 4,
+          "p": 1.0
+        }
+      },
+      "validation": {
+        "paired_increases": {
+          "invalid": 4,
+          "retries": 4,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 5,
+          "gained": 0,
+          "lost": 0,
+          "positive": 0,
+          "negative": 0,
+          "tied": 12,
+          "p": 1.0
+        }
+      },
+      "regression": {
+        "paired_increases": {
+          "invalid": 1,
+          "retries": 1,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 1,
+          "gained": 1,
+          "lost": 0,
+          "positive": 1,
+          "negative": 0,
+          "tied": 3,
+          "p": 1.0
+        }
+      },
+      "test": {
+        "paired_increases": {
+          "invalid": 2,
+          "retries": 2,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 2,
+          "gained": 4,
+          "lost": 0,
+          "positive": 4,
+          "negative": 0,
+          "tied": 8,
+          "p": 0.125
+        }
+      }
+    },
+    "receipt": {
+      "lock": "4dcbcaafd81a101bd16096a2867ee05a6577c138126b07e3a10116dd457ca55b",
+      "episodes": "790fbe747aabf76529a647e974c629d50263a9896cd140a7a207a80ffb1f6b4d"
+    }
+  },
+  "packed": {
+    "decision": {
+      "status": "fail",
+      "fixture": false,
+      "max_cost_ratio": 1.25,
+      "missing": [],
+      "no_gain": [],
+      "failures": {
+        "dev": [
+          "exact loss",
+          "grounded loss",
+          "verified loss"
+        ],
+        "validation": [
+          "invalid attempts increased on 4 cases",
+          "retries increased on 4 cases"
+        ],
+        "regression": [
+          "exact loss",
+          "grounded loss",
+          "verified loss",
+          "total_tokens limit",
+          "invalid attempts increased on 1 case",
+          "retries increased on 1 case"
+        ],
+        "test": [
+          "total_tokens limit",
+          "invalid attempts increased on 1 case",
+          "retries increased on 1 case"
+        ]
+      },
+      "splits": {
+        "dev": {
+          "baseline": {
+            "n": 8,
+            "exact": 1,
+            "grounded": 1,
+            "verified": 1,
+            "completed": 6,
+            "attempted_actions": 23,
+            "raw_invalid": 6,
+            "invalid_rate": 0.2608695652173913,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 4331,
+            "seconds": 7.739437918018666,
+            "peak_gib": 1.1378662697970867,
+            "tokens_per_verified": 4331.0,
+            "seconds_per_verified": 7.739437918018666,
+            "tokens_per_completed": 721.8333333333334,
+            "diagnostics": {
+              "check_observation": 3,
+              "incorrect_answer": 5,
+              "incorrect_arguments": 2,
+              "invalid_generation": 2,
+              "missing_evidence": 5,
+              "premature_termination": 7,
+              "repetition": 5
+            }
+          },
+          "candidate": {
+            "n": 8,
+            "exact": 2,
+            "grounded": 2,
+            "verified": 2,
+            "completed": 6,
+            "attempted_actions": 25,
+            "raw_invalid": 6,
+            "invalid_rate": 0.24,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 5061,
+            "seconds": 8.539192792013637,
+            "peak_gib": 1.1527893655002117,
+            "tokens_per_verified": 2530.5,
+            "seconds_per_verified": 4.269596396006818,
+            "tokens_per_completed": 843.5,
+            "diagnostics": {
+              "check_observation": 4,
+              "incorrect_answer": 4,
+              "incorrect_arguments": 2,
+              "invalid_generation": 2,
+              "missing_evidence": 3,
+              "premature_termination": 5,
+              "repetition": 6
+            }
+          },
+          "exact": {
+            "retained": 0,
+            "gained": 2,
+            "lost": 1
+          },
+          "verified": {
+            "retained": 0,
+            "gained": 2,
+            "lost": 1
+          }
+        },
+        "validation": {
+          "baseline": {
+            "n": 24,
+            "exact": 7,
+            "grounded": 7,
+            "verified": 4,
+            "completed": 23,
+            "attempted_actions": 58,
+            "raw_invalid": 11,
+            "invalid_rate": 0.1896551724137931,
+            "rejected_calls": 2,
+            "executed_invalid": 0,
+            "retries": 10,
+            "total_tokens": 10512,
+            "seconds": 20.20509666801081,
+            "peak_gib": 1.1667053811252117,
+            "tokens_per_verified": 2628.0,
+            "seconds_per_verified": 5.051274167002703,
+            "tokens_per_completed": 457.04347826086956,
+            "diagnostics": {
+              "check_observation": 12,
+              "incorrect_answer": 16,
+              "incorrect_arguments": 2,
+              "invalid_generation": 5,
+              "missing_evidence": 14,
+              "parse_error": 1,
+              "premature_termination": 15,
+              "repetition": 12,
+              "verification_failure": 3
+            }
+          },
+          "candidate": {
+            "n": 24,
+            "exact": 9,
+            "grounded": 9,
+            "verified": 9,
+            "completed": 24,
+            "attempted_actions": 62,
+            "raw_invalid": 6,
+            "invalid_rate": 0.0967741935483871,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 6,
+            "total_tokens": 12029,
+            "seconds": 19.487109085996053,
+            "peak_gib": 1.1564209572970867,
+            "tokens_per_verified": 1336.5555555555557,
+            "seconds_per_verified": 2.1652343428884504,
+            "tokens_per_completed": 501.2083333333333,
+            "diagnostics": {
+              "check_observation": 13,
+              "incorrect_answer": 15,
+              "invalid_generation": 4,
+              "missing_evidence": 14,
+              "premature_termination": 14,
+              "repetition": 12
+            }
+          },
+          "exact": {
+            "retained": 7,
+            "gained": 2,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 4,
+            "gained": 5,
+            "lost": 0
+          }
+        },
+        "regression": {
+          "baseline": {
+            "n": 8,
+            "exact": 4,
+            "grounded": 4,
+            "verified": 4,
+            "completed": 8,
+            "attempted_actions": 12,
+            "raw_invalid": 1,
+            "invalid_rate": 0.08333333333333333,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 1,
+            "total_tokens": 1829,
+            "seconds": 3.547582831000909,
+            "peak_gib": 1.0752136819064617,
+            "tokens_per_verified": 457.25,
+            "seconds_per_verified": 0.8868957077502273,
+            "tokens_per_completed": 228.625,
+            "diagnostics": {
+              "check_observation": 1,
+              "incorrect_answer": 4,
+              "invalid_generation": 1,
+              "parse_error": 1
+            }
+          },
+          "candidate": {
+            "n": 8,
+            "exact": 4,
+            "grounded": 4,
+            "verified": 4,
+            "completed": 8,
+            "attempted_actions": 14,
+            "raw_invalid": 1,
+            "invalid_rate": 0.07142857142857142,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 1,
+            "total_tokens": 2507,
+            "seconds": 4.1006002919893945,
+            "peak_gib": 1.1322205178439617,
+            "tokens_per_verified": 626.75,
+            "seconds_per_verified": 1.0251500729973486,
+            "tokens_per_completed": 313.375,
+            "diagnostics": {
+              "check_observation": 2,
+              "incorrect_answer": 4,
+              "invalid_generation": 1
+            }
+          },
+          "exact": {
+            "retained": 3,
+            "gained": 1,
+            "lost": 1
+          },
+          "verified": {
+            "retained": 3,
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "test": {
+          "baseline": {
+            "n": 24,
+            "exact": 6,
+            "grounded": 6,
+            "verified": 5,
+            "completed": 24,
+            "attempted_actions": 49,
+            "raw_invalid": 6,
+            "invalid_rate": 0.12244897959183673,
+            "rejected_calls": 2,
+            "executed_invalid": 0,
+            "retries": 6,
+            "total_tokens": 8790,
+            "seconds": 15.855820584969479,
+            "peak_gib": 1.1371948830783367,
+            "tokens_per_verified": 1758.0,
+            "seconds_per_verified": 3.1711641169938956,
+            "tokens_per_completed": 366.25,
+            "diagnostics": {
+              "check_observation": 8,
+              "incorrect_answer": 18,
+              "incorrect_arguments": 1,
+              "invalid_generation": 3,
+              "missing_evidence": 16,
+              "premature_termination": 16,
+              "repetition": 7,
+              "verification_failure": 1
+            }
+          },
+          "candidate": {
+            "n": 24,
+            "exact": 11,
+            "grounded": 11,
+            "verified": 10,
+            "completed": 24,
+            "attempted_actions": 60,
+            "raw_invalid": 3,
+            "invalid_rate": 0.05,
+            "rejected_calls": 1,
+            "executed_invalid": 0,
+            "retries": 3,
+            "total_tokens": 11625,
+            "seconds": 18.843948918991373,
+            "peak_gib": 1.2217295281589031,
+            "tokens_per_verified": 1162.5,
+            "seconds_per_verified": 1.8843948918991373,
+            "tokens_per_completed": 484.375,
+            "diagnostics": {
+              "check_observation": 10,
+              "incorrect_answer": 13,
+              "incorrect_arguments": 1,
+              "invalid_generation": 2,
+              "missing_evidence": 11,
+              "premature_termination": 11,
+              "repetition": 10,
+              "verification_failure": 1
+            }
+          },
+          "exact": {
+            "retained": 6,
+            "gained": 5,
+            "lost": 0
+          },
+          "verified": {
+            "retained": 5,
+            "gained": 5,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "dev": {
+        "paired_increases": {
+          "invalid": 0,
+          "retries": 0,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 0,
+          "gained": 2,
+          "lost": 1,
+          "positive": 1,
+          "negative": 1,
+          "tied": 2,
+          "p": 1.0
+        }
+      },
+      "validation": {
+        "paired_increases": {
+          "invalid": 4,
+          "retries": 4,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 4,
+          "gained": 5,
+          "lost": 0,
+          "positive": 3,
+          "negative": 0,
+          "tied": 9,
+          "p": 0.25
+        }
+      },
+      "regression": {
+        "paired_increases": {
+          "invalid": 1,
+          "retries": 1,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 3,
+          "gained": 1,
+          "lost": 1,
+          "positive": 1,
+          "negative": 1,
+          "tied": 2,
+          "p": 1.0
+        }
+      },
+      "test": {
+        "paired_increases": {
+          "invalid": 1,
+          "retries": 1,
+          "timeouts": 0
+        },
+        "timeouts": [
+          0,
+          0
+        ],
+        "verified": {
+          "retained": 5,
+          "gained": 5,
+          "lost": 0,
+          "positive": 4,
+          "negative": 0,
+          "tied": 8,
+          "p": 0.125
+        }
+      }
+    },
+    "receipt": {
+      "lock": "71a12870cd95b58aa6e0394d91e5bf07d95d4c6d366c2b11e9de54655c80c8ed",
+      "episodes": "95a0bd43f98d1cb67c5a1e1a9d7e3fbf7b6de1e969b43cd1b9cc25a921c3f12a"
+    }
+  }
+}
