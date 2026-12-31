@@ -30,6 +30,11 @@ The [SDK contract](sdk.md) explains cache ownership. CPU-only tests cover custom
 
 ## Linux CPU conformance
 
+The README badge follows the [latest CPU check on a QA push](https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/torch-cpu.yml?query=branch%3AQA+event%3Apush).
+Open that run and check both profile jobs against the revision you intend
+to use. An unrelated change can advance QA without triggering a new CPU
+run. The badge covers adapter behavior. Task quality needs a separate study.
+
 The [dedicated workflow](../.github/workflows/torch-cpu.yml) tests an installed wheel with Python 3.12, CPU-only PyTorch and the two dense Qwen2.5-Instruct snapshots on separate Linux x86-64 runners. It runs on relevant changes in same-repository development pull requests, when those files reach QA and on manual dispatch. The jobs download about 1 GB and 3 GB of public model files respectively. Each checks seven hashes before offline inference ([0.5B](../.github/qwen2.5-0.5b.sha256), [1.5B](../src/tensor_harness_lab/qwen2.5-1.5b.sha256)). Ordinary core installs and tests do not download any model.
 
 The [first verified Linux run](https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/runs/49103258929) passed using float32 and reported 3,354.4 MiB peak process RSS. The equivalent repeat on macOS arm64 reported 3,286.3 MiB. These are single observations including model memory, with different numerical runtimes.

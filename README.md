@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/ci.yml"><img src="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="docs/compatibility.md#linux-cpu-conformance"><img src="https://github.com/MaheshReddy-ML/tensor-harness-lab/actions/workflows/torch-cpu.yml/badge.svg?branch=QA&amp;event=push" alt="Latest Linux CPU conformance check on QA"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-517b9c" alt="Apache 2.0 license"></a>
   <a href="https://huggingface.co/spaces/Mahesh1718/tensor-harness-playground"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg" alt="Open the interactive playground on Hugging Face Spaces"></a>
   <a href="https://huggingface.co/datasets/Mahesh1718/tensor-harness-benchmarks"><img src="https://img.shields.io/badge/Hugging%20Face-Benchmarks-ffce45" alt="Browse benchmark data on Hugging Face"></a>
