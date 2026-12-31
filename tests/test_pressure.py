@@ -105,3 +105,77 @@ def test_require_complete_matched_probes(probes):
     del probes["101"]
     with pytest.raises(ValueError, match="Missing"):
         ready(probes, LOCK)
+
+
+def test_search_costs_gates_and_final_prompt_differences():
+    from audit_pressure import ready
+    from audit_rsi import check_pair
+
+    from tensor_harness_lab.rsi.evaluation import failures
+
+    saved = json.loads((RESEARCH / "pressure-results.json").read_bytes())
+    ready(saved["probes"], LOCK)
+    keys = LOCK["seeds"].keys()
+    assert saved["runs"].keys() == saved["changed"].keys() == keys
+    assert sum(p["used"]["calls"] for p in saved["probes"].values()) == 48
+    changed = 0
+    for seed, run in saved["runs"].items():
+        records, test = run["records"], run["test"]
+        assert test["fingerprint"] == LOCK["model"]["fingerprint"]
+        assert test["reasons"] and run["seal"]["stop"] == "plateau limit"
+        assert records.keys() == saved["changed"][seed].keys()
+        for metric, limit in (("calls", 333), ("tokens", 106560)):
+            total = sum(
+                stats[metric] for block in records.values() for stats in block.values()
+            )
+            assert total + run["warmup"][metric] == test["used"][metric] <= limit
+        for label, block in records.items():
+            counts = saved["changed"][seed][label]
+            assert set(counts) == block.keys() - set(Context.controls)
+            for policy, n in counts.items():
+                assert 0 <= n <= block[policy]["n"]
+                if label == "dev":
+                    assert n == saved["probes"][seed]["candidates"][policy]["changed"]
+                if label == "test":
+                    changed += n
+            for stats in block.values():
+                assert stats["calls"] == stats["n"] == (12 if label == "test" else 8)
+                assert stats["tokens"] == stats["input"] + stats["output"]
+                assert 0 < stats["peak_gib"] <= 8
+                assert stats["verified"] == stats["diagnoses"].get(
+                    "matched_evidence", 0
+                )
+        assert len(run["trials"]) == 6
+        for trial in run["trials"]:
+            assert trial["parent"] == trial["inherited"] == "lexical-0"
+            reasons = []
+            for split, pairs in trial["pairs"].items():
+                key = f"validation-{trial['round']}" if split == "validation" else split
+                assert set(pairs) == set(Context.controls)
+                for control, comparison in pairs.items():
+                    check_pair(
+                        comparison, records[key][control], records[key][trial["policy"]]
+                    )
+                    reasons.extend(
+                        f"{split}/{control}: {r}" for r in failures(comparison, split)
+                    )
+            assert reasons and reasons == trial["reasons"]
+        for strategy in ("guided", "random"):
+            attempts = [t["policy"] for t in run["trials"] if t["strategy"] == strategy]
+            assert len(set(attempts)) == 3
+            assert (
+                run["seal"][strategy]["diagnostic"]
+                == test["tested"][strategy]
+                == attempts[-1]
+            )
+            assert run["seal"][strategy]["selected"] == "lexical-0"
+            for control, comparison in test[strategy].items():
+                check_pair(
+                    comparison, records["test"][control], records["test"][attempts[-1]]
+                )
+        check_pair(
+            test["guided_vs_random_trial"],
+            records["test"][test["tested"]["random"]],
+            records["test"][test["tested"]["guided"]],
+        )
+    assert changed == 35
