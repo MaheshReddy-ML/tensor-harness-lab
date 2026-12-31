@@ -1,0 +1,2305 @@
+{
+  "dense": {
+    "complete": false,
+    "rejected": true,
+    "recorded": 323,
+    "planned": 432,
+    "used": {
+      "calls": 974,
+      "tokens": 187360
+    },
+    "excluded_splits": [
+      "test"
+    ],
+    "splits": {
+      "dev": {
+        "scores": {
+          "standard": {
+            "n": 12,
+            "exact": 1,
+            "verified": 1,
+            "completed": 3,
+            "grounded": 1,
+            "attempted_actions": 39,
+            "raw_invalid": 6,
+            "invalid_rate": 0.15384615384615385,
+            "rejected_calls": 6,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 8010,
+            "seconds": 37.832693915988784,
+            "peak_gib": 3.1103173941373825,
+            "repeated_rejections": 4,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 1,
+              "mosaic": 0,
+              "shuttle": 0
+            }
+          },
+          "adaptive": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 36,
+            "raw_invalid": 4,
+            "invalid_rate": 0.1111111111111111,
+            "rejected_calls": 4,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 6395,
+            "seconds": 33.81734354099899,
+            "peak_gib": 3.0615653805434704,
+            "repeated_rejections": 2,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 1,
+              "mosaic": 2,
+              "shuttle": 0
+            }
+          },
+          "finish_feedback": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 36,
+            "raw_invalid": 4,
+            "invalid_rate": 0.1111111111111111,
+            "rejected_calls": 4,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 6395,
+            "seconds": 34.01022350000858,
+            "peak_gib": 3.0615653805434704,
+            "repeated_rejections": 2,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 1,
+              "mosaic": 2,
+              "shuttle": 0
+            }
+          },
+          "normalize": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 36,
+            "raw_invalid": 4,
+            "invalid_rate": 0.1111111111111111,
+            "rejected_calls": 4,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 6487,
+            "seconds": 34.94274487395887,
+            "peak_gib": 3.0656242333352566,
+            "repeated_rejections": 2,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 1,
+              "mosaic": 2,
+              "shuttle": 0
+            }
+          },
+          "preconditions": {
+            "n": 12,
+            "exact": 7,
+            "verified": 7,
+            "completed": 12,
+            "grounded": 7,
+            "attempted_actions": 40,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 7831,
+            "seconds": 34.028337042051135,
+            "peak_gib": 3.0944329537451267,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "grotto": 2,
+              "kiln": 2,
+              "mosaic": 3,
+              "shuttle": 0
+            }
+          },
+          "compact": {
+            "n": 12,
+            "exact": 4,
+            "verified": 4,
+            "completed": 12,
+            "grounded": 4,
+            "attempted_actions": 39,
+            "raw_invalid": 6,
+            "invalid_rate": 0.15384615384615385,
+            "rejected_calls": 6,
+            "executed_invalid": 0,
+            "retries": 6,
+            "total_tokens": 6904,
+            "seconds": 38.743499750999035,
+            "peak_gib": 3.0512658394873142,
+            "repeated_rejections": 3,
+            "timeouts": 0,
+            "families": {
+              "grotto": 1,
+              "kiln": 1,
+              "mosaic": 2,
+              "shuttle": 0
+            }
+          }
+        },
+        "comparisons": {
+          "standard": {
+            "vetoes": [
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 1,
+              "retries": 1,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 1,
+              "gained": 3,
+              "lost": 0,
+              "positive": 2,
+              "negative": 0,
+              "tied": 2,
+              "p": 0.5
+            },
+            "exact": {
+              "retained": 1,
+              "gained": 3,
+              "lost": 0,
+              "positive": 2,
+              "negative": 0,
+              "tied": 2,
+              "p": 0.5
+            },
+            "different_prompts": 12
+          },
+          "adaptive": {
+            "vetoes": [
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries",
+              "repeated rejections"
+            ],
+            "reliability": {
+              "invalid": 1,
+              "retries": 1,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 12
+          },
+          "finish_feedback": {
+            "vetoes": [
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries",
+              "repeated rejections"
+            ],
+            "reliability": {
+              "invalid": 1,
+              "retries": 1,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 12
+          },
+          "normalize": {
+            "vetoes": [
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries",
+              "repeated rejections"
+            ],
+            "reliability": {
+              "invalid": 1,
+              "retries": 1,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 12
+          },
+          "preconditions": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "no verified gain over control",
+              "case increase in invalid",
+              "case increase in retries",
+              "repeated rejections"
+            ],
+            "reliability": {
+              "invalid": 3,
+              "retries": 3,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 3,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 3,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "different_prompts": 12
+          }
+        }
+      },
+      "validation": {
+        "scores": {
+          "standard": {
+            "n": 24,
+            "exact": 0,
+            "verified": 0,
+            "completed": 6,
+            "grounded": 0,
+            "attempted_actions": 78,
+            "raw_invalid": 10,
+            "invalid_rate": 0.1282051282051282,
+            "rejected_calls": 10,
+            "executed_invalid": 0,
+            "retries": 8,
+            "total_tokens": 16784,
+            "seconds": 77.90664004499558,
+            "peak_gib": 3.1371882408857346,
+            "repeated_rejections": 3,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 0,
+              "kilometre": 0,
+              "kiosk": 0,
+              "lantern": 0,
+              "loom": 0,
+              "reef": 0,
+              "reservoir": 0
+            }
+          },
+          "adaptive": {
+            "n": 24,
+            "exact": 6,
+            "verified": 4,
+            "completed": 21,
+            "grounded": 5,
+            "attempted_actions": 82,
+            "raw_invalid": 17,
+            "invalid_rate": 0.2073170731707317,
+            "rejected_calls": 11,
+            "executed_invalid": 0,
+            "retries": 14,
+            "total_tokens": 16418,
+            "seconds": 87.58218762105389,
+            "peak_gib": 3.1241724379360676,
+            "repeated_rejections": 3,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 0,
+              "kilometre": 0,
+              "kiosk": 1,
+              "lantern": 0,
+              "loom": 2,
+              "reef": 0,
+              "reservoir": 1
+            }
+          },
+          "finish_feedback": {
+            "n": 24,
+            "exact": 6,
+            "verified": 4,
+            "completed": 22,
+            "grounded": 5,
+            "attempted_actions": 81,
+            "raw_invalid": 15,
+            "invalid_rate": 0.18518518518518517,
+            "rejected_calls": 9,
+            "executed_invalid": 0,
+            "retries": 13,
+            "total_tokens": 16068,
+            "seconds": 85.04133804299636,
+            "peak_gib": 3.095943585038185,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 0,
+              "kilometre": 0,
+              "kiosk": 1,
+              "lantern": 0,
+              "loom": 2,
+              "reef": 0,
+              "reservoir": 1
+            }
+          },
+          "normalize": {
+            "n": 24,
+            "exact": 6,
+            "verified": 6,
+            "completed": 22,
+            "grounded": 6,
+            "attempted_actions": 80,
+            "raw_invalid": 15,
+            "invalid_rate": 0.1875,
+            "rejected_calls": 12,
+            "executed_invalid": 0,
+            "retries": 13,
+            "total_tokens": 16204,
+            "seconds": 86.38177916794666,
+            "peak_gib": 3.1241724379360676,
+            "repeated_rejections": 5,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 0,
+              "kilometre": 0,
+              "kiosk": 2,
+              "lantern": 0,
+              "loom": 3,
+              "reef": 0,
+              "reservoir": 1
+            }
+          },
+          "preconditions": {
+            "n": 24,
+            "exact": 5,
+            "verified": 5,
+            "completed": 19,
+            "grounded": 5,
+            "attempted_actions": 87,
+            "raw_invalid": 29,
+            "invalid_rate": 0.3333333333333333,
+            "rejected_calls": 17,
+            "executed_invalid": 0,
+            "retries": 24,
+            "total_tokens": 19040,
+            "seconds": 90.96355641701666,
+            "peak_gib": 3.120617125183344,
+            "repeated_rejections": 7,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 1,
+              "kilometre": 1,
+              "kiosk": 0,
+              "lantern": 0,
+              "loom": 3,
+              "reef": 0,
+              "reservoir": 0
+            }
+          },
+          "compact": {
+            "n": 24,
+            "exact": 8,
+            "verified": 8,
+            "completed": 23,
+            "grounded": 8,
+            "attempted_actions": 83,
+            "raw_invalid": 23,
+            "invalid_rate": 0.27710843373493976,
+            "rejected_calls": 13,
+            "executed_invalid": 0,
+            "retries": 22,
+            "total_tokens": 15079,
+            "seconds": 87.18047487900185,
+            "peak_gib": 3.133465077728033,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 1,
+              "kilometre": 1,
+              "kiosk": 3,
+              "lantern": 0,
+              "loom": 2,
+              "reef": 0,
+              "reservoir": 1
+            }
+          }
+        },
+        "comparisons": {
+          "standard": {
+            "vetoes": [
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 8,
+              "retries": 8,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 0,
+              "gained": 8,
+              "lost": 0,
+              "positive": 5,
+              "negative": 0,
+              "tied": 3,
+              "p": 0.0625
+            },
+            "exact": {
+              "retained": 0,
+              "gained": 8,
+              "lost": 0,
+              "positive": 5,
+              "negative": 0,
+              "tied": 3,
+              "p": 0.0625
+            },
+            "different_prompts": 24
+          },
+          "adaptive": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 8,
+              "retries": 8,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 5,
+              "lost": 1,
+              "positive": 3,
+              "negative": 0,
+              "tied": 5,
+              "p": 0.25
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 4,
+              "lost": 2,
+              "positive": 3,
+              "negative": 2,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 24
+          },
+          "finish_feedback": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 8,
+              "retries": 8,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 5,
+              "lost": 1,
+              "positive": 3,
+              "negative": 0,
+              "tied": 5,
+              "p": 0.25
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 4,
+              "lost": 2,
+              "positive": 3,
+              "negative": 2,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 24
+          },
+          "normalize": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 8,
+              "retries": 8,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 5,
+              "gained": 3,
+              "lost": 1,
+              "positive": 3,
+              "negative": 1,
+              "tied": 4,
+              "p": 0.625
+            },
+            "exact": {
+              "retained": 5,
+              "gained": 3,
+              "lost": 1,
+              "positive": 3,
+              "negative": 1,
+              "tied": 4,
+              "p": 0.625
+            },
+            "different_prompts": 24
+          },
+          "preconditions": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 7,
+              "retries": 7,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 2,
+              "gained": 6,
+              "lost": 3,
+              "positive": 2,
+              "negative": 1,
+              "tied": 5,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 2,
+              "gained": 6,
+              "lost": 3,
+              "positive": 2,
+              "negative": 1,
+              "tied": 5,
+              "p": 1.0
+            },
+            "different_prompts": 24
+          }
+        }
+      },
+      "regression": {
+        "scores": {
+          "standard": {
+            "n": 12,
+            "exact": 5,
+            "verified": 5,
+            "completed": 7,
+            "grounded": 5,
+            "attempted_actions": 27,
+            "raw_invalid": 11,
+            "invalid_rate": 0.4074074074074074,
+            "rejected_calls": 11,
+            "executed_invalid": 0,
+            "retries": 9,
+            "total_tokens": 4849,
+            "seconds": 23.385358125000494,
+            "peak_gib": 3.060054749250412,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 0,
+              "archive": 2,
+              "beadbox": 3,
+              "folio": 0
+            }
+          },
+          "adaptive": {
+            "n": 12,
+            "exact": 10,
+            "verified": 10,
+            "completed": 12,
+            "grounded": 10,
+            "attempted_actions": 25,
+            "raw_invalid": 7,
+            "invalid_rate": 0.28,
+            "rejected_calls": 6,
+            "executed_invalid": 0,
+            "retries": 7,
+            "total_tokens": 3929,
+            "seconds": 23.341709832995548,
+            "peak_gib": 3.023113265633583,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 1,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 3
+            }
+          },
+          "finish_feedback": {
+            "n": 12,
+            "exact": 10,
+            "verified": 10,
+            "completed": 12,
+            "grounded": 10,
+            "attempted_actions": 25,
+            "raw_invalid": 7,
+            "invalid_rate": 0.28,
+            "rejected_calls": 6,
+            "executed_invalid": 0,
+            "retries": 7,
+            "total_tokens": 3929,
+            "seconds": 23.809405209001852,
+            "peak_gib": 3.023113265633583,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 1,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 3
+            }
+          },
+          "normalize": {
+            "n": 12,
+            "exact": 10,
+            "verified": 10,
+            "completed": 12,
+            "grounded": 10,
+            "attempted_actions": 22,
+            "raw_invalid": 4,
+            "invalid_rate": 0.18181818181818182,
+            "rejected_calls": 3,
+            "executed_invalid": 0,
+            "retries": 4,
+            "total_tokens": 3392,
+            "seconds": 18.98075158399297,
+            "peak_gib": 3.024120144546032,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 1,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 3
+            }
+          },
+          "preconditions": {
+            "n": 12,
+            "exact": 10,
+            "verified": 10,
+            "completed": 12,
+            "grounded": 10,
+            "attempted_actions": 22,
+            "raw_invalid": 3,
+            "invalid_rate": 0.13636363636363635,
+            "rejected_calls": 3,
+            "executed_invalid": 0,
+            "retries": 3,
+            "total_tokens": 3877,
+            "seconds": 19.323518793971743,
+            "peak_gib": 3.073131587356329,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 2,
+              "archive": 2,
+              "beadbox": 3,
+              "folio": 3
+            }
+          },
+          "compact": {
+            "n": 12,
+            "exact": 5,
+            "verified": 5,
+            "completed": 10,
+            "grounded": 5,
+            "attempted_actions": 28,
+            "raw_invalid": 12,
+            "invalid_rate": 0.42857142857142855,
+            "rejected_calls": 9,
+            "executed_invalid": 0,
+            "retries": 10,
+            "total_tokens": 4901,
+            "seconds": 34.602809376010555,
+            "peak_gib": 3.0954400412738323,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 0,
+              "archive": 2,
+              "beadbox": 3,
+              "folio": 0
+            }
+          }
+        },
+        "comparisons": {
+          "standard": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "seconds limit",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 3,
+              "retries": 3,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 4,
+              "gained": 1,
+              "lost": 1,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 1,
+              "lost": 1,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "different_prompts": 12
+          },
+          "adaptive": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "seconds limit",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 3,
+              "retries": 3,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 5,
+              "gained": 0,
+              "lost": 5,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "exact": {
+              "retained": 5,
+              "gained": 0,
+              "lost": 5,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "different_prompts": 7
+          },
+          "finish_feedback": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "seconds limit",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 3,
+              "retries": 3,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 5,
+              "gained": 0,
+              "lost": 5,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "exact": {
+              "retained": 5,
+              "gained": 0,
+              "lost": 5,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "different_prompts": 7
+          },
+          "normalize": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "seconds limit",
+              "total_tokens limit",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 3,
+              "retries": 3,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 5,
+              "gained": 0,
+              "lost": 5,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "exact": {
+              "retained": 5,
+              "gained": 0,
+              "lost": 5,
+              "positive": 0,
+              "negative": 3,
+              "tied": 1,
+              "p": 0.25
+            },
+            "different_prompts": 7
+          },
+          "preconditions": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "more raw invalid actions",
+              "invalid_rate threshold",
+              "retries threshold",
+              "seconds limit",
+              "total_tokens limit",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 3,
+              "retries": 3,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 4,
+              "gained": 1,
+              "lost": 6,
+              "positive": 0,
+              "negative": 2,
+              "tied": 2,
+              "p": 0.5
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 1,
+              "lost": 6,
+              "positive": 0,
+              "negative": 2,
+              "tied": 2,
+              "p": 0.5
+            },
+            "different_prompts": 12
+          }
+        }
+      }
+    }
+  },
+  "packed": {
+    "splits": {
+      "dev": {
+        "scores": {
+          "standard": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 19,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 3430,
+            "seconds": 6.211605250980938,
+            "peak_gib": 1.1461365334689617,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 0,
+              "mosaic": 3,
+              "shuttle": 0
+            }
+          },
+          "adaptive": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 19,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 3264,
+            "seconds": 6.239271914004348,
+            "peak_gib": 1.0944397561252117,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 0,
+              "mosaic": 3,
+              "shuttle": 0
+            }
+          },
+          "finish_feedback": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 19,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 3264,
+            "seconds": 6.2583142920193495,
+            "peak_gib": 1.0944397561252117,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 0,
+              "mosaic": 3,
+              "shuttle": 0
+            }
+          },
+          "normalize": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 21,
+            "raw_invalid": 1,
+            "invalid_rate": 0.047619047619047616,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 1,
+            "total_tokens": 3801,
+            "seconds": 7.224510790008935,
+            "peak_gib": 1.1431763283908367,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 0,
+              "mosaic": 3,
+              "shuttle": 0
+            }
+          },
+          "preconditions": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 20,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 3804,
+            "seconds": 6.341731583015644,
+            "peak_gib": 1.1179688088595867,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 0,
+              "mosaic": 3,
+              "shuttle": 0
+            }
+          },
+          "compact": {
+            "n": 12,
+            "exact": 3,
+            "verified": 3,
+            "completed": 12,
+            "grounded": 3,
+            "attempted_actions": 19,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 3083,
+            "seconds": 5.949564874972566,
+            "peak_gib": 1.0705750100314617,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "grotto": 0,
+              "kiln": 0,
+              "mosaic": 3,
+              "shuttle": 0
+            }
+          }
+        },
+        "comparisons": {
+          "standard": {
+            "vetoes": [
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "different_prompts": 6
+          },
+          "adaptive": {
+            "vetoes": [
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "different_prompts": 6
+          },
+          "finish_feedback": {
+            "vetoes": [
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "different_prompts": 6
+          },
+          "normalize": {
+            "vetoes": [
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "different_prompts": 6
+          },
+          "preconditions": {
+            "vetoes": [
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 4,
+              "p": 1.0
+            },
+            "different_prompts": 12
+          }
+        }
+      },
+      "validation": {
+        "scores": {
+          "standard": {
+            "n": 24,
+            "exact": 1,
+            "verified": 1,
+            "completed": 14,
+            "grounded": 1,
+            "attempted_actions": 67,
+            "raw_invalid": 27,
+            "invalid_rate": 0.40298507462686567,
+            "rejected_calls": 3,
+            "executed_invalid": 0,
+            "retries": 18,
+            "total_tokens": 13818,
+            "seconds": 20.042768084007548,
+            "peak_gib": 1.2950022332370281,
+            "repeated_rejections": 2,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 1,
+              "kilometre": 0,
+              "kiosk": 0,
+              "lantern": 0,
+              "loom": 0,
+              "reef": 0,
+              "reservoir": 0
+            }
+          },
+          "adaptive": {
+            "n": 24,
+            "exact": 4,
+            "verified": 4,
+            "completed": 24,
+            "grounded": 4,
+            "attempted_actions": 59,
+            "raw_invalid": 12,
+            "invalid_rate": 0.2033898305084746,
+            "rejected_calls": 2,
+            "executed_invalid": 0,
+            "retries": 12,
+            "total_tokens": 10841,
+            "seconds": 18.043903376019443,
+            "peak_gib": 1.1378662697970867,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 1,
+              "kilometre": 0,
+              "kiosk": 3,
+              "lantern": 0,
+              "loom": 0,
+              "reef": 0,
+              "reservoir": 0
+            }
+          },
+          "finish_feedback": {
+            "n": 24,
+            "exact": 4,
+            "verified": 4,
+            "completed": 24,
+            "grounded": 4,
+            "attempted_actions": 59,
+            "raw_invalid": 12,
+            "invalid_rate": 0.2033898305084746,
+            "rejected_calls": 2,
+            "executed_invalid": 0,
+            "retries": 12,
+            "total_tokens": 10841,
+            "seconds": 18.104713542939862,
+            "peak_gib": 1.1378662697970867,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 1,
+              "kilometre": 0,
+              "kiosk": 3,
+              "lantern": 0,
+              "loom": 0,
+              "reef": 0,
+              "reservoir": 0
+            }
+          },
+          "normalize": {
+            "n": 24,
+            "exact": 5,
+            "verified": 5,
+            "completed": 24,
+            "grounded": 5,
+            "attempted_actions": 63,
+            "raw_invalid": 14,
+            "invalid_rate": 0.2222222222222222,
+            "rejected_calls": 2,
+            "executed_invalid": 0,
+            "retries": 14,
+            "total_tokens": 11840,
+            "seconds": 18.908739122969564,
+            "peak_gib": 1.1720612160861492,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 1,
+              "kilometre": 0,
+              "kiosk": 3,
+              "lantern": 0,
+              "loom": 1,
+              "reef": 0,
+              "reservoir": 0
+            }
+          },
+          "preconditions": {
+            "n": 24,
+            "exact": 6,
+            "verified": 6,
+            "completed": 23,
+            "grounded": 6,
+            "attempted_actions": 68,
+            "raw_invalid": 14,
+            "invalid_rate": 0.20588235294117646,
+            "rejected_calls": 1,
+            "executed_invalid": 0,
+            "retries": 13,
+            "total_tokens": 14893,
+            "seconds": 23.454719078989,
+            "peak_gib": 1.3321116082370281,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 0,
+              "kilometre": 1,
+              "kiosk": 3,
+              "lantern": 0,
+              "loom": 2,
+              "reef": 0,
+              "reservoir": 0
+            }
+          },
+          "compact": {
+            "n": 24,
+            "exact": 4,
+            "verified": 4,
+            "completed": 24,
+            "grounded": 4,
+            "attempted_actions": 52,
+            "raw_invalid": 2,
+            "invalid_rate": 0.038461538461538464,
+            "rejected_calls": 2,
+            "executed_invalid": 0,
+            "retries": 2,
+            "total_tokens": 8687,
+            "seconds": 16.59474496000621,
+            "peak_gib": 1.1047241799533367,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "baton": 0,
+              "falcon": 1,
+              "kilometre": 0,
+              "kiosk": 3,
+              "lantern": 0,
+              "loom": 0,
+              "reef": 0,
+              "reservoir": 0
+            }
+          }
+        },
+        "comparisons": {
+          "standard": {
+            "vetoes": [],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 1,
+              "gained": 3,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 7,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 1,
+              "gained": 3,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 7,
+              "p": 1.0
+            },
+            "different_prompts": 19
+          },
+          "adaptive": {
+            "vetoes": [
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 8,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 8,
+              "p": 1.0
+            },
+            "different_prompts": 18
+          },
+          "finish_feedback": {
+            "vetoes": [
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 8,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 0,
+              "positive": 0,
+              "negative": 0,
+              "tied": 8,
+              "p": 1.0
+            },
+            "different_prompts": 18
+          },
+          "normalize": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss",
+              "no verified gain over control"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 1,
+              "positive": 0,
+              "negative": 1,
+              "tied": 7,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 4,
+              "gained": 0,
+              "lost": 1,
+              "positive": 0,
+              "negative": 1,
+              "tied": 7,
+              "p": 1.0
+            },
+            "different_prompts": 18
+          },
+          "preconditions": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss",
+              "no verified gain over control",
+              "case increase in invalid",
+              "case increase in retries",
+              "repeated rejections"
+            ],
+            "reliability": {
+              "invalid": 1,
+              "retries": 1,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 3,
+              "positive": 1,
+              "negative": 2,
+              "tied": 5,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 1,
+              "lost": 3,
+              "positive": 1,
+              "negative": 2,
+              "tied": 5,
+              "p": 1.0
+            },
+            "different_prompts": 24
+          }
+        }
+      },
+      "regression": {
+        "scores": {
+          "standard": {
+            "n": 12,
+            "exact": 9,
+            "verified": 9,
+            "completed": 12,
+            "grounded": 9,
+            "attempted_actions": 13,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 2100,
+            "seconds": 4.462531458004378,
+            "peak_gib": 1.0898010842502117,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 0,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 3
+            }
+          },
+          "adaptive": {
+            "n": 12,
+            "exact": 8,
+            "verified": 8,
+            "completed": 12,
+            "grounded": 8,
+            "attempted_actions": 13,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 1928,
+            "seconds": 4.431241168014822,
+            "peak_gib": 1.0898010842502117,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 0,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 2
+            }
+          },
+          "finish_feedback": {
+            "n": 12,
+            "exact": 8,
+            "verified": 8,
+            "completed": 12,
+            "grounded": 8,
+            "attempted_actions": 13,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 1928,
+            "seconds": 4.430843835041742,
+            "peak_gib": 1.0898010842502117,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 0,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 2
+            }
+          },
+          "normalize": {
+            "n": 12,
+            "exact": 8,
+            "verified": 8,
+            "completed": 12,
+            "grounded": 8,
+            "attempted_actions": 14,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 2138,
+            "seconds": 4.870230705986614,
+            "peak_gib": 1.0937683694064617,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 0,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 2
+            }
+          },
+          "preconditions": {
+            "n": 12,
+            "exact": 9,
+            "verified": 9,
+            "completed": 12,
+            "grounded": 9,
+            "attempted_actions": 15,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 2537,
+            "seconds": 4.650461289988016,
+            "peak_gib": 1.1090271584689617,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 0,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 3
+            }
+          },
+          "compact": {
+            "n": 12,
+            "exact": 9,
+            "verified": 9,
+            "completed": 12,
+            "grounded": 9,
+            "attempted_actions": 13,
+            "raw_invalid": 0,
+            "invalid_rate": 0.0,
+            "rejected_calls": 0,
+            "executed_invalid": 0,
+            "retries": 0,
+            "total_tokens": 1887,
+            "seconds": 4.225890874979086,
+            "peak_gib": 1.0649292580783367,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "almanac": 1,
+              "archive": 3,
+              "beadbox": 3,
+              "folio": 2
+            }
+          }
+        },
+        "comparisons": {
+          "standard": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 1,
+              "positive": 1,
+              "negative": 1,
+              "tied": 2,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 1,
+              "positive": 1,
+              "negative": 1,
+              "tied": 2,
+              "p": 1.0
+            },
+            "different_prompts": 10
+          },
+          "adaptive": {
+            "vetoes": [],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 1
+          },
+          "finish_feedback": {
+            "vetoes": [],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 1
+          },
+          "normalize": {
+            "vetoes": [],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 0,
+              "positive": 1,
+              "negative": 0,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 1
+          },
+          "preconditions": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss"
+            ],
+            "reliability": {
+              "invalid": 0,
+              "retries": 0,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 1,
+              "positive": 1,
+              "negative": 1,
+              "tied": 2,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 8,
+              "gained": 1,
+              "lost": 1,
+              "positive": 1,
+              "negative": 1,
+              "tied": 2,
+              "p": 1.0
+            },
+            "different_prompts": 12
+          }
+        }
+      },
+      "test": {
+        "scores": {
+          "standard": {
+            "n": 24,
+            "exact": 1,
+            "verified": 1,
+            "completed": 13,
+            "grounded": 1,
+            "attempted_actions": 67,
+            "raw_invalid": 19,
+            "invalid_rate": 0.2835820895522388,
+            "rejected_calls": 6,
+            "executed_invalid": 0,
+            "retries": 14,
+            "total_tokens": 14489,
+            "seconds": 25.41639312596817,
+            "peak_gib": 1.3327829949557781,
+            "repeated_rejections": 3,
+            "timeouts": 0,
+            "families": {
+              "cabin": 1,
+              "comet": 0,
+              "costume": 0,
+              "fountain": 0,
+              "orchid": 0,
+              "piano": 0,
+              "rally": 0,
+              "telescope": 0
+            }
+          },
+          "adaptive": {
+            "n": 24,
+            "exact": 6,
+            "verified": 4,
+            "completed": 23,
+            "grounded": 6,
+            "attempted_actions": 67,
+            "raw_invalid": 18,
+            "invalid_rate": 0.26865671641791045,
+            "rejected_calls": 3,
+            "executed_invalid": 0,
+            "retries": 17,
+            "total_tokens": 13203,
+            "seconds": 26.093044916997314,
+            "peak_gib": 1.1521179787814617,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "cabin": 1,
+              "comet": 0,
+              "costume": 0,
+              "fountain": 3,
+              "orchid": 0,
+              "piano": 0,
+              "rally": 0,
+              "telescope": 0
+            }
+          },
+          "finish_feedback": {
+            "n": 24,
+            "exact": 6,
+            "verified": 4,
+            "completed": 23,
+            "grounded": 6,
+            "attempted_actions": 67,
+            "raw_invalid": 18,
+            "invalid_rate": 0.26865671641791045,
+            "rejected_calls": 3,
+            "executed_invalid": 0,
+            "retries": 17,
+            "total_tokens": 13203,
+            "seconds": 26.103400501029682,
+            "peak_gib": 1.1570923440158367,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "cabin": 1,
+              "comet": 0,
+              "costume": 0,
+              "fountain": 3,
+              "orchid": 0,
+              "piano": 0,
+              "rally": 0,
+              "telescope": 0
+            }
+          },
+          "normalize": {
+            "n": 24,
+            "exact": 5,
+            "verified": 4,
+            "completed": 20,
+            "grounded": 4,
+            "attempted_actions": 80,
+            "raw_invalid": 33,
+            "invalid_rate": 0.4125,
+            "rejected_calls": 2,
+            "executed_invalid": 0,
+            "retries": 29,
+            "total_tokens": 17420,
+            "seconds": 31.107331793013145,
+            "peak_gib": 1.3417246453464031,
+            "repeated_rejections": 1,
+            "timeouts": 0,
+            "families": {
+              "cabin": 1,
+              "comet": 0,
+              "costume": 0,
+              "fountain": 3,
+              "orchid": 0,
+              "piano": 0,
+              "rally": 0,
+              "telescope": 0
+            }
+          },
+          "preconditions": {
+            "n": 24,
+            "exact": 9,
+            "verified": 7,
+            "completed": 24,
+            "grounded": 8,
+            "attempted_actions": 74,
+            "raw_invalid": 17,
+            "invalid_rate": 0.22972972972972974,
+            "rejected_calls": 5,
+            "executed_invalid": 0,
+            "retries": 17,
+            "total_tokens": 16057,
+            "seconds": 27.079358585964656,
+            "peak_gib": 1.2180979363620281,
+            "repeated_rejections": 2,
+            "timeouts": 0,
+            "families": {
+              "cabin": 1,
+              "comet": 0,
+              "costume": 0,
+              "fountain": 3,
+              "orchid": 1,
+              "piano": 0,
+              "rally": 0,
+              "telescope": 2
+            }
+          },
+          "compact": {
+            "n": 24,
+            "exact": 8,
+            "verified": 6,
+            "completed": 23,
+            "grounded": 8,
+            "attempted_actions": 57,
+            "raw_invalid": 8,
+            "invalid_rate": 0.14035087719298245,
+            "rejected_calls": 1,
+            "executed_invalid": 0,
+            "retries": 7,
+            "total_tokens": 10397,
+            "seconds": 21.301012916024774,
+            "peak_gib": 1.1365234963595867,
+            "repeated_rejections": 0,
+            "timeouts": 0,
+            "families": {
+              "cabin": 3,
+              "comet": 0,
+              "costume": 0,
+              "fountain": 2,
+              "orchid": 0,
+              "piano": 0,
+              "rally": 1,
+              "telescope": 0
+            }
+          }
+        },
+        "comparisons": {
+          "standard": {
+            "vetoes": [
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 4,
+              "retries": 4,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 1,
+              "gained": 5,
+              "lost": 0,
+              "positive": 3,
+              "negative": 0,
+              "tied": 5,
+              "p": 0.25
+            },
+            "exact": {
+              "retained": 1,
+              "gained": 7,
+              "lost": 0,
+              "positive": 4,
+              "negative": 0,
+              "tied": 4,
+              "p": 0.125
+            },
+            "different_prompts": 17
+          },
+          "adaptive": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 1,
+              "retries": 1,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 3,
+              "lost": 1,
+              "positive": 2,
+              "negative": 1,
+              "tied": 5,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 5,
+              "lost": 3,
+              "positive": 3,
+              "negative": 2,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 17
+          },
+          "finish_feedback": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 1,
+              "retries": 1,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 3,
+              "lost": 1,
+              "positive": 2,
+              "negative": 1,
+              "tied": 5,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 5,
+              "lost": 3,
+              "positive": 3,
+              "negative": 2,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 17
+          },
+          "normalize": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "verified loss",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 2,
+              "retries": 2,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 3,
+              "lost": 1,
+              "positive": 2,
+              "negative": 1,
+              "tied": 5,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 5,
+              "lost": 2,
+              "positive": 3,
+              "negative": 2,
+              "tied": 3,
+              "p": 1.0
+            },
+            "different_prompts": 17
+          },
+          "preconditions": {
+            "vetoes": [
+              "exact loss",
+              "grounded loss",
+              "completed loss",
+              "verified loss",
+              "no verified gain over control",
+              "case increase in invalid",
+              "case increase in retries"
+            ],
+            "reliability": {
+              "invalid": 4,
+              "retries": 4,
+              "timeouts": 0
+            },
+            "verified": {
+              "retained": 3,
+              "gained": 3,
+              "lost": 4,
+              "positive": 2,
+              "negative": 3,
+              "tied": 3,
+              "p": 1.0
+            },
+            "exact": {
+              "retained": 3,
+              "gained": 5,
+              "lost": 6,
+              "positive": 3,
+              "negative": 4,
+              "tied": 1,
+              "p": 1.0
+            },
+            "different_prompts": 24
+          }
+        }
+      }
+    },
+    "rejected": true,
+    "complete": true,
+    "receipt": {
+      "lock": "655d4e06ca27907065a799470122c819ea933b43f4d4c4764c86131c14718666",
+      "model": "packed",
+      "warmup": {
+        "calls": 1,
+        "tokens": 26
+      },
+      "used": {
+        "calls": 979,
+        "tokens": 188879
+      },
+      "episodes": "946019f539274f345266fbc923a390260097d02811f9e4b8848d65154b0fa70e",
+      "wall_seconds": 339.7773200829979
+    }
+  }
+}

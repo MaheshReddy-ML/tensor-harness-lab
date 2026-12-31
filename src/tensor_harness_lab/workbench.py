@@ -18,6 +18,7 @@ _COMMANDS = {
     "/resume": ("[folder]", "Continue a fixture comparison", "Resume pack"),
     "/check": ("[folder]", "Check held-out improvement", "Check gains"),
     "/evidence": ("[folder]", "Replay saved citation checks", "Replay cites"),
+    "/sources": ("[folder]", "Check cited sources offline", "Check cites"),
     "/report": ("[folder]", "Review a saved result", "Read result"),
     "/help": ("", "Show commands", "Commands"),
     "/quit": ("", "Close this session", "Exit"),
@@ -108,6 +109,39 @@ def _path(text: str) -> Path:
     return path
 
 
+def _search_report(directory: Path) -> None:
+    """Summarize a verified journal without replaying test or offering activation."""
+    from .rsi.policy import Context
+    from .rsi.study import report
+
+    result = report(directory)
+    active = result["active"]
+    if active not in Context.controls + Context.candidates:
+        raise ValueError("Unknown context policy in saved run")
+    print(paint("  Frozen context search", LAVENDER))
+    print(f"  Stage   {result['stage']}")
+    print(f"  Active  {active}")
+    print(f"  Rounds  {len(result['generations'])}")
+    test = result["test"]
+    if test is None:
+        print("  Incomplete. Approval blocked.")
+        return
+    for name in ("guided", "random"):
+        if result["seal"][name]["diagnostic"]:
+            print(f"  {name.capitalize()} trial is diagnostic")
+    if result["stage"] == "rollback":
+        print("  Original policy restored.")
+    elif result["stage"] == "approve":
+        print("  Local approval recorded.")
+    elif result["eligible"]:
+        print("  Eligible for human review.")
+    else:
+        print("  Approval blocked.")
+    used = test["used"]
+    print(f"  Calls   {int(used['calls']):,}")
+    print(f"  Tokens  {int(used['tokens']):,}")
+
+
 def _report(directory: Path) -> None:
     if (directory / "pack.json").is_file():
         from .pack import pack_report
@@ -118,6 +152,8 @@ def _report(directory: Path) -> None:
             + shlex.quote(str(directory))
             + " --format markdown"
         )
+    elif (directory / "0000.json").is_file() and not (directory / "run.json").is_file():
+        _search_report(directory)
     else:
         from .reporting import render_decisions, summarize_run
 
@@ -242,7 +278,7 @@ def session(version: str, disabled: bool) -> None:
                     raise ValueError("Use /check PACK_FOLDER or start with /compare.")
                 print(render_check(pack_check(target)))
                 comparison = last = target
-            elif command == "/evidence":
+            elif command in ("/evidence", "/sources"):
                 from tempfile import TemporaryDirectory
 
                 from .evidence import load_evidence, replay_evidence
@@ -252,7 +288,9 @@ def session(version: str, disabled: bool) -> None:
                     with TemporaryDirectory() as tmp:
                         cases = _example(Path(tmp) / "example")
                         result = replay_evidence(
-                            load_evidence(cases), cases.parent / "replies.json"
+                            load_evidence(cases),
+                            cases.parent / "replies.json",
+                            sources=command == "/sources",
                         )
                     print("  Synthetic example")
                 else:
@@ -262,7 +300,9 @@ def session(version: str, disabled: bool) -> None:
                     ):
                         raise ValueError("Need cases.json + replies.json")
                     result = replay_evidence(
-                        load_evidence(path / "cases.json"), path / "replies.json"
+                        load_evidence(path / "cases.json"),
+                        path / "replies.json",
+                        sources=command == "/sources",
                     )
                 print(render_replay(result))
             elif command == "/report":

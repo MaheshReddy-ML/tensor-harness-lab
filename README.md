@@ -90,7 +90,7 @@ Start `thlab` in a writable directory. No files are created until you choose an 
 
 Edit the JSON file before validating to use your own cases. The session remembers the last pack and result until you quit. Quote paths containing spaces. The default paths are `trial`, `cases.json` and `comparison`. Choose fresh paths for new work. Use `/resume FOLDER` to continue a matching fixture comparison after `/validate FILE`. The session uses the offline fixture. For local models, use the explicit commands below.
 
-Type `/evidence` to replay a synthetic citation study without a model, or `/evidence study` for a [local capture](docs/evidence.md#replay-saved-replies). Use `/help` to see shortcuts. Where Python readline is available, Tab completes commands and Up recalls previous input. Ctrl-C cancels the current action and Ctrl-D at an empty prompt exits. Set `NO_COLOR=1` to omit colors or use `thlab --no-animation` for static output. Piping the bare command prints help and exits.
+Type `/evidence` to replay a synthetic citation study without a model, or `/evidence study` for a [local capture](docs/evidence.md#replay-saved-replies). Use `/sources` or `/sources study` to check the same citations independently of the answers. Use `/report FOLDER` to inspect a saved context search, paired comparison or demo. Type `/help` for all commands. Where Python readline is available, Tab completes commands and Up recalls previous input. Ctrl-C cancels the current action and Ctrl-D at an empty prompt exits. Set `NO_COLOR=1` to omit colors or use `thlab --no-animation` for static output. Piping the bare command prints help and exits.
 
 ## Try your own cases
 
@@ -103,6 +103,11 @@ thlab evidence validate "$study/cases.json" --format text
 thlab evidence replay "$study/cases.json" "$study/replies.json" --format text
 ```
 
+In the current source checkout, add `--sources` to the replay command to
+[check the cited documents](docs/evidence.md#measure-source-selection).
+Look at the regression row. Its answer is wrong even though the cited source
+is correct. The additional counts leave both grades unchanged.
+
 For **ReAct tool use**, start a local task pack.
 
 ```sh
@@ -112,7 +117,7 @@ thlab pack run cases.json --out comparison
 thlab pack report comparison --format markdown
 ```
 
-Use `thlab pack check comparison --format text` to [check for gains and regressions](docs/packs.md#check-for-improvement). The starter deliberately lacks validation and test cases, so the check exits with 1.
+Use `thlab pack check comparison --format text` to [check for gains and regressions](docs/packs.md#check-for-improvement). The starter deliberately lacks validation and test cases, so the check exits with 1. The source checkout also flags new timeouts and per-case increases in invalid attempts or retries, even when the totals improve.
 
 Edit the generated cases and run again in a fresh directory. The default student is an offline fixture. On Apple Silicon, install the wheel with `python -m pip install './tensor_harness_lab-1.7.0-py3-none-any.whl[mlx]'` and pass `--model /path/to/snapshot` to `pack run` for real text generation. Keep raw runs private.
 
@@ -120,6 +125,7 @@ Edit the generated cases and run again in a fresh directory. The default student
 | --- | --- |
 | Check installation, snapshots or citations | [Diagnostics](docs/diagnostics.md) · [Compatibility](docs/compatibility.md) |
 | Check labels and keep evaluation splits independent | [Evidence datasets](docs/evidence.md) |
+| Try a pinned CPU snapshot with the SDK | [0.5B and 1.5B conformance](docs/compatibility.md#larger-cpu-profile) |
 | Build a task set and understand regressions | [Packs](docs/packs.md) · [Paired reports](docs/paired.md) |
 | Use context management from Python | [Text SDK](docs/sdk.md) · [Dependency-free imports](docs/performance.md#context-only-use) |
 | Study adaptive ReAct | [Campaigns](docs/astra.md) · [Action replay](docs/repair.md) |
@@ -153,11 +159,21 @@ flowchart LR
 
 ## Optional frozen-weight experiments
 
-From a source checkout, use `thlab rsi --help` to compare development-guided context changes with random search. [Run the bounded experiment](docs/rsi.md) or [inspect all 18 rejected proposals](research/rsi-results.md). It uses a separate local history. Ordinary inference and the published studies are unchanged.
+From a source checkout, [check development inputs](docs/rsi.md#check-development-inputs-before-search)
+with `thlab rsi probe FILE --model MODEL`. By default this compares final prompt
+tokens without generating answers. The [first pilot](research/rsi-results.md)
+rejected all 18 proposals. Compactions were logged, yet test inputs stayed
+identical. [Compare guided and random search](docs/rsi.md) in a separate
+local history with frozen weights.
 
 ## Measured results
 
 In the [two-model evidence study](research/independent-results.md), adding a short example increased verified test answers from 1 to 14 of 48 on Qwen2.5 and from 3 to 12 on Qwen3 after citation rendering. On Qwen3 it lost five previously exact test answers and verified one fewer answer than the explicit JSON instruction. Both alternative prompts failed the preservation checks. **The default stays unchanged.**
+
+On [60 new two-source questions and 24 regression cases](research/selection-results.md),
+asking for source IDs first lost verified answers on both models. The
+[offline diagnostics](docs/evidence.md#measure-source-selection) separate
+source selection from answer quality.
 
 The [independent action study](research/finish-results.md) retained the existing adaptive policy. Optional finish guidance reduced invalid generations by one on 32 confirmation cases. Verified successes stayed at six and retries stayed at three. No model update was promoted. [Engineering benchmarks](docs/performance.md) · [Roadmap](docs/roadmap.md)
 

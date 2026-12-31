@@ -56,6 +56,10 @@ Every split must retain each exact, grounded, verified and completed case. Inval
 
 For example, if two validation answers improve but one previously verified answer loses its required lookup, the check fails despite the net gain. Reserve fresh families for validation and test. A pass only describes this particular sample. It does not establish statistical significance, independent sampling or generalization to other models.
 
+The [compact history comparison](../research/tool-results.md) illustrates
+the per-case rule. Total test retries fell by ten on Qwen3, yet one question
+needed more retries and one previously verified answer was lost.
+
 ## Python
 
 ```python

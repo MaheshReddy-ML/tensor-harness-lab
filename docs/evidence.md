@@ -119,6 +119,11 @@ separately on the same local replies, without another model call.
 thlab evidence replay study/cases.json study/replies.json --sources --format text
 ```
 
+Inside `thlab`, use `/sources` for a temporary example or `/sources "my study"`
+for a folder containing `cases.json` and `replies.json`. The view adapts to
+narrow terminals. **IDs** counts exact citation sets, while **Full** also
+requires all annotated excerpts. Use `/evidence` for verification alone.
+
 Omit `--format text` for the counts in `splits.<split>.raw.sources` and
 `splits.<split>.rendered.sources`. In Python, pass `sources=True` to
 `replay_evidence`. The default report and verification rules stay unchanged.
